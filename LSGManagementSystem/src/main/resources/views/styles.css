@@ -1,0 +1,111 @@
+.power-button {
+    -fx-background-color:  #2B3856;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+}
+.power-button:hover {
+    -fx-background-color: #f05656;
+}
+.deactive-button{
+    -fx-background-color: #041D56 ;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+.deactive-button:hover{
+    -fx-background-color: #F01E2C;
+    -x-scale:1.10;
+}
+.reset-button{
+    -fx-background-color:  #F01E2C ;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+.reset-button:hover{
+    -fx-background-color: #ffd2d2;
+    -x-scale:1.10;
+}
+.quick-button{
+    -fx-background-color: #041D56 ;
+    -fx-text-fill: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+.quick-button:hover{
+    -fx-background-color: #66CD00 ;
+    -x-scale:1.10;
+     
+}
+
+.login-button {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: #FF7F50;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-border-color: #FF7F50;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+}
+
+.login-button:hover {
+    -fx-background-color: #FF7F50;
+    -fx-text-fill: #ffffff;
+}
+
+.nav-button {
+    -fx-background-color:  #041D56;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.nav-button:hover {
+    -fx-background-color: #FF7F50;
+    -fx-text-fill: #ffffff;
+}
+
+.exit-button {
+    -fx-background-color:  #041D56;
+    -fx-text-fill: #ac0000;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+
+.exit-button:hover {
+    -fx-background-color: #ffd2d2;
+}
+.loginanchor{
+    -fx-background-radius: 22;
+}
+.navigation{
+    -fx-background-color: linear-gradient(  #2B49B3, #041D56);
+    -fx-background-attachment: fixed;
+}
+.dashpane{
+     -fx-background-radius: 0px 0px 30px 30px;
+}
+.colordcard{
+     -fx-background-color: linear-gradient( to right, #1A3354,#2B49B3);
+     -fx-background-radius: 20px 20px 20px 20px;
+}
+.colordcard:hover{
+    -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.4),15,0.3,0,4);
+}
+.table-view {
+     -fx-background-color: white;
+     -fx-border-color: #DCE3EC;
+}
+.table-view.column-header{
+     -fx-background-color: #203E60;    
+}
+.table-row-cell{
+
+}
+.table-row-cell:selected {
+     -fx-background-color:#DCE8F5;
+}
+
+/* meka texts #105040 */
+/* meka subtext #9FBFB3 */
+

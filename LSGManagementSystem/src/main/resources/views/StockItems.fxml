@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" style="-fx-background-color: #F2F0EB;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.StockItemsController">
+   <children>
+      <AnchorPane layoutX="7.0" prefHeight="50.0" prefWidth="1006.0" style="-fx-background-color: white;">
+         <children>
+            <Text layoutX="51.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="| Stock Items |">
+               <font>
+                  <Font name="Google Sans Bold" size="22.0" />
+               </font>
+            </Text>
+            <Text layoutX="249.0" layoutY="26.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Manage the stocks from here">
+               <font>
+                  <Font name="Google Sans Regular" size="12.0" />
+               </font>
+            </Text>
+            <Separator layoutX="41.0" layoutY="40.0" prefHeight="9.0" prefWidth="339.0" />
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="7.0" layoutY="50.0" prefHeight="89.0" prefWidth="1006.0" style="-fx-background-color: white;" styleClass="dashpane">
+         <children>
+            <TextField fx:id="searchbar" layoutX="58.0" layoutY="45.0" prefHeight="26.0" prefWidth="214.0" promptText="Search" style="-fx-background-color: none; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
+            <Text layoutX="43.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="🔍" />
+            <AnchorPane layoutX="489.0" layoutY="14.0" prefHeight="66.0" prefWidth="240.0" style="-fx-background-color: #E7E9EA;" styleClass="colordcard">
+               <children>
+                  <Text layoutX="14.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Available Items">
+                     <font>
+                        <Font name="Google Sans Regular" size="14.0" />
+                     </font>
+                  </Text>
+                  <Label layoutX="194.0" layoutY="18.0" text="10">
+                     <font>
+                        <Font name="Yu Gothic UI Semibold" size="19.0" />
+                     </font>
+                  </Label>
+               </children></AnchorPane>
+            <AnchorPane layoutX="751.0" layoutY="14.0" prefHeight="66.0" prefWidth="240.0" style="-fx-background-color: #F5D2D2;" styleClass="colordcard">
+               <children>
+                  <Label fx:id="lowstock" layoutX="202.0" layoutY="19.0" text="0" textFill="#f01e2c">
+                     <font>
+                        <Font name="Yu Gothic UI Semibold" size="19.0" />
+                     </font>
+                  </Label>
+                  <Text fill="#f01e2c" layoutX="14.0" layoutY="38.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Low Stock items">
+                     <font>
+                        <Font name="Google Sans Regular" size="14.0" />
+                     </font>
+                  </Text>
+               </children>
+            </AnchorPane>
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="7.0" layoutY="149.0" prefHeight="559.0" prefWidth="710.0" style="-fx-background-color: white; -fx-background-radius: 20 0 0 20;">
+         <children>
+            <TableView fx:id="itemTable" layoutX="8.0" layoutY="46.0" prefHeight="470.0" prefWidth="698.0">
+              <columns>
+                <TableColumn fx:id="idT" prefWidth="64.7999849319458" text="Id" />
+                <TableColumn fx:id="itemT" prefWidth="146.4000244140625" text="Item" />
+                  <TableColumn fx:id="categoryT" prefWidth="145.59999084472656" text="Category" />
+                  <TableColumn fx:id="supplierT" prefWidth="136.00006103515625" text="Supplier" />
+                  <TableColumn fx:id="priceT" prefWidth="117.5999755859375" text="Price (Rs)" />
+                  <TableColumn fx:id="qtyT" prefWidth="85.60003662109375" text="Qty" />
+              </columns>
+            </TableView>
+            <Text layoutX="14.0" layoutY="24.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Stock items">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+            </Text>
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="721.0" layoutY="149.0" prefHeight="559.0" prefWidth="291.0" style="-fx-background-color: white; -fx-background-radius: 0 20 20 0;" styleClass="colordcard">
+         <children>
+            <TableView fx:id="categoryTable" layoutX="3.0" layoutY="309.0" prefHeight="242.0" prefWidth="287.0">
+              <columns>
+                <TableColumn fx:id="cidT" prefWidth="77.60003662109375" text="Id" />
+                <TableColumn fx:id="cstockCategoryT" prefWidth="233.59991455078125" text="Stock_categorie" />
+              </columns>
+            </TableView>
+            <Text layoutX="101.0" layoutY="284.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Availble categories">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="12.0" />
+               </font>
+            </Text>
+            <VBox layoutX="20.0" layoutY="122.0" prefHeight="50.0" prefWidth="264.0">
+               <children>
+                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Category" wrappingWidth="66.93670654296875">
+                     <font>
+                        <Font name="Google Sans Regular" size="12.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets bottom="5.0" />
+                     </VBox.margin>
+                  </Text>
+                  <TextField fx:id="categorytext" prefHeight="44.0" prefWidth="250.0" />
+               </children>
+            </VBox>
+            <Text layoutX="20.0" layoutY="29.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add Item categories">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+            </Text>
+            <Button fx:id="clearbtn" layoutX="233.0" layoutY="89.0" mnemonicParsing="false" onAction="#clickClearbtn" styleClass="reset-button" text="Clear" />
+            <Button fx:id="categorybtn" layoutX="20.0" layoutY="209.0" mnemonicParsing="false" onAction="#addCategorybtn" prefHeight="30.0" prefWidth="264.0" styleClass="login-button" text="Add Category" />
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

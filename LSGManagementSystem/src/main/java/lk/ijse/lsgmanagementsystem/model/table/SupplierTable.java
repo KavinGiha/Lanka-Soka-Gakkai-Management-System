@@ -1,0 +1,50 @@
+package lk.ijse.lsgmanagementsystem.model.table;
+
+import lk.ijse.lsgmanagementsystem.model.enums.Status;
+
+
+public class SupplierTable {
+    private int id;
+    private String name;
+    private String category;
+    private String phone;
+    private String email;
+    private Status status;
+
+    public SupplierTable(String name, String category, String phone, String email, Status status) {
+        this.name = name;
+        this.category = category;
+        this.phone = phone;
+        this.email = email;
+        this.status = status;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getCategory() {
+        return category;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+    
+}

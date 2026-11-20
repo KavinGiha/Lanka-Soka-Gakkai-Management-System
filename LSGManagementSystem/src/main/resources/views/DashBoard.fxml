@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" style="-fx-background-color: #F2F0EB;" styleClass="navigation" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.DashboardController">
+   <children>
+      <AnchorPane layoutX="14.0" layoutY="1.0" prefHeight="50.0" prefWidth="994.0" style="-fx-background-color: white;">
+         <children>
+            <Text layoutX="51.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="| Dashboard |">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="22.0" />
+               </font>
+            </Text>
+            <Text layoutX="225.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome back !" />
+            <Separator layoutX="41.0" layoutY="40.0" prefHeight="9.0" prefWidth="339.0" />
+            <Label layoutX="915.0" layoutY="11.0" opacity="0.41" prefHeight="28.0" prefWidth="74.0" style="-fx-border-color: black; -fx-border-radius: 20 20 20 20;" text="Admin">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="17.0" />
+               </font>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <padding>
+                  <Insets left="10.0" right="2.0" />
+               </padding>
+            </Label>
+            <Separator layoutX="896.0" layoutY="6.0" orientation="VERTICAL" prefHeight="36.0" prefWidth="2.0" />
+            <Label fx:id="date" layoutX="737.0" layoutY="23.0" prefHeight="18.0" prefWidth="133.0">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="13.0" />
+               </font>
+            </Label>
+            <Text layoutX="689.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Today : ">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="13.0" />
+               </font>
+            </Text>
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="14.0" layoutY="51.0" prefHeight="162.0" prefWidth="994.0" style="-fx-background-color: white;" styleClass="dashpane">
+         <children>
+            <HBox layoutX="67.0" layoutY="30.0" prefHeight="101.0" prefWidth="862.0">
+               <children>
+                  <AnchorPane prefHeight="139.0" prefWidth="210.0" styleClass="colordcard">
+                     <children>
+                        <Label layoutX="22.0" layoutY="14.0" text="Total members" textFill="WHITE">
+                           <font>
+                              <Font name="Google Sans Regular" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="22.0" layoutY="51.0" text="482" textFill="WHITE">
+                           <font>
+                              <Font name="Google Sans Regular" size="28.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="139.0" prefWidth="203.0" style="-fx-background-color: #E7E9EA;" styleClass="colordcard">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                     <children>
+                        <Label layoutX="31.0" layoutY="14.0" text="Stock items">
+                           <font>
+                              <Font name="Google Sans Regular" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="31.0" layoutY="51.0" text="126">
+                           <font>
+                              <Font name="Google Sans Regular" size="28.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </AnchorPane>
+                  <AnchorPane layoutX="236.0" layoutY="10.0" prefHeight="139.0" prefWidth="203.0" style="-fx-background-color: #E7E9EA;" styleClass="colordcard">
+                     <children>
+                        <Label layoutX="31.0" layoutY="14.0" text="Funds">
+                           <font>
+                              <Font name="Google Sans Regular" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="59.0" layoutY="52.0" text="200000">
+                           <font>
+                              <Font name="Google Sans Regular" size="28.0" />
+                           </font>
+                        </Label>
+                        <Text layoutX="31.0" layoutY="77.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Rs.">
+                           <font>
+                              <Font name="Google Sans Regular" size="15.0" />
+                           </font>
+                        </Text>
+                     </children>
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </AnchorPane>
+                  <AnchorPane layoutX="440.0" layoutY="10.0" prefHeight="139.0" prefWidth="203.0" style="-fx-background-color: #E7E9EA;" styleClass="colordcard">
+                     <children>
+                        <Label layoutX="31.0" layoutY="14.0" text="Upcomming events">
+                           <font>
+                              <Font name="Google Sans Regular" size="14.0" />
+                           </font>
+                        </Label>
+                        <Label layoutX="45.0" layoutY="51.0" text="6">
+                           <font>
+                              <Font size="28.0" />
+                           </font>
+                        </Label>
+                     </children>
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor>
+                  </AnchorPane>
+               </children>
+            </HBox>
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="14.0" layoutY="226.0" prefHeight="214.0" prefWidth="504.0" style="-fx-background-color: white; -fx-background-radius: 20 0 20 0;" />
+      <AnchorPane layoutX="529.0" layoutY="226.0" prefHeight="214.0" prefWidth="476.0" style="-fx-background-color: white; -fx-background-radius: 20 0 20 0;">
+         <children>
+            <Text layoutX="25.0" layoutY="33.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Quick  actions" wrappingWidth="159.9999877929688">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="18.0" />
+               </font>
+            </Text>
+            <Button layoutX="25.0" layoutY="60.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="178.0" styleClass="quick-button" text="Register member" />
+            <Button layoutX="25.0" layoutY="107.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="178.0" styleClass="quick-button" text="New sale" />
+            <Button layoutX="243.0" layoutY="60.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="178.0" styleClass="quick-button" text="Record contribution" />
+            <Button layoutX="243.0" layoutY="107.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="178.0" styleClass="quick-button" text="Shedule event" />
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

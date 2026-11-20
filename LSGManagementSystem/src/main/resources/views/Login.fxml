@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.paint.Color?>
+<?import javafx.scene.paint.LinearGradient?>
+<?import javafx.scene.paint.Stop?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane fx:id="mainBorder" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.LoginController">
+   <left>
+      <AnchorPane prefHeight="720.0" prefWidth="525.0" style="-fx-background-color: #151B54;" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="448.0" fitWidth="421.0" layoutX="56.0" layoutY="179.0" opacity="0.14" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../images/SGIwhite_upscayl_4x_digital-art-4x.png" />
+               </image>
+            </ImageView>
+            <Text fill="#fafafa" layoutX="77.0" layoutY="341.0" strokeType="OUTSIDE" strokeWidth="0.0" text="LANKA SOKA GAKKAI " textAlignment="CENTER" wrappingWidth="307.73689556121826">
+               <font>
+                  <Font name="System Bold" size="29.0" />
+               </font>
+            </Text>
+            <Text fill="WHITE" layoutX="78.0" layoutY="375.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Management System">
+               <font>
+                  <Font name="Google Sans Regular" size="20.0" />
+               </font>
+            </Text>
+            <Text layoutX="65.0" layoutY="77.0" strokeType="OUTSIDE" strokeWidth="0.0" text="LSG">
+               <font>
+                  <Font name="Google Sans Regular" size="27.0" />
+               </font>
+               <fill>
+                  <LinearGradient endX="1.0" endY="1.0">
+                     <stops>
+                        <Stop>
+                           <color>
+                              <Color />
+                           </color>
+                        </Stop>
+                        <Stop offset="1.0">
+                           <color>
+                              <Color red="1.0" green="1.0" blue="1.0" />
+                           </color>
+                        </Stop>
+                     </stops>
+                  </LinearGradient>
+               </fill>
+            </Text>
+            <Text fill="WHITE" layoutX="137.0" layoutY="73.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Since 1930" />
+         </children>
+      </AnchorPane>
+   </left>
+   <center>
+      <AnchorPane prefHeight="720.0" prefWidth="680.0" style="-fx-background-color: #2B3856;" BorderPane.alignment="CENTER">
+         <children>
+            <AnchorPane layoutX="141.0" layoutY="163.0" prefHeight="394.0" prefWidth="483.0" style="-fx-background-color: white;" styleClass="loginanchor">
+               <children>
+                  <Text layoutX="95.0" layoutY="49.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign in" wrappingWidth="101.7230224609375">
+                     <font>
+                        <Font name="Segoe UI Black" size="19.0" />
+                     </font>
+                  </Text>
+                  <Text layoutX="97.0" layoutY="71.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Authorised staff and administrators only">
+                     <font>
+                        <Font name="Google Sans Regular" size="12.0" />
+                     </font></Text>
+                  <VBox layoutX="96.0" layoutY="120.0" prefHeight="51.0" prefWidth="290.0">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Useraname">
+                           <VBox.margin>
+                              <Insets bottom="2.0" />
+                           </VBox.margin>
+                           <font>
+                              <Font name="Google Sans Regular" size="12.0" />
+                           </font>
+                        </Text>
+                        <TextField fx:id="getUserName" promptText="Enter your username">
+                           <opaqueInsets>
+                              <Insets />
+                           </opaqueInsets>
+                           <cursor>
+                              <Cursor fx:constant="TEXT" />
+                           </cursor>
+                        </TextField>
+                     </children>
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                  </VBox>
+                  <VBox layoutX="94.0" layoutY="187.0" prefHeight="46.0" prefWidth="291.0">
+                     <children>
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Password">
+                           <font>
+                              <Font name="Google Sans Regular" size="12.0" />
+                           </font></Text>
+                        <PasswordField fx:id="getPassword" promptText="Enter the password">
+                           <cursor>
+                              <Cursor fx:constant="TEXT" />
+                           </cursor></PasswordField>
+                     </children>
+                  </VBox>
+                  <Button fx:id="signbtn" layoutX="93.0" layoutY="315.0" mnemonicParsing="false" onAction="#clickSignButton" prefHeight="26.0" prefWidth="290.0" styleClass="login-button" text="Sign in">
+                     <cursor>
+                        <Cursor fx:constant="HAND" />
+                     </cursor></Button>
+                  <Text layoutX="198.0" layoutY="274.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sign in to login" />
+                  <Separator layoutX="93.0" layoutY="265.0" prefHeight="9.0" prefWidth="95.0" />
+                  <Separator layoutX="290.0" layoutY="265.0" prefHeight="9.0" prefWidth="95.0" />
+               </children>
+            </AnchorPane>
+            <Button layoutX="712.0" layoutY="14.0" mnemonicParsing="false" styleClass="power-button" text="✕" textFill="WHITE" />
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>

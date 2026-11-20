@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<BorderPane fx:id="layoutBorder" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="1280.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.LayoutController">
+   <left>
+      <VBox prefHeight="720.0" prefWidth="250.0" style="-fx-background-color: #041D56;" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+         <children>
+            <HBox prefHeight="72.0" prefWidth="250.0" style="-fx-border-color: #2B3856; -fx-border-width: 0 0 2 0;" styleClass="navigation">
+               <children>
+                  <ImageView fitHeight="72.0" fitWidth="100.0" opacity="0.7" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/SGIwhite_upscayl_4x_digital-art-4x.png" />
+                     </image>
+                  </ImageView>
+                  <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Lanka Soka Gakkai" wrappingWidth="161.33675003051758">
+                     <font>
+                        <Font name="Arial Black" size="15.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="2.0" top="20.0" />
+                     </HBox.margin>
+                  </Text>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" />
+               </VBox.margin>
+            </HBox>
+            <Button fx:id="dashboardbtn" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickDashboardbtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Dashboard" textFill="#2b3856">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding></Button>
+            <Button fx:id="memberbtn" alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clickMemberbtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Members" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding></Button>
+            <Button alignment="BASELINE_LEFT" mnemonicParsing="false" onAction="#clicksupplierbtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Suppliers" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+            <Button alignment="BASELINE_LEFT" layoutX="10.0" layoutY="140.0" mnemonicParsing="false" onAction="#clickStockitembtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Stock Items" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+            <Button alignment="BASELINE_LEFT" layoutX="10.0" layoutY="166.0" mnemonicParsing="false" onAction="#clickPurchasebtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Purchases" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+            <Button fx:id="salebtn" alignment="BASELINE_LEFT" layoutX="10.0" layoutY="192.0" mnemonicParsing="false" onAction="#clickSalebtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Sales" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+            <Button fx:id="fundbtn" alignment="BASELINE_LEFT" layoutX="10.0" layoutY="219.0" mnemonicParsing="false" onAction="#clickfundbtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Funds" textFill="#fffefe">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+            <Button fx:id="eventbtn" alignment="BASELINE_LEFT" layoutX="10.0" layoutY="245.0" mnemonicParsing="false" onAction="#clickEventbtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Events" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+            <Button alignment="BASELINE_LEFT" layoutX="10.0" layoutY="272.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Participation" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+            <Button alignment="BASELINE_LEFT" layoutX="10.0" layoutY="298.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Reports" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+            <Button alignment="BASELINE_LEFT" layoutX="10.0" layoutY="324.0" mnemonicParsing="false" onAction="#clickDistrictbtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Districts" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+            <Button alignment="BASELINE_LEFT" layoutX="10.0" layoutY="487.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Backup &amp; Restore" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+            <Button fx:id="staffbtn" alignment="BASELINE_LEFT" layoutX="10.0" layoutY="527.0" mnemonicParsing="false" onAction="#clickStaffbtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Staff" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <VBox.margin>
+                  <Insets bottom="30.0" />
+               </VBox.margin>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+            <Button fx:id="logOutbtn" alignment="BASELINE_LEFT" cache="true" mnemonicParsing="false" onAction="#clickLogOutbtn" prefHeight="40.0" prefWidth="250.0" styleClass="exit-button" text="⏻   Log out             " textFill="RED">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+         </children>
+         <opaqueInsets>
+            <Insets />
+         </opaqueInsets>
+      </VBox>
+   </left>
+   <center>
+      <AnchorPane fx:id="dashboardPane" prefHeight="720.0" prefWidth="1030.0" style="-fx-background-color: #F2F0EB;" BorderPane.alignment="CENTER" />
+   </center>
+</BorderPane>
