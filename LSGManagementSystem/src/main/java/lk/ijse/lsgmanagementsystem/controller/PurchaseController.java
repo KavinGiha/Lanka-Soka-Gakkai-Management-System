@@ -121,7 +121,7 @@ public class PurchaseController  implements Initializable{
         
         removeT.setCellFactory(col -> new TableCell<Purchase, Void>() {
 
-            private Button btn = new Button(" ✕ ");
+            private Button btn = new Button("   🗑 ");
 
             {
                 btn.setStyle("-fx-background-color:white;-fx-text-fill:red;");
@@ -234,13 +234,14 @@ public class PurchaseController  implements Initializable{
             ResultSet result = stmt.executeQuery(query);
 
             while (result.next()) {
-                int id = result.getInt("purchase_id");
-                String date = result.getString("date");
-                Double total = result.getDouble("total");
+                int id         = result.getInt("purchase_id");
+                String date    = result.getString("date");
+                Double total   = result.getDouble("total");
                 String supname = result.getString("name");
+                String pId     = String.format("PU%04d", id);
                 
                 ca= new PurchaseTable(
-                        "P00"+id,
+                        pId,
                         date,
                         total,
                         supname);
@@ -315,6 +316,7 @@ public class PurchaseController  implements Initializable{
 
     }
     private void category(){
+        
         List<String> category=new ArrayList<>();
         try{
             Connection conn = DBConnection.getInstance().getconnection();
@@ -325,8 +327,10 @@ public class PurchaseController  implements Initializable{
             while(result.next()){
                 category.add(result.getString("category_name"));
             }
+            
             TextFields.bindAutoCompletion(categorytext, category);
             stmt.close();
+            
         }catch(SQLException e){
             
         }
@@ -384,6 +388,7 @@ public class PurchaseController  implements Initializable{
             if(sid<0){
                 return;
             }
+            
             Connection conn = DBConnection.getInstance().getconnection();
             String query = "SELECT * FROM stock_items WHERE supplier_id = ?";
             
@@ -475,6 +480,7 @@ public class PurchaseController  implements Initializable{
     }
     @FXML
     void clickpurchasebtn(ActionEvent event) {
+        
         String user = categorybox.getSelectionModel().getSelectedItem();
         
         if (user == null) {
@@ -509,7 +515,7 @@ public class PurchaseController  implements Initializable{
         order.setTotal(tot);
         
         placeOrder(order);
-        clearForm();
+        
     }
 
     public void placeOrder(Purchase order) {
@@ -538,6 +544,8 @@ public class PurchaseController  implements Initializable{
                         order.setPid(rs.getInt(1));
                         addOrderDetails(conn, order);
                         new Alert(Alert.AlertType.INFORMATION, "Items are purchased successfully").show();
+                        addtoItems();
+                        loadItemtable();
 
                     } else {
                         throw new SQLException("Something went wrong!!!");
@@ -573,7 +581,30 @@ public class PurchaseController  implements Initializable{
         }
 
     }
+    private void addtoItems(){
 
+        try{
+            for (Purchase items : cartTbList) {
+                Connection conn = DBConnection.getInstance().getconnection();
+               
+                    String query = "Update stock_items set quantity= quantity + ?, unit_price= ?  where item_id= ?";
+                    PreparedStatement stmt1 = conn.prepareStatement(query);
+
+                    stmt1.setInt(1, items.getQty());
+                    stmt1.setDouble(2, items.getPrice());
+                    stmt1.setInt(3, items.getItemId());
+                    int result = stmt1.executeUpdate();
+                    if(result>0){
+                        System.out.println("Items updated");
+                    }else{
+                        System.out.println("Something went wrong");
+                    }     
+            }
+           
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+    }
     public void addOrderDetails(Connection conn, Purchase order) throws Exception {
 
         for (PurchaseDetail orderDetials : order.getOrderlist()) {

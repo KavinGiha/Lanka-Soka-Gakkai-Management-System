@@ -99,22 +99,25 @@ public class FundController implements Initializable{
         }
     }
     private void setLabel(){
+           Date date = new Date();
         try {
 
             Connection conn = DBConnection.getInstance().getconnection();
-            String query = "SELECT SUM(amount) AS TOTAL FROM fund_contribution ";
-            Statement stmt = conn.createStatement();
-            ResultSet result = stmt.executeQuery(query);
+            String q="""
+                     SELECT amount FROM fund_contribution AS AMOUNT WHERE date = ?;
+                     """;
+            
+            PreparedStatement stmt = conn.prepareStatement(q);
+            stmt.setDate(1,  new java.sql.Date(date.getTime()));             
+            ResultSet result = stmt.executeQuery();
 
             while (result.next()) {
-                System.out.println("hi");
-                Double tot = result.getDouble("TOTAL");
-                System.out.println(tot);
-                amountlabel.setText(Double.toString(tot));
+                double amount=result.getDouble("AMOUNT");
+                System.out.println(amount);
+                amountlabel.setText(Double.toString(amount));
                 
             }
-
-            
+   
             stmt.close();
 
         } catch (SQLException e) {
@@ -158,6 +161,7 @@ public class FundController implements Initializable{
         setTexts();
         userdata();
         setLabel();
+        //get();
     }
     private void clearForm(){
         memberText.clear();
@@ -237,7 +241,7 @@ public class FundController implements Initializable{
                 fundlis.add(ca);
             }
           
-            
+            stmt.close();
         }catch(SQLException e){
             e.printStackTrace();
         } 

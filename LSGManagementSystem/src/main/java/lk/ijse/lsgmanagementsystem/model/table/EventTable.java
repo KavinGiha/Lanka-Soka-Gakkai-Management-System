@@ -4,7 +4,7 @@ import java.time.LocalTime;
 import java.util.Date;
 
 public class EventTable {
-    private int event_id; 
+    private String event_id; 
     private int user_id; 
     private String title;
     private Date event_date;
@@ -21,11 +21,11 @@ public class EventTable {
         this.status = status;
     }
 
-    public void setEvent_id(int event_id) {
+    public void setEvent_id(String event_id) {
         this.event_id = event_id;
     }
 
-    public int getEvent_id() {
+    public String getEvent_id() {
         return event_id;
     }
 

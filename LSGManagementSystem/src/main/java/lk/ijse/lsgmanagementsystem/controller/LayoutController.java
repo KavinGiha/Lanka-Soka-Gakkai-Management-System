@@ -68,6 +68,10 @@ public class LayoutController implements Initializable{
          selectFxmlfile("Event");
     }
     @FXML
+    void clickparticipationbtn(ActionEvent event) throws IOException {
+        selectFxmlfile("EventParticipation");
+    }
+    @FXML
     void clickStockitembtn(ActionEvent event) throws IOException {
          selectFxmlfile("StockItems");
     }

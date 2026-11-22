@@ -15,6 +15,7 @@ import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -23,7 +24,9 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 
@@ -33,7 +36,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import lk.ijse.lsgmanagementsystem.db.DBConnection;
 import lk.ijse.lsgmanagementsystem.model.Event;
-import lk.ijse.lsgmanagementsystem.model.enums.EventTypes;
 import lk.ijse.lsgmanagementsystem.model.table.EventTable;
 
 public class EventController implements Initializable {
@@ -57,6 +59,9 @@ public class EventController implements Initializable {
 
     @FXML
     private ChoiceBox<String> statusbox;
+    
+    @FXML
+    private ComboBox<String> selectevent;
 
     @FXML
     private TableColumn<?, ?> timeT;
@@ -72,54 +77,109 @@ public class EventController implements Initializable {
     
     @FXML
     private TextField starttimetext;
-    
-    @FXML
-    private ChoiceBox<EventTypes> typebox;
-
+ 
     @FXML
     private TableColumn<?, ?> venueT;
+    
+    @FXML
+    private TableColumn<?, ?> idT;
+
 
     @FXML
     private TextField venuetext;
     
+    @FXML
+    private Label information;
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        idT.setCellValueFactory(new PropertyValueFactory<>("event_id"));
         dateT.setCellValueFactory(new PropertyValueFactory<>("event_date"));
         timeT.setCellValueFactory(new PropertyValueFactory<>("time"));
         titleT.setCellValueFactory(new PropertyValueFactory<>("title"));
         venueT.setCellValueFactory(new PropertyValueFactory<>("venue"));
         statusT.setCellValueFactory(new PropertyValueFactory<>("status"));
+        {
+            statusT.setStyle("-fx-text-fill:#66CD00;");
+        }    
         setChoiceboxes();
         loadeventTable();
     }
 
     @FXML
     void clickCancelbtn(ActionEvent event) {
+        try {
+            if (selectevent.getValue() == null) {
+                new Alert(Alert.AlertType.INFORMATION, 
+                        "Please Select event to CANCEL").show();
+                return;
+            }
 
+            String selevent = selectevent.getValue();
+            String iid = selevent.substring(1, 4);
+            int id = Integer.parseInt(iid);
+            
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setContentText("Do you want to Cancel \n "+selevent);
+            Optional<ButtonType> res = alert.showAndWait();
+        
+            if (res.isEmpty()) {
+                selectevent.setValue(null);
+                return;
+            }else if(res.get() == ButtonType.OK){
+                Connection conn = DBConnection.getInstance().getconnection();
+                String query = "Update events set status= ? where event_id= ?";
+
+                PreparedStatement stmt = conn.prepareStatement(query);
+                stmt.setString(1, "Cancel");
+                stmt.setInt(2, id);
+                int result = stmt.executeUpdate();
+                if (result > 0) {
+                    new Alert(Alert.AlertType.INFORMATION,
+                            "Event Canceled").show();
+                    loadeventTable();
+                    clearForm();
+                }
+                stmt.close(); 
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } 
     }
-
+    public void clearForm(){
+        titletext.clear();
+        datepicker.setValue(null);
+        venuetext.clear();
+        starttimetext.clear();
+        endTimetext.clear();
+        information.setText("");
+        selectevent.setValue(null);
+    }
     @FXML
     void clickClearbtn(ActionEvent event) {
-
+        clearForm();
     }
 
     @FXML
     void clickSavebtn(ActionEvent event) {
-        
+       
         DateTimeFormatter formatter=DateTimeFormatter.ofPattern("HH:MM");
         
         String title=titletext.getText().trim();
-        typebox.getSelectionModel().getSelectedItem();
         LocalDate date=datepicker.getValue();
         String venue=venuetext.getText().trim();
         String stime=starttimetext.getText().trim();
         String ltime=endTimetext.getText().trim();
-        EventTypes type=typebox.getValue();
         String status = statusbox.getSelectionModel().getSelectedItem();
+        
         if(titletext.getText().isEmpty()){
-            new Alert(Alert.AlertType.INFORMATION, "Please enter the title").show();
+            
+            information.setText("Please enter the title");
         }else if(venuetext.getText().isEmpty()){
-            new Alert(Alert.AlertType.INFORMATION, "Please enter the venue").show();
+            information.setText("Please enter the venue");
+        }else if(date==null){
+            information.setText("Required date");
         }
         else{
             
@@ -128,12 +188,20 @@ public class EventController implements Initializable {
                 LocalTime fltime = LocalTime.parse(ltime, formatter);
                 Date sqldate = Date.valueOf(date);
                 info.setText(venue+" is booked"+ stime +"-"+ltime+"on "+date);
-                Event newevent = new Event(2, title, sqldate, venue, Time.valueOf(fstime), Time.valueOf(fltime), status);
-                newevent.setType(type);
+                Event newevent = new Event(2, 
+                        title, 
+                        sqldate, 
+                        venue, 
+                        Time.valueOf(fstime), 
+                        Time.valueOf(fltime), 
+                        status);
+                
                 addEvent(newevent);
+                clearForm();
                 loadeventTable();
             } catch (DateTimeParseException e) {
-                new Alert(Alert.AlertType.ERROR, "Invalid time format\nuse HH:MM").show();
+                new Alert(Alert.AlertType.WARNING, 
+                        "Invalid time format\nuse HH:MM").show();
             }
         }
         
@@ -141,10 +209,33 @@ public class EventController implements Initializable {
     }
     private void setChoiceboxes(){
 
-        typebox.getItems().addAll(EventTypes.values());
         statusbox.getItems().add("Sheduled");
         statusbox.setValue("Sheduled");
+        List<String> events = new ArrayList<>();
+        try {
+            
+            Connection conn = DBConnection.getInstance().getconnection();
+            String query = "SELECT * FROM events";
+            Statement stmt = conn.createStatement();
+
+            ResultSet result = stmt.executeQuery(query);
+            while (result.next()) {
+                int id = result.getInt("event_id");
+                String title = result.getString("title");
+                events.add(String.format("E%03d",id)+title);
+            }
+            stmt.close();
+            selectevent.getItems().addAll(events);
         
+        } catch (SQLException e) {
+
+        }
+        
+    }
+    
+    @FXML
+    void selectEvent(ActionEvent event) {
+       
     }
     public void addEvent(Event event) {
 
@@ -166,6 +257,7 @@ public class EventController implements Initializable {
             if (result > 0) {
                
                 new Alert(Alert.AlertType.INFORMATION, "Event saved successfully!").show();
+                setChoiceboxes();
             } else {
              
                 new Alert(Alert.AlertType.INFORMATION, "Something went wrong!").show();
@@ -189,7 +281,14 @@ public class EventController implements Initializable {
         
         for (Event mem : memlist) {
             String time = mem.getStart_time().toString()+"-"+mem.getEnd_time().toString();
-            EventTable custbl = new EventTable( mem.getUser_id(), mem.getTitle(), mem.getEvent_date(),mem.getVenue(),time, mem.getStatus());
+            EventTable custbl = new EventTable(
+                    mem.getUser_id(),
+                    mem.getTitle(),
+                    mem.getEvent_date(),
+                    mem.getVenue(),
+                    time, 
+                    mem.getStatus());
+            custbl.setEvent_id(String.format("E%03d", mem.getEvent_id()));
             eventoblis.add(custbl);
         }
         
@@ -208,10 +307,7 @@ public class EventController implements Initializable {
         try {
 
             Connection conn = DBConnection.getInstance().getconnection();
-
-            // SELECT * FROM customer
             String query = "SELECT * FROM events";
-
             Statement stmt = conn.createStatement();
 
             ResultSet result = stmt.executeQuery(query);
@@ -225,7 +321,9 @@ public class EventController implements Initializable {
                 Time stime = result.getTime("start_time");
                 Time etime = result.getTime("end_time");
                 String status = result.getString("status");
-
+                if(status.equals("Sheduled")){
+                    
+                }
                 Event event = new Event(uid,title,date,venue,stime,etime,status);
                 event.setEvent_id(eid);
                 cusList.add(event);

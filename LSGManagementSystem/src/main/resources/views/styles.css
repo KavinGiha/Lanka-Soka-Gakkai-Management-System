@@ -37,6 +37,22 @@
     -x-scale:1.10;
      
 }
+.quick-button:selected{
+    -fx-background-color: #006400 ;
+}
+.dashbord-button{
+    -fx-background-color: #121214 ;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+}
+.dashbord-button:hover{
+    /*-fx-background-color: #041D56 ;#2B49B3*/
+    -fx-background-color: linear-gradient(  #041D56, #2B49B3);
+
+}
+.layout{
+    -fx-background-color: linear-gradient( to right, #C0C0C0,#F2F0EB);
+}
 
 .login-button {
     -fx-background-color: #ffffff;
@@ -95,15 +111,19 @@
 .table-view {
      -fx-background-color: white;
      -fx-border-color: #DCE3EC;
+     -fx-background-radius:8px;
+     -fx-border-radius: 8px;
 }
-.table-view.column-header{
+
+.table-view.column-header-background {
      -fx-background-color: #203E60;    
 }
 .table-row-cell{
-
+    
 }
 .table-row-cell:selected {
      -fx-background-color:#DCE8F5;
+      -fx-text-fill: #203E60;
 }
 
 /* meka texts #105040 */

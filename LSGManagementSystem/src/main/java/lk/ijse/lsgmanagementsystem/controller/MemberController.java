@@ -100,6 +100,9 @@ public class MemberController implements Initializable{
     private Label membercount;
     
     @FXML
+    private Label info;
+    
+    @FXML
     private Button registerbtn;
     
     @Override
@@ -132,6 +135,7 @@ public class MemberController implements Initializable{
         addresstext.clear();
         emailtext.clear();
         statusbox.setValue(Status.ACTIVE);
+        info.setText("");
         registerbtn.setDisable(false);
     }
     void setLabels() {
@@ -162,10 +166,12 @@ public class MemberController implements Initializable{
         Status status = statusbox.getSelectionModel().getSelectedItem();
         Date date=new Date();
         
-        if(fullnametext.getText().isEmpty()&& !name.matches(NAME_REGEX)){
-            new Alert(Alert.AlertType.ERROR, "Double check the Name!").show();
-        }else if(mobiletext.getText().isEmpty()&& !number.matches(PHONE_REGEX)){
-            new Alert(Alert.AlertType.ERROR, "Invalid phone number").show();
+        if(fullnametext.getText().isEmpty()|| !name.matches(NAME_REGEX)){
+            info.setText("Double check the Name!");
+            //new Alert(Alert.AlertType.ERROR, "Double check the Name!").show();
+        }else if(mobiletext.getText().isEmpty()|| !number.matches(PHONE_REGEX)){
+            info.setText("Invalid phone number");
+            //new Alert(Alert.AlertType.ERROR, "Invalid phone number").show();
         }else{
             Member newMember = new Member(category,
                     district,
@@ -176,11 +182,11 @@ public class MemberController implements Initializable{
                     date,
                     status);
             addMember(newMember);
- 
+             clearForm();
         }
         
         sorted();
-        clearForm();
+       
     }
     private void sorted() {
         List<Member> memberlist = getAllMembers();
@@ -437,7 +443,8 @@ public class MemberController implements Initializable{
         
         registerbtn.setDisable(true);
         if (fullnametext.getText().isEmpty() || emailtext.getText().isEmpty()) {
-            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+            info.setText("Something went wrong!");
+            //new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
             registerbtn.setDisable(false);
             return;
         }
@@ -464,9 +471,12 @@ public class MemberController implements Initializable{
                 Status status = statusbox.getSelectionModel().getSelectedItem();
                 
                 if (fullnametext.getText().isEmpty() && !name.matches(NAME_REGEX)) {
-                    new Alert(Alert.AlertType.ERROR, "Double check the Name!").show();
+                    info.setText("Double check the Name!");
+                    //new Alert(Alert.AlertType.ERROR, "Double check the Name!").show();
                 } else if (mobiletext.getText().isEmpty() && !number.matches(PHONE_REGEX)) {
-                    new Alert(Alert.AlertType.ERROR, "Invalid phone number").show();
+                    info.setText("Invalid phone number");
+                    
+                    //new Alert(Alert.AlertType.ERROR, "Invalid phone number").show();
                 } else {
                     Member newMember = new Member(
                             category,
@@ -521,6 +531,11 @@ public class MemberController implements Initializable{
     }
     @FXML
     void clickDeletebtn(ActionEvent event) {
+       
+        if(idbox.getValue()==null){
+            info.setText("Please selet a member to delete");
+            return;
+        }
         int id = idbox.getSelectionModel().getSelectedItem();
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setContentText("Do you want to Delete \n" +fullnametext.getText());

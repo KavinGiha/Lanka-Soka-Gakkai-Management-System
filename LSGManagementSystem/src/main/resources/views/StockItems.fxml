@@ -64,7 +64,7 @@
       </AnchorPane>
       <AnchorPane layoutX="7.0" layoutY="149.0" prefHeight="559.0" prefWidth="710.0" style="-fx-background-color: white; -fx-background-radius: 20 0 0 20;">
          <children>
-            <TableView fx:id="itemTable" layoutX="8.0" layoutY="46.0" prefHeight="470.0" prefWidth="698.0">
+            <TableView fx:id="itemTable" layoutX="6.0" layoutY="51.0" prefHeight="498.0" prefWidth="698.0">
               <columns>
                 <TableColumn fx:id="idT" prefWidth="64.7999849319458" text="Id" />
                 <TableColumn fx:id="itemT" prefWidth="146.4000244140625" text="Item" />
@@ -74,19 +74,19 @@
                   <TableColumn fx:id="qtyT" prefWidth="85.60003662109375" text="Qty" />
               </columns>
             </TableView>
-            <Text layoutX="14.0" layoutY="24.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Stock items">
+            <Text layoutX="15.0" layoutY="26.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Stock items">
                <font>
-                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+                  <Font name="Yu Gothic UI Semibold" size="15.0" />
                </font>
             </Text>
          </children>
       </AnchorPane>
       <AnchorPane layoutX="721.0" layoutY="149.0" prefHeight="559.0" prefWidth="291.0" style="-fx-background-color: white; -fx-background-radius: 0 20 20 0;" styleClass="colordcard">
          <children>
-            <TableView fx:id="categoryTable" layoutX="3.0" layoutY="309.0" prefHeight="242.0" prefWidth="287.0">
+            <TableView fx:id="categoryTable" layoutX="3.0" layoutY="309.0" prefHeight="235.0" prefWidth="287.0">
               <columns>
-                <TableColumn fx:id="cidT" prefWidth="77.60003662109375" text="Id" />
-                <TableColumn fx:id="cstockCategoryT" prefWidth="233.59991455078125" text="Stock_categorie" />
+                <TableColumn fx:id="cidT" prefWidth="98.4000244140625" text="Id" />
+                <TableColumn fx:id="cstockCategoryT" prefWidth="185.5999755859375" text="Stock_categorie" />
               </columns>
             </TableView>
             <Text layoutX="101.0" layoutY="284.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Availble categories">

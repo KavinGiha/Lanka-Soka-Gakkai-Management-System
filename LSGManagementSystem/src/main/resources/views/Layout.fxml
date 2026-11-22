@@ -128,7 +128,7 @@
                   <Insets left="40.0" />
                </padding>
             </Button>
-            <Button alignment="BASELINE_LEFT" layoutX="10.0" layoutY="272.0" mnemonicParsing="false" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Participation" textFill="WHITE">
+            <Button alignment="BASELINE_LEFT" layoutX="10.0" layoutY="272.0" mnemonicParsing="false" onAction="#clickparticipationbtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Participation" textFill="WHITE">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="14.0" />
                </font>

@@ -94,9 +94,12 @@ public class SuppliersController implements Initializable{
 
     @FXML
     private Button updatebtn;
-
-    private int activesupcount = 0;
-    private int deactivesupcount = 0;
+    
+    @FXML
+    private Label info;
+    
+    int acount;
+    int dcount;
 
     private final String NAME_REGEX = "^[A-Za-z]+(?:\\s+[A-Za-z]+)*$";
     private final String PHONE_REGEX = "^(?:(?:\\+94|0094|94)[\\s.-]?(?:0)?[1-9]\\d{8}|0(?:[1-9]\\d{8}))$";
@@ -118,6 +121,9 @@ public class SuppliersController implements Initializable{
         suggest();
         loadsupplieridBox();
         setlabels();
+        statusbox.getItems().addAll(Status.ACTIVE);
+        statusbox.setValue(Status.ACTIVE);
+        
     }
     
     private void loadSupplierTable() {
@@ -168,15 +174,15 @@ public class SuppliersController implements Initializable{
         }
     }
     public void setlabels(){
+
+        activesup.setText(Integer.toString(acount));
+        deletedsup.setText(Integer.toString(dcount));
         
-        activesup.setText(Integer.toString(activesupcount));
-        deletedsup.setText(Integer.toString(deactivesupcount));
-        
-        statusbox.getItems().add(Status.ACTIVE);
-        statusbox.setValue(Status.ACTIVE);
     }
     
     public List<SupplierTable> getAllSuppliers() {
+        acount=0;
+        dcount=0;
         List<SupplierTable> suplist = new ArrayList<SupplierTable>();
         SupplierTable sup = null;
         try {
@@ -202,11 +208,12 @@ public class SuppliersController implements Initializable{
                             Status.ACTIVE);
                     sup.setId(id);
                     suplist.add(sup);
-                    activesupcount++;
-                }else{
-                    deactivesupcount++;
+                    acount+=1;
+                }else if(status.equals("DEACTIVE")){
+                    dcount+=1;
                 }
             }
+            
 
             stmt.close();
             //conn.close();
@@ -263,11 +270,14 @@ public class SuppliersController implements Initializable{
         Supplier sup =null;
         
         if (nametext.getText().isEmpty() || !name.matches(NAME_REGEX)) {
-            new Alert(Alert.AlertType.ERROR, "Double check the Name!").show();
+            info.setText("Double check the Name!");
+            //new Alert(Alert.AlertType.ERROR, "Double check the Name!").show();
         } else if (phonetext.getText().isEmpty() || !phone.matches(PHONE_REGEX)) {
-            new Alert(Alert.AlertType.ERROR, "Invalid phone number").show();
+            info.setText("Invalid phone number");
+            //new Alert(Alert.AlertType.ERROR, "Invalid phone number").show();
         } else if (emailtext.getText().isEmpty() || !email.matches(EMAIL_REGEX)) {
-            new Alert(Alert.AlertType.ERROR, "Invalid email number").show();
+            info.setText("Invalid email number");
+            //new Alert(Alert.AlertType.ERROR, "Invalid email number").show();
         } else {
             sup = new Supplier(name,
                     category,
@@ -275,11 +285,12 @@ public class SuppliersController implements Initializable{
                     email,
                     Status.ACTIVE);    
         }
-        if(perform.equals("ADD")){
+        if(perform.equals("ADD")&& sup!=null){
+            System.out.println("hi");
             addSupplier(sup);
             clearForm();
             
-        }else if(perform.equals("UPDATE")){
+        }else if(perform.equals("UPDATE")&& sup!=null){
             int id = getselectid();
             if (id == 0) {
                 return;
@@ -294,6 +305,7 @@ public class SuppliersController implements Initializable{
     }    
     @FXML
     void clickaddbtn(ActionEvent event) {
+        info.setText("");
         addorUpdatesup("ADD");
 
     }
@@ -304,6 +316,7 @@ public class SuppliersController implements Initializable{
         phonetext.clear();
         emailtext.clear();
         idbox.setValue(null);
+        info.setText("");
         addsupplierbtn.setDisable(false);
     }
 
@@ -352,6 +365,7 @@ public class SuppliersController implements Initializable{
     }
     @FXML
     void selectid(ActionEvent event) {
+        info.setText("");
         addsupplierbtn.setDisable(true);
         int id =getselectid();
         if(id==0){
@@ -375,6 +389,7 @@ public class SuppliersController implements Initializable{
 
     @FXML
     void clickdeletebtn(ActionEvent event) {
+        info.setText("");
         int id = getselectid();
         if (id == 0) {
             return;
@@ -397,6 +412,7 @@ public class SuppliersController implements Initializable{
                     new Alert(Alert.AlertType.INFORMATION, "Supplier Deleted successfully!").show();
                     loadSupplierTable();
                     setlabels();
+                    clearForm();
                 }else{
                     new Alert(Alert.AlertType.INFORMATION, "Something went wrong").show();
                 }
@@ -472,9 +488,11 @@ public class SuppliersController implements Initializable{
     }
     @FXML
     void clickupdatebtn(ActionEvent event) {
+        info.setText("");
         addsupplierbtn.setDisable(true);
         if (nametext.getText().isEmpty() || emailtext.getText().isEmpty()) {
-            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+            info.setText("Something went wrong!");
+            //new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
             addsupplierbtn.setDisable(false);
             return;
         }
