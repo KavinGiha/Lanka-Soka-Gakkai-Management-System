@@ -101,6 +101,8 @@ public class PurchaseController  implements Initializable{
     @FXML
     private TableView<PurchaseTable> purchaseDetails;
     
+    @FXML
+    private Label info;
    
     @FXML
     private Label totallabel;
@@ -167,10 +169,12 @@ public class PurchaseController  implements Initializable{
     @FXML
     void clickadditembtn(ActionEvent event) {
         if(itemnameText.getText().isEmpty()||categorytext.getText().isEmpty()){
-             new Alert(Alert.AlertType.WARNING, "Need more details").show();
+            info.setText("Need more details");
+            //new Alert(Alert.AlertType.WARNING, "Need more details").show();
              return;
         }else if(supcombo.getValue()==null){
-            new Alert(Alert.AlertType.WARNING, "Select supplier for \nthe new item").show();
+            info.setText("Select supplier for the new item");
+            //new Alert(Alert.AlertType.WARNING, "Select supplier for \nthe new item").show();
         }
         String item = itemnameText.getText().trim();
         String cate = categorytext.getText().trim();
@@ -273,14 +277,17 @@ public class PurchaseController  implements Initializable{
         totallabel.setText("0.0");
         cartTbList.clear();
         tot = 0;
+        info.setText("");
     }
     private void clean(){
         itemidselect.setValue(null);
         qtyText.clear();
         costText.clear();
+        info.setText("");
     }
     @FXML
     void selectsupplier(ActionEvent event) {
+         info.setText("");
         loadItemBox();
     }
 

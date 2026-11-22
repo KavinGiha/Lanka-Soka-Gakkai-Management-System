@@ -40,7 +40,7 @@
                         <Font name="Google Sans Regular" size="14.0" />
                      </font>
                   </Text>
-                  <Label layoutX="194.0" layoutY="18.0" text="10">
+                  <Label fx:id="qtyLabel" layoutX="194.0" layoutY="18.0" text="0">
                      <font>
                         <Font name="Yu Gothic UI Semibold" size="19.0" />
                      </font>

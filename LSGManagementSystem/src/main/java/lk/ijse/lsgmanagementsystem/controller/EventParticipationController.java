@@ -68,6 +68,10 @@ public class EventParticipationController implements Initializable{
     
     @FXML
     private Label info;
+    
+    @FXML
+    private Label venue;
+
     @FXML
     private ComboBox<String> statusbox;
     
@@ -170,9 +174,10 @@ public class EventParticipationController implements Initializable{
         int selection = eventbox.getValue().getId();
         List<EventPaTable> tblList= new ArrayList<>();
         EventPaTable eve=null;
+        String venuee;
         try{
             Connection conn = DBConnection.getInstance().getconnection();
-            String query ="SELECT p.participation_id,p.attended,m.full_name,m.address "
+            String query ="SELECT p.participation_id,p.attended,m.full_name,m.address,e.venue "
                     + "FROM event_participation p "
                     + "INNER JOIN events e ON p.event_id = e.event_id "
                     + "INNER JOIN member m ON p.member_id = m.member_id "
@@ -187,12 +192,32 @@ public class EventParticipationController implements Initializable{
                 String attend = result.getString("attended");
                 String mem = result.getString("full_name");
                 String address = result.getString("address");
+                
                 eve = new EventPaTable(attend,mem,id);
                 String stringid = String.format("EP%03d", id);
                 eve.setAddress(address);
                 eve.setStringId(stringid);
                 tblList.add(eve);
+                venuee =result.getString("venue");
+                venue.setText(venuee);
+                
             }
+           
+            
+            
+            String query2 ="SELECT COUNT(attended) AS ATTEND "
+                    + " FROM event_participation "
+                    + "WHERE attended ='Yes' and event_id =? ";
+            
+            PreparedStatement pstmt = conn.prepareStatement(query2);
+            pstmt.setInt(1, selection);
+            ResultSet result2 = pstmt.executeQuery();
+            
+            if(result2.next()){
+                 int count = result2.getInt("ATTEND");
+                 attendcount.setText(Integer.toString(count));
+            }
+            
            stmt.close();
         }catch(SQLException e){
             e.printStackTrace();

@@ -52,7 +52,7 @@
                         <Font name="Google Sans Regular" size="13.0" />
                      </font>
                   </Text>
-                  <Label fx:id="attendcount" layoutX="636.0" layoutY="40.0" text="43" textFill="#138e1a">
+                  <Label fx:id="attendcount" layoutX="636.0" layoutY="40.0" prefHeight="35.0" prefWidth="53.0" text="0" textFill="#138e1a">
                      <font>
                         <Font name="Yu Gothic UI Semibold" size="24.0" />
                      </font>
@@ -65,7 +65,7 @@
                   </Text>
                   <Separator layoutX="564.0" layoutY="80.0" prefHeight="0.0" prefWidth="122.0" />
                   <Separator layoutX="813.0" layoutY="80.0" prefHeight="0.0" prefWidth="122.0" />
-                  <Label layoutX="851.0" layoutY="45.0" prefHeight="18.0" prefWidth="46.0" text="----" textFill="#0d0448">
+                  <Label fx:id="venue" layoutX="832.0" layoutY="45.0" prefHeight="23.0" prefWidth="130.0" text="----" textFill="#0d0448">
                      <font>
                         <Font name="Google Sans Regular" size="18.0" />
                      </font>

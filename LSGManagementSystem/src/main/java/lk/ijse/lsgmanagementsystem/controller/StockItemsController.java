@@ -75,6 +75,10 @@ public class StockItemsController implements Initializable{
     @FXML
     private Label lowstock;
     
+    @FXML
+    private Label qtyLabel;
+
+    
     private int lowstockalert=0;
     
     private final String ITEM_REGEX = "^[A-Za-z]+(?:\\s+[A-Za-z]+)*$";
@@ -208,6 +212,8 @@ public class StockItemsController implements Initializable{
                 itemlist.add(sup);
                 
             }
+            setLabels();
+            stmt.close();
         }catch(SQLException e){
             e.printStackTrace();
         }
@@ -242,7 +248,34 @@ public class StockItemsController implements Initializable{
         itemTable.setItems(sortdata);
 
     }
+    private void setLabels(){
+        
+        try {
+            Connection conn = DBConnection.getInstance().getconnection();
+            String query = "SELECT COUNT(quantity) AS LOWQTY FROM stock_items WHERE quantity < 5 ";
+            Statement stmt = conn.createStatement();
+            ResultSet result = stmt.executeQuery(query);
+            
+            if (result.next()) {
+                int lowqty = result.getInt("LOWQTY");
+                lowstock.setText(Integer.toString(lowqty));
+              
+            }
+            String query2 = "SELECT COUNT(quantity) AS QTY FROM stock_items ";
+            Statement stmt2 = conn.createStatement();
+            ResultSet result2 = stmt2.executeQuery(query2);
 
+            if (result2.next()) {
+                int qty = result2.getInt("QTY");
+                qtyLabel.setText(Integer.toString(qty));
+
+            }
+            stmt.close();
+            stmt2.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 
     @FXML
     void clickClearbtn(ActionEvent event) {
