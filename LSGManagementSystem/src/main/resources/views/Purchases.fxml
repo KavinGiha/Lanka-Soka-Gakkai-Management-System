@@ -13,7 +13,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" style="-fx-background-color: #F2F0EB;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.PurchaseController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" styleClass="layout" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.PurchaseController">
    <children>
       <AnchorPane layoutX="7.0" prefHeight="50.0" prefWidth="1006.0" style="-fx-background-color: white;">
          <children>
@@ -43,11 +43,14 @@
                   <Font name="Yu Gothic UI Semibold" size="14.0" />
                </font>
             </Text>
-            <AnchorPane layoutX="12.0" layoutY="34.0" prefHeight="114.0" prefWidth="982.0" style="-fx-background-color: #E7E9EA;">
+            <AnchorPane layoutX="12.0" layoutY="34.0" prefHeight="114.0" prefWidth="982.0" styleClass="layout">
                <children>
                   <VBox layoutX="14.0" layoutY="27.0" prefHeight="50.0" prefWidth="211.0">
                      <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Item name" />
+                        <Text fill="#403b3bb8" strokeType="OUTSIDE" strokeWidth="0.0" text="Item name">
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="12.0" />
+                           </font></Text>
                         <TextField fx:id="itemnameText" prefHeight="32.0" prefWidth="196.0" style="-fx-background-color: white; -fx-background-radius: 10 10 10 10;">
                            <VBox.margin>
                               <Insets top="3.0" />
@@ -56,7 +59,10 @@
                   </VBox>
                   <VBox layoutX="275.0" layoutY="4.0" prefHeight="46.0" prefWidth="166.0">
                      <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="supplierid" />
+                        <Text fill="#403b3bb8" strokeType="OUTSIDE" strokeWidth="0.0" text="supplierid">
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="12.0" />
+                           </font></Text>
                         <ComboBox fx:id="supcombo" prefHeight="26.0" prefWidth="178.0" style="-fx-background-color: white; -fx-background-radius: 10 10 10 10;">
                            <VBox.margin>
                               <Insets top="3.0" />
@@ -65,14 +71,20 @@
                   </VBox>
                   <VBox layoutX="275.0" layoutY="52.0" prefHeight="50.0" prefWidth="166.0">
                      <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Category" />
+                        <Text fill="#403b3bb8" strokeType="OUTSIDE" strokeWidth="0.0" text="Category">
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="12.0" />
+                           </font></Text>
                         <TextField fx:id="categorytext" prefHeight="30.0" prefWidth="166.0" style="-fx-background-color: white; -fx-background-radius: 10 10 10 10;">
                            <VBox.margin>
                               <Insets top="3.0" />
                            </VBox.margin></TextField>
                      </children>
                   </VBox>
-                  <Button fx:id="additembtn" layoutX="740.0" layoutY="39.0" mnemonicParsing="false" onAction="#clickadditembtn" prefHeight="26.0" prefWidth="211.0" styleClass="login-button" text="Add " />
+                  <Button fx:id="additembtn" layoutX="740.0" layoutY="39.0" mnemonicParsing="false" onAction="#clickadditembtn" prefHeight="26.0" prefWidth="211.0" styleClass="login-button" text="Add ">
+                     <font>
+                        <Font name="Yu Gothic UI Semibold" size="12.0" />
+                     </font></Button>
                   <Label fx:id="info" layoutX="491.0" layoutY="49.0" prefHeight="18.0" prefWidth="237.0" textFill="RED">
                      <font>
                         <Font name="Google Sans Regular" size="12.0" />
@@ -128,7 +140,7 @@
                   <TextField fx:id="costText" prefHeight="33.0" prefWidth="143.0" style="-fx-background-radius: 10 10 10 10;" />
                </children>
             </VBox>
-            <Button fx:id="addbtn" layoutX="471.0" layoutY="139.0" mnemonicParsing="false" onAction="#clickAddbtn" prefHeight="32.0" prefWidth="77.0" styleClass="quick-button" text="Add">
+            <Button fx:id="addbtn" layoutX="471.0" layoutY="139.0" mnemonicParsing="false" onAction="#clickAddbtn" prefHeight="32.0" prefWidth="77.0" styleClass="quick-button" text="✚ Add">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="12.0" />
                </font>
@@ -170,16 +182,16 @@
                   <Font name="Yu Gothic UI Semibold" size="18.0" />
                </font>
             </Text>
-            <Label fx:id="totallabel" layoutX="155.0" layoutY="436.0" text="23000">
+            <Label fx:id="totallabel" layoutX="155.0" layoutY="436.0" text="0.00">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="18.0" />
                </font>
             </Label>
-            <AnchorPane layoutX="14.0" layoutY="38.0" prefHeight="75.0" prefWidth="526.0" style="-fx-background-color: #484547; -fx-background-radius: 20 20 20 20;">
+            <AnchorPane layoutX="14.0" layoutY="38.0" prefHeight="75.0" prefWidth="526.0" style="-fx-background-color: #E7E9EA; -fx-background-radius: 20 20 20 20;" styleClass="layout">
                <children>
                   <VBox layoutX="14.0" layoutY="12.0" prefHeight="50.0" prefWidth="184.0">
                      <children>
-                        <Text fill="#ffffffb8" strokeType="OUTSIDE" strokeWidth="0.0" text="Supplier" wrappingWidth="62.936676025390625">
+                        <Text fill="#403b3bb8" strokeType="OUTSIDE" strokeWidth="0.0" text="Supplier" wrappingWidth="62.936676025390625">
                            <VBox.margin>
                               <Insets bottom="3.0" />
                            </VBox.margin>
@@ -192,7 +204,7 @@
                   </VBox>
                   <VBox layoutX="249.0" layoutY="12.0" prefHeight="50.0" prefWidth="184.0">
                      <children>
-                        <Text fill="#ffffffb8" strokeType="OUTSIDE" strokeWidth="0.0" text="User" wrappingWidth="62.936676025390625">
+                        <Text fill="#403b3bb8" strokeType="OUTSIDE" strokeWidth="0.0" text="User" wrappingWidth="62.936676025390625">
                            <font>
                               <Font name="Yu Gothic UI Semibold" size="12.0" />
                            </font>

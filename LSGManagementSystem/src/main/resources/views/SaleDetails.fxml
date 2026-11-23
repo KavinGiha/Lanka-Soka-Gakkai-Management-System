@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" styleClass="layout" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+   <children>
+      <AnchorPane layoutX="10.0" prefHeight="50.0" prefWidth="1000.0" style="-fx-background-color: white; -fx-background-radius: 0 0 10 10;">
+         <children>
+            <Text layoutX="51.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="| Sales |">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="22.0" />
+               </font>
+            </Text>
+            <Text layoutX="157.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sale items and update stock automatically" />
+            <Separator layoutX="41.0" layoutY="40.0" prefHeight="9.0" prefWidth="339.0" />
+            <Label layoutX="915.0" layoutY="11.0" opacity="0.41" prefHeight="28.0" prefWidth="74.0" style="-fx-border-color: black; -fx-border-radius: 20 20 20 20;" text="Admin">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="17.0" />
+               </font>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <padding>
+                  <Insets left="10.0" right="2.0" />
+               </padding>
+            </Label>
+            <Separator layoutX="896.0" layoutY="6.0" orientation="VERTICAL" prefHeight="36.0" prefWidth="2.0" />
+            <Button layoutX="6.0" layoutY="11.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="36.0" style="-fx-background-color: none;" text="← ">
+               <font>
+                  <Font name="Google Sans Regular" size="13.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="14.0" layoutY="145.0" prefHeight="571.0" prefWidth="994.0" style="-fx-background-color: white; -fx-background-radius: 10 10 0 0;">
+         <children>
+            <TableView layoutX="14.0" layoutY="37.0" prefHeight="525.0" prefWidth="974.0">
+              <columns>
+                <TableColumn prefWidth="75.0" text="Id" />
+                <TableColumn prefWidth="200.8000030517578" text="Member" />
+                  <TableColumn prefWidth="172.0" text="User" />
+                  <TableColumn prefWidth="172.79998779296875" text="Sale_Date" />
+                  <TableColumn prefWidth="190.39996337890625" text="Payment_method" />
+                  <TableColumn prefWidth="164.7999267578125" text="Total" />
+              </columns>
+            </TableView>
+            <Text fill="#736a6a" layoutX="25.0" layoutY="25.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sale details" />
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="708.0" layoutY="62.0" prefHeight="70.0" prefWidth="297.0" styleClass="colordcard">
+         <children>
+            <Text fill="WHITE" layoutX="14.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Sale">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="16.0" />
+               </font>
+            </Text>
+            <Text fill="WHITE" layoutX="100.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="LKR.">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+            </Text>
+            <Label layoutX="132.0" layoutY="21.0" prefHeight="26.0" prefWidth="154.0" text="0.00" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="17.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+      <Text layoutX="54.0" layoutY="127.0" strokeType="OUTSIDE" strokeWidth="0.0" text="🔍" />
+      <TextField layoutX="73.0" layoutY="106.0" prefHeight="26.0" prefWidth="230.0" promptText="Search bar" style="-fx-background-color: none; -fx-border-color: Black; -fx-border-width: 0 0 1 0;" />
+   </children>
+</AnchorPane>

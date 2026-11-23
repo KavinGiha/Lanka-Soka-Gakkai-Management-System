@@ -15,7 +15,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" styleClass="layout" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.SaleController">
+<AnchorPane fx:id="saleanchor" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" styleClass="layout" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.SaleController">
    <children>
       <AnchorPane layoutX="13.0" prefHeight="50.0" prefWidth="1000.0" style="-fx-background-color: white;">
          <children>
@@ -53,15 +53,6 @@
             <Text layoutX="28.0" layoutY="139.0" strokeType="OUTSIDE" strokeWidth="0.0" text="🔍" />
             <TextField fx:id="searchbar" layoutX="48.0" layoutY="121.0" prefHeight="26.0" prefWidth="215.0" promptText="Search bar" style="-fx-background-color: none; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
             <ComboBox fx:id="categorybox" layoutX="291.0" layoutY="122.0" prefWidth="150.0" style="-fx-background-color: #E7E9EA;" />
-            <AnchorPane layoutX="434.0" layoutY="24.0" prefHeight="30.0" prefWidth="98.0" style="-fx-background-radius: 10 10 10 10; -fx-background-color: black;">
-               <children>
-                  <Text fill="WHITE" layoutX="20.0" layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Details">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                  </Text>
-               </children>
-            </AnchorPane>
             <Text layoutX="14.0" layoutY="35.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Select items">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="16.0" />
@@ -69,6 +60,12 @@
             </Text>
             <Spinner fx:id="qty" layoutX="460.0" layoutY="121.0" prefHeight="26.0" prefWidth="74.0" />
             <Text fill="#b7b3b3c4" layoutX="461.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Quantity" />
+            <Text fill="#b7b3b3c4" layoutX="291.0" layoutY="109.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Categories" />
+            <Button layoutX="434.0" layoutY="27.0" mnemonicParsing="false" onAction="#clickDetailbtn" prefHeight="26.0" prefWidth="98.0" styleClass="dashbord-button" text="Details" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Button>
          </children></AnchorPane>
       <AnchorPane layoutX="572.0" layoutY="62.0" prefHeight="635.0" prefWidth="441.0" style="-fx-background-color: white;" styleClass="colordcard">
          <children>
@@ -95,7 +92,7 @@
                   <Font name="Yu Gothic UI Semibold" size="23.0" />
                </font>
             </Label>
-            <Text layoutX="99.0" layoutY="448.0" strokeType="OUTSIDE" strokeWidth="0.0" text="LKR.">
+            <Text layoutX="99.0" layoutY="449.0" strokeType="OUTSIDE" strokeWidth="0.0" text="LKR.">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="14.0" />
                </font>
@@ -104,7 +101,7 @@
                <font>
                   <Font name="Yu Gothic UI Semibold" size="12.0" />
                </font></Button>
-            <Button fx:id="clearcarbtn" layoutX="31.0" layoutY="545.0" mnemonicParsing="false" onAction="#clickclearcartbtn" prefHeight="30.0" prefWidth="162.0" styleClass="quick-button" text="Clear cart">
+            <Button fx:id="clearcarbtn" layoutX="31.0" layoutY="545.0" mnemonicParsing="false" onAction="#clickclearcartbtn" prefHeight="30.0" prefWidth="162.0" styleClass="deactive-button" text="Clear cart">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="12.0" />
                </font></Button>
@@ -126,6 +123,13 @@
                   <ChoiceBox fx:id="paymentbox" prefHeight="26.0" prefWidth="407.0" style="-fx-background-color: #E7E9EA;" />
                </children>
             </VBox>
+            <Separator layoutX="51.0" layoutY="469.0" prefHeight="0.0" prefWidth="150.0" />
+            <Button layoutX="377.0" layoutY="51.0" mnemonicParsing="false" onAction="#clickClearbtn" styleClass="reset-button" text="Clear">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="12.0" />
+               </font>
+            </Button>
+            <Label fx:id="info" alignment="BASELINE_CENTER" layoutX="24.0" layoutY="489.0" prefHeight="18.0" prefWidth="412.0" textFill="RED" />
          </children>
       </AnchorPane>
    </children>

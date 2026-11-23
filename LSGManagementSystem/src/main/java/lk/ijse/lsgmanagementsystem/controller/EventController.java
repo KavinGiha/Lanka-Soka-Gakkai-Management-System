@@ -17,6 +17,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.ResourceBundle;
+import javafx.beans.value.ChangeListener;
+import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
@@ -101,7 +103,8 @@ public class EventController implements Initializable {
         statusT.setCellValueFactory(new PropertyValueFactory<>("status"));
         {
             statusT.setStyle("-fx-text-fill:#66CD00;");
-        }    
+        } 
+        
         setChoiceboxes();
         loadeventTable();
     }

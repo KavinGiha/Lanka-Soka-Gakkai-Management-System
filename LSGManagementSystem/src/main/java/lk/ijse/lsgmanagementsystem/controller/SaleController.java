@@ -1,5 +1,6 @@
 package lk.ijse.lsgmanagementsystem.controller;
 
+import java.io.IOException;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -7,6 +8,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
@@ -16,23 +18,34 @@ import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.Spinner;
+import javafx.scene.control.SpinnerValueFactory;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.AnchorPane;
+import lk.ijse.lsgmanagementsystem.LSGManagementSystem;
 import lk.ijse.lsgmanagementsystem.db.DBConnection;
+import lk.ijse.lsgmanagementsystem.model.Sales;
+import lk.ijse.lsgmanagementsystem.model.SalesDetails;
 import lk.ijse.lsgmanagementsystem.model.table.SaleItemTable;
 import org.controlsfx.control.textfield.TextFields;
+import lk.ijse.lsgmanagementsystem.controller.LoginController;
+import lk.ijse.lsgmanagementsystem.model.User;
+
 
 public class SaleController implements Initializable {
     
+    @FXML
+    private AnchorPane saleanchor;
     
     @FXML
     private ComboBox<String> categorybox;
@@ -83,28 +96,42 @@ public class SaleController implements Initializable {
     private TextField searchbar;
     
     @FXML
-    private Spinner<?> qty;
+    private Spinner<Integer> qty;
 
     @FXML
     private Label total;
+
+    @FXML
+    private Label info;
     
     public double tot=0.00 ;
+    
+    User user = null;
     
     List<SaleItemTable> cartTbList = new ArrayList<SaleItemTable>();
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-             
+        
+        user = LoginController.getLoginuser();
+
+        salebtn.setDisable(true);
+        
+        SpinnerValueFactory<Integer> quantity = 
+                new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 30);
+        quantity.setValue(1);
+        qty.setValueFactory(quantity);
+        
         itemT.setCellValueFactory(new PropertyValueFactory<>("item"));
         priceT.setCellValueFactory(new PropertyValueFactory<>("price"));
         stockT.setCellValueFactory(new PropertyValueFactory<>("qty"));
         
         addbtn.setCellFactory(col -> new TableCell<SaleItemTable, Void>() {
 
-            private Button btn = new Button("   + ");
+            private Button btn = new Button("  ✚ ");
 
             {
-                btn.setStyle("-fx-background-color:none;-fx-text-fill:green;");
+                btn.setStyle("-fx-background-color:none;-fx-text-fill:green;-fx-cursor: hand;");
             }
 
             {
@@ -113,8 +140,15 @@ public class SaleController implements Initializable {
                     if(qty.getValue()==null){
                         
                     }
-                    pur.setQty(2);
-                    tot=tot+(2*pur.getPrice());
+                    int getqty = qty.getValue();
+                    boolean qtyresult = isavailable(pur.getItemid(),getqty);
+                    if(qtyresult==false){
+                        new Alert(Alert.AlertType.WARNING, "Out of stock to that quantity").show();
+                        return;
+                    }
+                    salebtn.setDisable(false);
+                    pur.setQty(getqty);
+                    tot=tot+(getqty * pur.getPrice());
                     cartTbList.add(pur);
                     loardcartTable(pur);
                     loardCartTable();
@@ -133,6 +167,30 @@ public class SaleController implements Initializable {
         loadItemtable();
         loadCategoryTable();
     }
+    private boolean isavailable(int itemid,int qty){
+        try{
+            Connection conn = DBConnection.getInstance().getconnection();
+            String query = "SELECT quantity FROM stock_items WHERE item_id = ?";
+            PreparedStatement stmt = conn.prepareStatement(query);
+            
+            stmt.setInt(1, itemid);
+            ResultSet result = stmt.executeQuery();
+            
+            boolean isavailable = false;
+            if(result.next()){
+                int availableQty = result.getInt("quantity");
+                
+                if(availableQty>qty){
+                     return isavailable = true;
+                }
+                
+            }
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+        return false;
+    }
+    
     public void loardcartTable(SaleItemTable item){
         
         total.setText(Double.toString(tot));
@@ -146,7 +204,7 @@ public class SaleController implements Initializable {
             private Button btn = new Button("🗑");
 
             {
-                btn.setStyle("-fx-background-color:none;-fx-text-fill:red;");
+                btn.setStyle("-fx-background-color:none;-fx-text-fill:red;-fx-cursor: hand;");
             }
 
             {
@@ -199,30 +257,15 @@ public class SaleController implements Initializable {
         cartTable.setItems(custeomerIdObList);
 
     }
-    private void updateItem(){
-        try {
-            for (SaleItemTable items : cartTbList) {
-                Connection conn = DBConnection.getInstance().getconnection();
+    
+    @FXML
+    void clickDetailbtn(ActionEvent event) throws IOException {
 
-                String query = "Update stock_items set quantity= quantity - ? where item_id= ?";
-                PreparedStatement stmt1 = conn.prepareStatement(query);
-
-                stmt1.setInt(1, items.getQty());
-                stmt1.setInt(2, items.getItemid());
-                int result = stmt1.executeUpdate();
-                if (result > 0) {
-                    System.out.println("Items updated");
-                } else {
-                    System.out.println("Something went wrong");
-                }
-            stmt1.close();
-            }
-         //cartTbList.removeAll();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        
+        Parent saledetailfxml = LSGManagementSystem.LoadFxml("SaleDetails");
+        saleanchor.getChildren().setAll(saledetailfxml);
+       
     }
+    
     public void loadCategoryTable() {
         List<String> itemlis = new ArrayList<String>();
         itemlis.add("All");
@@ -258,9 +301,12 @@ public class SaleController implements Initializable {
         try {
             Connection conn = DBConnection.getInstance().getconnection();
          
-            String query ="SELECT s.item_name, s.unit_price, s.quantity ,s.item_id ,c.category_name "
+            String query ="SELECT s.item_name, s.unit_price, s.quantity ,"
+                    + "s.item_id ,c.category_name "
                     + "FROM stock_items s "
-                    + "INNER JOIN stock_categories c ON s.category_id = c.category_id ;";
+                    + "INNER JOIN stock_categories c "
+                    + "ON s.category_id = c.category_id ;";
+            
             Statement stmt = conn.createStatement();
             ResultSet result = stmt.executeQuery(query);
             while (result.next()) {
@@ -313,15 +359,182 @@ public class SaleController implements Initializable {
         sortdata.comparatorProperty().bind(itemTable.comparatorProperty());
         itemTable.setItems(sortdata);
     }
+    private void clean(){
+        salebtn.setDisable(true);
+        cartTable.getItems().clear();
+        total.setText("0.0");
+        cartTbList.clear();
+        tot = 0;
+        info.setText("");
+        memberText.clear();
+        categorybox.setValue(null);
+        paymentbox.setValue("Cash");
+    }
     @FXML
     void clickclearcartbtn(ActionEvent event) {
-
+        clean();
+    }
+    
+    @FXML
+    void clickClearbtn(ActionEvent event) {
+        memberText.clear();
+        paymentbox.setValue("Cash");
     }
 
     @FXML
     void clicksalebtn(ActionEvent event) {
+        if(cartTbList==null){
+            info.setText("Add items to the cart ");
+            return;  
+        }
+        
+        if ( memberText.getText().isEmpty()) {
+            
+            info.setText("Please enter the member");   
+            return;
+        }
+        String member = memberText.getText();
+        String stringmid = member.substring(1, 4);
+        int memid = Integer.parseInt(stringmid);
+        
+        String payment = paymentbox.getValue();
+        
+        Date orderDate = new Date();
+        List<SalesDetails> orderlist = new ArrayList<>();
+
+        for (SaleItemTable pu : cartTbList) {
+            SalesDetails od = new SalesDetails();
+            od.setItemid(pu.getItemid());
+            od.setQty(pu.getQty());
+            od.setUnitprice(pu.getPrice());
+
+            orderlist.add(od);
+
+        }
+
+        Sales order = new Sales(memid,user.getUser_id(),orderDate,payment,tot);        
+        order.setOrderlist(orderlist);
+
+        placeOrder(order);
 
     }
+    
+    public void placeOrder(Sales sale) {
+        Connection conn = null;
+        try {
+            conn = DBConnection.getInstance().getconnection();
+            conn.setAutoCommit(false);
+            String query = "INSERT INTO sales(member_id,user_id,sale_date,"
+                    + "payment_method,total_amount) "
+                    + "VALUES(?,?,?,?,?)";
+
+            PreparedStatement stmt = conn.prepareStatement(query, Statement.RETURN_GENERATED_KEYS);
+            stmt.setInt(1, sale.getMemberid());
+            stmt.setInt(2, sale.getUserid());
+            stmt.setDate(3, new java.sql.Date(sale.getDate().getTime()));
+            stmt.setString(4, sale.getPaymethod());
+            stmt.setDouble(5, sale.getTotal());
+
+            int result = stmt.executeUpdate();
+
+            if (result > 0) {
+
+                ResultSet rs = stmt.getGeneratedKeys();
+
+                if (rs.next()) {
+
+                    if (rs.getInt(1) != 0) {
+
+                        sale.setSaleid(rs.getInt(1));
+                        addOrderDetails(conn, sale);
+                        new Alert(Alert.AlertType.INFORMATION, "Sale Created").show();
+                        updateItem();
+                        clean();
+                        loadItemtable();
+
+                    } else {
+                        throw new SQLException("Something went wrong!!!");
+                    }
+                } else {
+                    throw new SQLException("Something went wrong!!");
+                }
+
+            } else {
+                new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+            }
+            conn.commit();
+            stmt.close();
+            //conn.close();
+
+        } catch (Exception e) {
+            
+            try {  
+                conn.rollback();
+                
+            } catch (SQLException ex) {              
+                e.printStackTrace();
+                
+            }
+            
+            e.printStackTrace();
+            
+
+        } finally {
+            try {
+                conn.setAutoCommit(true);
+            } catch (SQLException e) {
+                e.printStackTrace();
+                
+            }
+        }
+
+    }
+    
+    public void addOrderDetails(Connection conn, Sales sale) throws Exception {
+
+        for (SalesDetails saleDetials : sale.getOrderlist()) {
+            String query = "INSERT INTO sale_details(sale_id,item_id,quantity,unit_price) VALUES(?, ?, ?, ?)";
+
+            PreparedStatement pstmt = conn.prepareStatement(query);
+
+            pstmt.setInt(1, sale.getSaleid());
+            pstmt.setInt(2, saleDetials.getItemid());
+            pstmt.setInt(3, saleDetials.getQty());
+            pstmt.setDouble(4, saleDetials.getUnitprice());
+
+            int result = pstmt.executeUpdate();
+
+            if (!(result > 0)) {
+                throw new SQLException("Something went wrong!");
+            }
+        }
+
+    }
+    private void updateItem() {
+        try {
+            for (SaleItemTable items : cartTbList) {
+                Connection conn = DBConnection.getInstance().getconnection();
+
+                String query = "Update stock_items set quantity= quantity - ? "
+                        + "where item_id= ?";
+                PreparedStatement stmt1 = conn.prepareStatement(query);
+
+                stmt1.setInt(1, items.getQty());
+                stmt1.setInt(2, items.getItemid());
+                int result = stmt1.executeUpdate();
+                if (result > 0) {
+                    System.out.println("Items updated");
+                } else {
+                    System.out.println("Something went wrong");
+                }
+                stmt1.close();
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+    }
+
     
     
 }

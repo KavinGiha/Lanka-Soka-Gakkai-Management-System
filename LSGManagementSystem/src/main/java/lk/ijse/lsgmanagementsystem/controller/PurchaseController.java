@@ -605,7 +605,8 @@ public class PurchaseController  implements Initializable{
                         System.out.println("Items updated");
                     }else{
                         System.out.println("Something went wrong");
-                    }     
+                    }   
+                stmt1.close();
             }
            
         }catch(SQLException e){

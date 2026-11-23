@@ -13,6 +13,10 @@ public class User {
     private String email;
     private Status status;
 
+    public User() {
+    }
+    
+
     public User( int role_id, Roles role_name, String full_name, String user_name, String password, String email) {
         
         this.role_id = role_id;
@@ -30,6 +34,34 @@ public class User {
         this.full_name = full_name;
         this.user_name = user_name;
         this.email = email;
+        this.status = status;
+    }
+
+    public void setRole_id(int role_id) {
+        this.role_id = role_id;
+    }
+
+    public void setRole_name(Roles role_name) {
+        this.role_name = role_name;
+    }
+
+    public void setFull_name(String full_name) {
+        this.full_name = full_name;
+    }
+
+    public void setUser_name(String user_name) {
+        this.user_name = user_name;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setStatus(Status status) {
         this.status = status;
     }
     

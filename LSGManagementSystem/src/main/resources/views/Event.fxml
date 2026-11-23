@@ -87,7 +87,10 @@
                <font>
                   <Font name="Yu Gothic UI Semibold" size="12.0" />
                </font></Button>
-            <Label fx:id="info" layoutX="28.0" layoutY="407.0" prefHeight="43.0" prefWidth="322.0" style="-fx-background-color: #F5D2D2; -fx-background-radius: 8 8 8 8;" text="Label" textFill="#792626" />
+            <Label fx:id="info" layoutX="28.0" layoutY="407.0" prefHeight="43.0" prefWidth="322.0" style="-fx-background-color: #F5D2D2; -fx-background-radius: 8 8 8 8;" textFill="#792626">
+               <font>
+                  <Font name="Google Sans Regular" size="12.0" />
+               </font></Label>
             <VBox layoutX="29.0" layoutY="247.0" prefHeight="50.0" prefWidth="143.0">
                <children>
                   <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Start time">
