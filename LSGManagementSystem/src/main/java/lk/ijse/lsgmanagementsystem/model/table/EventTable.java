@@ -21,6 +21,14 @@ public class EventTable {
         this.status = status;
     }
 
+    public EventTable(String title, Date event_date, String venue, String time) {
+        this.title = title;
+        this.event_date = event_date;
+        this.venue = venue;
+        this.time = time;
+    }
+    
+
     public void setEvent_id(String event_id) {
         this.event_id = event_id;
     }

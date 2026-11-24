@@ -38,7 +38,7 @@ import lk.ijse.lsgmanagementsystem.model.table.MemberTable;
 
 public class MemberController implements Initializable{
 
-    //--------------------------ChoiceBox------------------------------
+    //-----------------------------CHOICE BOX-----------------------------------
     
     @FXML
     private ComboBox<Districts> alldistrictCombo;
@@ -59,7 +59,7 @@ public class MemberController implements Initializable{
     private ComboBox<Integer> idbox;
 
     
-    //--------------------------Text Fields------------------------------
+    //-----------------------------TEXT FIELDS----------------------------------
     
     @FXML
     private TextField addresstext;
@@ -76,7 +76,7 @@ public class MemberController implements Initializable{
     @FXML
     private TextField searchbar;
 
-    //--------------------------Table Items------------------------------
+    //-----------------------------TABLE ITEMS----------------------------------
     
     @FXML
     private TableColumn<MemberTable, String> nameT;
@@ -96,6 +96,8 @@ public class MemberController implements Initializable{
     @FXML
     private TableColumn<MemberTable, String> statusT;
 
+    //--------------------------------LABELS------------------------------------
+    
     @FXML
     private Label membercount;
     
@@ -122,6 +124,8 @@ public class MemberController implements Initializable{
         loadMemberidBox();
         
     }
+    
+    //----------------------RESET AND CLEAR FORM--------------------------------
     @FXML
     void clickResetbtn(ActionEvent event) {
         clearForm();
@@ -138,6 +142,8 @@ public class MemberController implements Initializable{
         info.setText("");
         registerbtn.setDisable(false);
     }
+    
+    //--------------------------SET ACTIVE LABELS-------------------------------
     void setLabels() {
         int activecount = 0;
         List<Member> memberlist = getAllMembers();
@@ -149,10 +155,13 @@ public class MemberController implements Initializable{
         membercount.setText(Integer.toString(activecount));
     }
     
+    //-------------------------------REGEX--------------------------------------
+    
     private final String NAME_REGEX = "^[A-Za-z]+(?:\\s+[A-Za-z]+)*$";
-    private final String PHONE_REGEX = "^(?:(?:\\+94|0094|94)[\\s.-]?(?:0)?[1-9]\\d{8}|0(?:[1-9]\\d{8}))$";
+    private final String PHONE_REGEX = "^(?:(?:\\+94|0094|94)[\\s.-]?"
+            + "(?:0)?[1-9]\\d{8}|0(?:[1-9]\\d{8}))$";
      
-    //-----------------------------------ADD MEMBER----------------------------------
+    //-----------------------------------ADD MEMBER-----------------------------
   
     @FXML
     void clickRegisterbtn(ActionEvent event) {
@@ -168,10 +177,10 @@ public class MemberController implements Initializable{
         
         if(fullnametext.getText().isEmpty()|| !name.matches(NAME_REGEX)){
             info.setText("Double check the Name!");
-            //new Alert(Alert.AlertType.ERROR, "Double check the Name!").show();
+           
         }else if(mobiletext.getText().isEmpty()|| !number.matches(PHONE_REGEX)){
             info.setText("Invalid phone number");
-            //new Alert(Alert.AlertType.ERROR, "Invalid phone number").show();
+           
         }else{
             Member newMember = new Member(category,
                     district,
@@ -188,6 +197,49 @@ public class MemberController implements Initializable{
         sorted();
        
     }
+    public void addMember(Member member) {
+
+        try {
+            Connection conn = DBConnection.getInstance().getconnection();
+            String query = "INSERT INTO member (category_id,district_id,"
+                    + "full_name,phone,email,address,joined_date,status) "
+                    + "VALUES(?,?,?,?,?,?,?,?)";
+
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setInt(1, member.getCategory().getIndex());
+            stmt.setInt(2, member.getDistrict().getIndex());
+            stmt.setString(3, member.getFull_name());
+            stmt.setString(4, member.getPhone());
+            stmt.setString(5, member.getEmail());
+            stmt.setString(6, member.getAddress());
+            stmt.setDate(7, new java.sql.Date(member.getJoined_date().getTime()));
+            stmt.setString(8, member.getStatus().name());
+            int result = stmt.executeUpdate();
+
+            if (result > 0) {
+                System.out.println("Member registered successfully!");
+                new Alert(Alert.AlertType.INFORMATION, 
+                        "Member registered successfully!").show();
+            } else {
+                System.out.println("Something went wrong!");
+                new Alert(Alert.AlertType.INFORMATION, 
+                        "Something went wrong!").show();
+            }
+
+            stmt.close();
+            //conn.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+            System.out.println("Something went wrong!");
+
+        }
+
+    }
+    
+    //--------------------------GET AND SHOW MEMBER TABLE-----------------------
+    
     private void sorted() {
         List<Member> memberlist = getAllMembers();
         List<MemberTable> memberoblis = new ArrayList<MemberTable>();
@@ -204,8 +256,11 @@ public class MemberController implements Initializable{
             memberoblis.add(custbl);
         }
 
-        ObservableList<MemberTable> oblist = FXCollections.observableArrayList(memberoblis);
-        FilteredList<MemberTable> filterdData = new FilteredList<>(oblist, b -> true);
+        ObservableList<MemberTable> oblist = FXCollections.
+                observableArrayList(memberoblis);
+        
+        FilteredList<MemberTable> filterdData =
+                new FilteredList<>(oblist, b -> true);
 
         searchbar.textProperty().addListener((Observable, oldValue, newValue) -> {
             filterdData.setPredicate(userss -> {
@@ -213,11 +268,14 @@ public class MemberController implements Initializable{
                     return true;
                 }
                 String lowerCasefilter = newValue.toLowerCase();
-                if (userss.getFull_name().toLowerCase().indexOf(lowerCasefilter) != -1) {
+                if (userss.getFull_name().toLowerCase().
+                        indexOf(lowerCasefilter) != -1) {
                     return true;
-                } else if (userss.getPhone().toLowerCase().indexOf(lowerCasefilter) != -1) {
+                } else if (userss.getPhone().toLowerCase().
+                        indexOf(lowerCasefilter) != -1) {
                     return true;
-                } else if (userss.getJoined_date().toString().toLowerCase().indexOf(lowerCasefilter) != -1) {
+                } else if (userss.getJoined_date().toString().toLowerCase().
+                        indexOf(lowerCasefilter) != -1) {
                     return true;
                 } else {
                     return false;
@@ -250,49 +308,16 @@ public class MemberController implements Initializable{
         memberTable.setItems(sortdata);
 
     }
-    public void addMember(Member member) {
-
-        try {
-            Connection conn = DBConnection.getInstance().getconnection();
-            String query = "INSERT INTO member (category_id,district_id,"
-                    + "full_name,phone,email,address,joined_date,status) "
-                    + "VALUES(?,?,?,?,?,?,?,?)";
-
-            PreparedStatement stmt = conn.prepareStatement(query);
-            stmt.setInt(1, member.getCategory().getIndex());
-            stmt.setInt(2, member.getDistrict().getIndex());
-            stmt.setString(3, member.getFull_name());
-            stmt.setString(4, member.getPhone());
-            stmt.setString(5, member.getEmail());
-            stmt.setString(6, member.getAddress());
-            stmt.setDate(7,new java.sql.Date(member.getJoined_date().getTime()));
-            stmt.setString(8, member.getStatus().name());
-            int result = stmt.executeUpdate();
-
-            if (result > 0) {
-                System.out.println("Member registered successfully!");
-                new Alert(Alert.AlertType.INFORMATION, "Member registered successfully!").show();
-            } else {
-                System.out.println("Something went wrong!");
-                new Alert(Alert.AlertType.INFORMATION, "Something went wrong!").show();
-            }
-
-            stmt.close();
-            //conn.close();
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
-            System.out.println("Something went wrong!");
-
-        }
-
-    }
+    
     public List<Member> getAllMembers() {
         Member member=null;
         List<Member> memberList = new ArrayList<Member>();
-        ArrayList<MemberCategory> list = new ArrayList<>(Arrays.asList(MemberCategory.values()));
-        ArrayList<Districts> dlist = new ArrayList<>(Arrays.asList(Districts.values()));
+        
+        ArrayList<MemberCategory> list = new ArrayList<>
+        (Arrays.asList(MemberCategory.values()));
+        
+        ArrayList<Districts> dlist = new ArrayList<>
+        (Arrays.asList(Districts.values()));
         
         try {
 
@@ -343,11 +368,18 @@ public class MemberController implements Initializable{
         return memberList;
 
     }
+    
+    //------------------------------SEARCH MEMBER-------------------------------
+    
     public Member searchMember(int mid) {
         Member mem = null;
 
-        ArrayList<MemberCategory> list = new ArrayList<>(Arrays.asList(MemberCategory.values()));
-        ArrayList<Districts> dlist = new ArrayList<>(Arrays.asList(Districts.values()));
+        ArrayList<MemberCategory> list = new ArrayList<>
+        (Arrays.asList(MemberCategory.values()));
+        
+        ArrayList<Districts> dlist = new ArrayList<>
+        (Arrays.asList(Districts.values()));
+        
         try {
             Connection conn = DBConnection.getInstance().getconnection();
             String query = "SELECT * FROM member where member_id=?";
@@ -398,12 +430,16 @@ public class MemberController implements Initializable{
         return mem;
 
     }
+    
+    //-----------------------------UPDATE MEMBER--------------------------------
+    
     public void updateMember(Member mem) {
 
         try {
             Connection conn = DBConnection.getInstance().getconnection();
             String query = "Update member set full_name= ?, phone= ?, status= ?,"
-                    + "address=?,category_id=?,district_id=?, email= ? where member_id= ?";
+                    + "address=?,category_id=?,district_id=?, email= ? "
+                    + "where member_id= ?";
           
 
             PreparedStatement stmt = conn.prepareStatement(query);
@@ -419,9 +455,11 @@ public class MemberController implements Initializable{
             int result = stmt.executeUpdate();
 
             if (result > 0) {
-                new Alert(Alert.AlertType.INFORMATION, "Member Updated successfully!").show();
+                new Alert(Alert.AlertType.INFORMATION, 
+                        "Member Updated successfully!").show();
             } else {
-                new Alert(Alert.AlertType.ERROR, "Something went wrong!!").show();
+                new Alert(Alert.AlertType.ERROR, 
+                        "Something went wrong!!").show();
                 
             }
             
@@ -465,18 +503,23 @@ public class MemberController implements Initializable{
                 String name = fullnametext.getText().trim();
                 MemberCategory category = categorybox.getValue();
                 String number = mobiletext.getText();
-                Districts district = districtsbox.getSelectionModel().getSelectedItem();
+                
+                Districts district = districtsbox.
+                        getSelectionModel().getSelectedItem();
+                
                 String address = addresstext.getText();
                 String email = emailtext.getText();
-                Status status = statusbox.getSelectionModel().getSelectedItem();
                 
-                if (fullnametext.getText().isEmpty() && !name.matches(NAME_REGEX)) {
+                Status status = statusbox.
+                        getSelectionModel().getSelectedItem();
+                
+                if (fullnametext.getText().isEmpty() &&
+                        !name.matches(NAME_REGEX)) {
                     info.setText("Double check the Name!");
-                    //new Alert(Alert.AlertType.ERROR, "Double check the Name!").show();
-                } else if (mobiletext.getText().isEmpty() && !number.matches(PHONE_REGEX)) {
-                    info.setText("Invalid phone number");
                     
-                    //new Alert(Alert.AlertType.ERROR, "Invalid phone number").show();
+                } else if (mobiletext.getText().isEmpty() &&
+                        !number.matches(PHONE_REGEX)) {
+                    info.setText("Invalid phone number");
                 } else {
                     Member newMember = new Member(
                             category,
@@ -495,6 +538,9 @@ public class MemberController implements Initializable{
         sorted();
         clearForm();
     }
+    
+    //---------------------------LOAD MEMBERS TO THE COMBO BOX------------------
+    
     private void loadMemberidBox() {
         List<Integer> memlist = new ArrayList<Integer>();
         ObservableList<Integer> oblist = FXCollections.observableArrayList();
@@ -529,6 +575,9 @@ public class MemberController implements Initializable{
         }
 
     }
+    
+    //------------------------------CLICK DELETE BUTTON-------------------------
+    
     @FXML
     void clickDeletebtn(ActionEvent event) {
        
@@ -552,18 +601,23 @@ public class MemberController implements Initializable{
                 stmt.setInt(1, id);
                 int results = stmt.executeUpdate();
                 if(results>0){
-                    new Alert(Alert.AlertType.INFORMATION, "Member Deleted successfully!").show();
+                    new Alert(Alert.AlertType.INFORMATION, 
+                            "Member Deleted successfully!").show();
                 }else{
-                    new Alert(Alert.AlertType.INFORMATION, "Something went wrong").show();
+                    new Alert(Alert.AlertType.INFORMATION, 
+                            "Something went wrong").show();
                 }
 
             } catch (SQLException e) {
-
+                e.printStackTrace();
             }
         }
         
          
     }
+    
+    //----------------------------SELECT ID BOX TO UPDATE-----------------------
+    
     @FXML
     void selectidbox(ActionEvent event) {
         registerbtn.setDisable(true);
@@ -577,6 +631,7 @@ public class MemberController implements Initializable{
         
     }
 
+    //--------------------------SET CHOICE BOXES--------------------------------
     
     void setChoiceBox(){
         alldistrictCombo.getItems().addAll(Districts.values());

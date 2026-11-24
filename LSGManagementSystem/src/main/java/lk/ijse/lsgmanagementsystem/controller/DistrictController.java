@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -20,6 +21,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -34,15 +36,31 @@ import lk.ijse.lsgmanagementsystem.model.table.DistrictTable;
 import org.controlsfx.control.textfield.TextFields;
 
 public class DistrictController implements Initializable {
+    
+    //------------------------------BUTTONS-------------------------------------
+    
     @FXML
     private Button assignedbtn;
 
     @FXML
     private Button clearbtn;
-
+    
+    @FXML
+    private Button updatebtn;
+    
+    //------------------------------LABELS--------------------------------------
+    
+    @FXML
+    private Label info;
+    
     @FXML
     private Label disLabel;
+    
+    @FXML
+    private Label leaderLabel;
 
+    //--------------------------------TABLE-------------------------------------
+    
     @FXML
     private TableColumn<?, ?> districT;
 
@@ -50,13 +68,10 @@ public class DistrictController implements Initializable {
     private TableView<DistrictTable> districtTabel;
 
     @FXML
-    private TextField districtText;
-
-    @FXML
     private TableColumn<?, ?> idT;
 
     @FXML
-    private Label leaderLabel;
+    private TableColumn<?, ?> statusT;
 
     @FXML
     private TableColumn<?, ?> leaderT;
@@ -67,20 +82,22 @@ public class DistrictController implements Initializable {
     @FXML
     private ComboBox<String> memberbox;
 
+    //------------------------------TEXTFIELDS----------------------------------
+    
+    @FXML
+    private TextField districtText;
+    
     @FXML
     private TextField serachbar;
 
-    @FXML
-    private TableColumn<?, ?> statusT;
-
-    @FXML
-    private Button updatebtn;
     
     private int leadercount=0;
     private int membercount=0;
     
-    ArrayList<MemberCategory> mlist = new ArrayList<>(Arrays.asList(MemberCategory.values()));
-    ArrayList<Districts> dlist = new ArrayList<>(Arrays.asList(Districts.values()));
+    ArrayList<MemberCategory> mlist = new ArrayList<>
+        (Arrays.asList(MemberCategory.values()));
+    ArrayList<Districts> dlist = new ArrayList<>
+        (Arrays.asList(Districts.values()));
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -93,17 +110,23 @@ public class DistrictController implements Initializable {
         {
             statusT.setStyle("-fx-text-fill:#66CD00;");
         }
-        ArrayList<Districts> dlist = new ArrayList<>(Arrays.asList(Districts.values()));
+        ArrayList<Districts> dlist = new ArrayList<>
+        (Arrays.asList(Districts.values()));
         TextFields.bindAutoCompletion(districtText, dlist);
         loadMemberComboBox();
         leaderLabel.setText(Integer.toString(leadercount));
 
     }
+    
+    //------------------------------LOAD TABLE----------------------------------
+    
     private void loadDistrictTable() {
         List<DistrictTable> leaderlist = getAllLeaders();
 
-        ObservableList<DistrictTable> oblist = FXCollections.observableArrayList(leaderlist);
-        FilteredList<DistrictTable> filterdData = new FilteredList<>(oblist, b -> true);
+        ObservableList<DistrictTable> oblist = FXCollections.
+                observableArrayList(leaderlist);
+        FilteredList<DistrictTable> filterdData = new FilteredList<>
+        (oblist, b -> true);
 
         serachbar.textProperty().addListener((Observable, oldValue, newValue) -> {
             filterdData.setPredicate(leder -> {
@@ -130,6 +153,8 @@ public class DistrictController implements Initializable {
 
     }
     
+    //---------------------------AVAILABLE DISTRICS-----------------------------
+    
     public void getavdistric(){
         String distric=districtText.getText().trim().toUpperCase();
         List<DistrictTable> memberList = getAllLeaders();
@@ -137,8 +162,8 @@ public class DistrictController implements Initializable {
         String result ="NO";
         
         if(districtText.getText().isEmpty()||memberbox.getSelectionModel().isEmpty()){
-                 new Alert(Alert.AlertType.INFORMATION, "Somethimg went wrong\n"
-                 + "Please check!!").show();
+                info.setText("Somethimg went wrong Please check!");
+                
                 return;
         }
         String memid = memberbox.getSelectionModel().getSelectedItem();
@@ -150,18 +175,20 @@ public class DistrictController implements Initializable {
                  result = "LEADER";
             }
             for (Districts dist : dlist) {
-                if (dist.name().equals(distric) && distric.equals(le.getDistric().name())) {
+                if (dist.name().equals(distric) && distric.equals
+                (le.getDistric().name())) {
                     result = "DIS";
                 }
             }
         }
         if (result.equals("DIS")) {
-            new Alert(Alert.AlertType.INFORMATION, "This Distric already has a Leader\n"
-                    + "Select a right District").show();
+            info.setText("This Distric already has a Leader\n"
+                    + "Select a right District");
+            
 
         } else if (result.equals("LEADER")) {
-            new Alert(Alert.AlertType.INFORMATION, "This Member already is a Leader\n"
-                    + "Select a right District").show();
+            info.setText("This Member already a Leader\n");
+            
 
         } else if (result.equals("NO")) {
             insert(id);
@@ -170,6 +197,9 @@ public class DistrictController implements Initializable {
         
         
     }
+    
+    //---------------------------GET ALL LEADERS--------------------------------
+    
     public List<DistrictTable> getAllLeaders() {
         List<DistrictTable> memberList = new ArrayList<DistrictTable>();
 
@@ -177,7 +207,7 @@ public class DistrictController implements Initializable {
 
             Connection conn = DBConnection.getInstance().getconnection();
 
-            String query = "SELECT * FROM member";
+            String query = "SELECT * FROM member ";
 
             Statement stmt = conn.createStatement();
 
@@ -221,6 +251,9 @@ public class DistrictController implements Initializable {
         return memberList;
 
     }
+    
+    //----------------------------SET COMBO BOXES-------------------------------
+    
     private void loadMemberComboBox() {
         List<String> itemlist = new ArrayList<String>();
         ObservableList<String> oblist = FXCollections.observableArrayList();
@@ -273,7 +306,8 @@ public class DistrictController implements Initializable {
             int result = stmt.executeUpdate();
             
             if (result > 0) {
-                 new Alert(Alert.AlertType.INFORMATION, "Confirmed the leader ").show();
+                 new Alert(Alert.AlertType.INFORMATION, 
+                         "Confirmed the leader ").show();
                  loadDistrictTable();
                  claerForm();
             } else {
@@ -283,6 +317,9 @@ public class DistrictController implements Initializable {
             e.printStackTrace();
         }
     }
+    
+    //-----------------------------CLEAR FORM-----------------------------------
+    
     void claerForm(){
         districtText.clear();
         memberbox.setValue(null);
@@ -291,11 +328,56 @@ public class DistrictController implements Initializable {
     void clickClearbtn(ActionEvent event) {
         claerForm();
     }
-
+    
+    //----------------------------REMOVE LEADERS--------------------------------
+    
     @FXML
     void clickUpdatebtn(ActionEvent event) {
+        if(memberbox.getValue()==null||districtText.getText().isEmpty()){
+            info.setText("Check the input Fields");
+            return;
+        }
+        String member = memberbox.getValue();
+        String district = districtText.getText();
+        
+        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+        alert.setContentText("You are trying to Remove  the leader\n " 
+                + member + " FROM the " + district);
+        Optional<ButtonType> res = alert.showAndWait();
 
+        if (res.isEmpty()) {
+            
+            claerForm();
+            
+        }else if(res.get() == ButtonType.OK){
+            
+            String memid = member.substring(0, 1);
+            int memberid = Integer.parseInt(memid);
+            try {
+                Connection conn = DBConnection.getInstance().getconnection();
+                String query = "Update member set category_id= ? where member_id= ?";
+
+                PreparedStatement stmt = conn.prepareStatement(query);
+                stmt.setInt(1, 3);
+                stmt.setInt(2, memberid);
+                int result = stmt.executeUpdate();
+
+                if (result > 0) {
+                    new Alert(Alert.AlertType.INFORMATION,
+                            "Removed the leader FROM "+district).show();
+                    loadDistrictTable();
+                    claerForm();
+                } else {
+                    new Alert(Alert.AlertType.ERROR, "Something went ").show();
+                }
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+        }
+        
+       
     }
+    
     
     
 }

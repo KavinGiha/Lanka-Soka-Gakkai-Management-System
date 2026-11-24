@@ -14,12 +14,16 @@ import lk.ijse.lsgmanagementsystem.LSGManagementSystem;
 
 public class LayoutController implements Initializable{
     
-    @FXML
-    private Button staffbtn;
+    //-----------------------------BORDER AND ANCHOR PANE-----------------------
     
+    @FXML
+    private BorderPane layoutBorder;
+
     @FXML
     private AnchorPane dashboardPane;
 
+    //---------------------------NAVIGATION BAR BUTTONS-------------------------
+    
     @FXML
     private Button dashboardbtn;
 
@@ -30,8 +34,8 @@ public class LayoutController implements Initializable{
     private Button logOutbtn;
     
     @FXML
-    private BorderPane layoutBorder;
-
+    private Button staffbtn;
+   
     @FXML
     private Button eventbtn;
     
@@ -106,6 +110,7 @@ public class LayoutController implements Initializable{
     
     @Override
     public void initialize(URL url, ResourceBundle rb){
+        
         try{
           selectFxmlfile("DashBoard");  
         }catch(IOException e){

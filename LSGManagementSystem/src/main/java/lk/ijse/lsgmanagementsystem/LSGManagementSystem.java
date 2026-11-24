@@ -14,7 +14,7 @@ public class LSGManagementSystem extends Application{
 
     @Override
     public void start(Stage stage) throws Exception {
-        scene = new Scene(LoadFxml("Login"),1280,720);
+        scene = new Scene(LoadFxml("Layout"),1280,720);
         stage.setScene(scene);
 //        stage.setFullScreen(true);
         stage.setFullScreenExitHint("");

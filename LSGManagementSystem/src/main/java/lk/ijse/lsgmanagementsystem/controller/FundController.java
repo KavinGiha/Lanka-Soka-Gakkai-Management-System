@@ -32,50 +32,87 @@ import org.controlsfx.control.textfield.TextFields;
 
 
 public class FundController implements Initializable{
-    @FXML
-    private TableColumn<?, ?> amountT;
-
-    @FXML
-    private TextField amountText;
-
-    @FXML
-    private Label amountlabel;
-
-    @FXML
-    private TableColumn<?, ?> byT;
-
-    @FXML
-    private Button clearbtn;
-
-    @FXML
-    private TableColumn<?, ?> dateT;
-
+    
+    //-----------------------------FUND TABLE-----------------------------------
+    
     @FXML
     private TableView<FundTable> fundTable;
+    
+    @FXML
+    private TableColumn<?, ?> amountT;
+    
+    @FXML
+    private TableColumn<?, ?> byT;
+    
+    @FXML
+    private TableColumn<?, ?> dateT;  
 
     @FXML
     private TableColumn<?, ?> idT;
 
     @FXML
     private TableColumn<?, ?> memberT;
-
+    
+    @FXML
+    private TableColumn<?, ?> typeT;
+    
+    //-----------------------------TEXT FIELDS----------------------------------
+    
     @FXML
     private TextField memberText;
+    
+    @FXML
+    private TextField amountText;
 
     @FXML
+    private TextField searchbar;
+    
+    //-----------------------------COMBO BOX------------------------------------
+    
+    @FXML
     private ComboBox<String> methodbox;
+    
+    @FXML
+    private ComboBox<String> useridbox;
+    
+    //------------------------------BUTTONS-------------------------------------
+    
+    @FXML
+    private Button clearbtn;
 
     @FXML
     private Button savebtn;
 
+    //-------------------------------LABELS-------------------------------------
+    
     @FXML
-    private TextField searchbar;
+    private Label info;
+    
+    @FXML
+    private Label lastmonthamount;
+    
+    @FXML
+    private Label amountlabel;
+    
+    
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
 
-    @FXML
-    private TableColumn<?, ?> typeT;
+        idT.setCellValueFactory(new PropertyValueFactory<>("id"));
+        dateT.setCellValueFactory(new PropertyValueFactory<>("date"));
+        memberT.setCellValueFactory(new PropertyValueFactory<>("mem"));
+        typeT.setCellValueFactory(new PropertyValueFactory<>("paymethod"));
+        amountT.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        byT.setCellValueFactory(new PropertyValueFactory<>("user"));
+        
+        loadFundsTable();
+        setTexts();
+        userdata();
+        setLabel();
 
-    @FXML
-    private ComboBox<String> useridbox;
+    }
+    
+    //----------------------------SET DATA FIELDS-------------------------------
     
     public void setTexts(){
         List <String> memlist = new ArrayList<>();
@@ -99,7 +136,7 @@ public class FundController implements Initializable{
         }
     }
     private void setLabel(){
-           Date date = new Date();
+        Date date = new Date();
         try {
 
             Connection conn = DBConnection.getInstance().getconnection();
@@ -124,6 +161,35 @@ public class FundController implements Initializable{
             e.printStackTrace();
         }
     }
+    
+    private void getlastmonthFund(){
+        try {
+
+            Connection conn = DBConnection.getInstance().getconnection();
+            String qu = """
+                   SELECT *
+                   FROM fund_contribution
+                   WHERE date>=DATE_SUB(DATE_FORMAT(CURDATE(),'%Y-%m-01'),INTERVAL 0 MONTH)
+                   AND date<DATE_FORMAT(CURDATE(),'%Y-%M-01');
+                   """;
+
+            Statement stmt = conn.createStatement();
+            ResultSet result = stmt.executeQuery(qu);
+
+            while (result.next()) {
+                double amount = result.getDouble("AMOUNT");
+                System.out.println(amount);
+                amountlabel.setText(Double.toString(amount));
+
+            }
+
+            stmt.close();
+
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    
     private void userdata(){
         List<String> userList = new ArrayList<>();
         ObservableList<String> oblist = FXCollections.observableArrayList();
@@ -148,21 +214,9 @@ public class FundController implements Initializable{
 
         }
     }
-    @Override
-    public void initialize(URL url, ResourceBundle rb) {
-
-        idT.setCellValueFactory(new PropertyValueFactory<>("id"));
-        dateT.setCellValueFactory(new PropertyValueFactory<>("date"));
-        memberT.setCellValueFactory(new PropertyValueFactory<>("mem"));
-        typeT.setCellValueFactory(new PropertyValueFactory<>("paymethod"));
-        amountT.setCellValueFactory(new PropertyValueFactory<>("amount"));
-        byT.setCellValueFactory(new PropertyValueFactory<>("user"));
-        loadFundsTable();
-        setTexts();
-        userdata();
-        setLabel();
-        //get();
-    }
+    
+    //-----------------------------CLEAR FORM-----------------------------------
+   
     private void clearForm(){
         memberText.clear();
         amountText.clear();
@@ -175,11 +229,16 @@ public class FundController implements Initializable{
         clearForm();
     }
     
+    //--------------------------LOAD FUND TABLE---------------------------------
+    
     private void loadFundsTable() {
         
         List<FundTable> leaderlist = getallFunds();
-        ObservableList<FundTable> oblist = FXCollections.observableArrayList(leaderlist);
-        FilteredList<FundTable> filterdData = new FilteredList<>(oblist, b -> true);
+        ObservableList<FundTable> oblist = 
+                FXCollections.observableArrayList(leaderlist);
+        
+        FilteredList<FundTable> filterdData = 
+                new FilteredList<>(oblist, b -> true);
 
         searchbar.textProperty().addListener((Observable, oldValue, newValue) -> {
             filterdData.setPredicate(supp -> {
@@ -247,15 +306,17 @@ public class FundController implements Initializable{
         } 
         return fundlis;  
     }
+    //-----------------------------SAVE BUTTON----------------------------------
+    
     @FXML
     void clicksavebtn(ActionEvent event) {
         
         if(memberText.getText().isEmpty()||amountText.getText().isEmpty()){
-            new Alert(Alert.AlertType.WARNING, "Missing some details").show();
+            info.setText("Missing some details");
             return;
         }else if(methodbox.getValue()==null||useridbox.getValue()==null){
-             new Alert(Alert.AlertType.WARNING, "Fill the datafields").show();
-             return;
+            info.setText("Fill the data input fields");
+            return;
         }
         String mem   = memberText.getText();
         String method= methodbox.getValue();
@@ -277,7 +338,9 @@ public class FundController implements Initializable{
                     method);
             
             Connection conn = DBConnection.getInstance().getconnection();
-            String query = "INSERT INTO fund_contribution(member_id,user_id,amount,date,payment_method) VALUES(?,?,?,?,?)";
+            String query = "INSERT INTO fund_contribution"
+                    + "(member_id,user_id,amount,date,payment_method) "
+                    + "VALUES(?,?,?,?,?)";
 
             PreparedStatement stmt = conn.prepareStatement(query);
             stmt.setInt(1, fund.getMemid());
@@ -285,13 +348,16 @@ public class FundController implements Initializable{
             stmt.setDouble(3, fund.getAmount());
             stmt.setDate(4, new java.sql.Date(fund.getDate().getTime()));
             stmt.setString(5, fund.getPaymethod());
+            
             int result = stmt.executeUpdate();
             
             if(result>0){
-                new Alert(Alert.AlertType.INFORMATION, "Fund Collected to the database").show();
+                new Alert(Alert.AlertType.INFORMATION, 
+                        "Fund Collected to the database").show();
                 clearForm();
             }else{
-                new Alert(Alert.AlertType.WARNING, "Something went wrong").show();
+                new Alert(Alert.AlertType.WARNING, 
+                        "Something went wrong").show();
             }
             stmt.close();
         }catch(SQLException e){

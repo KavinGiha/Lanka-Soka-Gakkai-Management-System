@@ -40,13 +40,17 @@ public class LoginController implements Initializable{
     
     @FXML
     private Label info;
+    
+    //-----------------------------SET LOGIN USER-------------------------------
   
     public static User loginuser;
 
     public  static User getLoginuser() {
         return loginuser;
     }
-        
+     
+    //--------------------------CLICK SIGN IN BUTTON----------------------------
+    
     @FXML
     void clickSignButton(ActionEvent event) throws IOException {
        
@@ -67,16 +71,11 @@ public class LoginController implements Initializable{
            info.setText("INVALID Username or password");
         }
         
-//        if(inputUserName.equals("Admin")&&inputPassword.equals("987")){
-//            Parent layoutfxml = LSGManagementSystem.LoadFxml("Layout");
-//            mainBorder.getChildren().setAll(layoutfxml);
-//            new Alert(Alert.AlertType.INFORMATION," Welcome back !").show();
-//        }else{
-//            new Alert(Alert.AlertType.WARNING, "INVALID Username or password").show();
-//        }
-        
 
     }
+    
+    //---------------------------VALIDATE THE LOGIN USER------------------------
+    
     public boolean checkUser(String uname,String pass){
         try{
             Connection conn = DBConnection.getInstance().getconnection();

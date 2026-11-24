@@ -93,6 +93,7 @@
 }
 .loginanchor{
     -fx-background-radius: 22;
+    -fx-effect:dropshadow(gaussian,rgba(0,0,0,0.4),15,0.3,0,4);
 }
 .navigation{
     -fx-background-color: linear-gradient(  #2B49B3, #041D56);
@@ -125,7 +126,9 @@
      -fx-background-color:#DCE8F5;
       -fx-text-fill: #203E60;
 }
-
-/* meka texts #105040 */
-/* meka subtext #9FBFB3 */
+.default-color0.chart-bar{
+    -fx-bar-fill: #1A3354;
+}
+/*  #2B3856  4E4B51*/
+/* meka subtext  #F2F0EB */
 

@@ -30,23 +30,33 @@ import lk.ijse.lsgmanagementsystem.model.table.EventPaTable;
 import org.controlsfx.control.textfield.TextFields;
 
 public class EventParticipationController implements Initializable{
+    
+    //------------------------------BUTTONS-------------------------------------
+    
     @FXML
     private Button addbtn;
 
     @FXML
-    private Label attendcount;
-
-    @FXML
-    private TableColumn<?, ?> attendedT;
-
-    @FXML
     private Button clearbtn;
+    
+    //-----------------------------COMBO BOX------------------------------------
+    
+    @FXML
+    private ComboBox<String> statusbox;
 
     @FXML
     private ComboBox<EventPaTable> eventbox;
 
     @FXML
     private ComboBox<EventPaTable> eventselectbox;
+
+    //----------------------------TABLE DATA------------------------------------
+    
+    @FXML
+    private TableView<EventPaTable> participantTable;
+
+    @FXML
+    private TableColumn<?, ?> attendedT;
 
     @FXML
     private TableColumn<?, ?> idT;
@@ -57,23 +67,26 @@ public class EventParticipationController implements Initializable{
     @FXML
     private TableColumn<?, ?> addressT;
 
+    //-----------------------------TEXT FIELDS----------------------------------
+    
     @FXML
     private TextField membertext;
-
-    @FXML
-    private TableView<EventPaTable> participantTable;
-
+   
     @FXML
     private TextField searchbar;
+     
+    //------------------------------LABELS--------------------------------------
     
+    @FXML
+    private Label attendcount;
+
     @FXML
     private Label info;
     
     @FXML
     private Label venue;
 
-    @FXML
-    private ComboBox<String> statusbox;
+   
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -87,32 +100,8 @@ public class EventParticipationController implements Initializable{
         statusbox.getItems().addAll("Yes","No");
         statusbox.setValue("Yes");
     }
-    private void setEvents(){
-        ObservableList<EventPaTable> oblist = FXCollections.observableArrayList();
-        try{
-            
-            Connection conn = DBConnection.getInstance().getconnection();
-            String query = "SELECT * FROM events";
-            Statement stmt = conn.createStatement();
-
-            ResultSet result = stmt.executeQuery(query);
-
-            while (result.next()) {
-                int eventid  = result.getInt("event_id");
-                String event = result.getString("title");
-                Date date    = result.getDate("event_date");
-                EventPaTable et = new EventPaTable(event,date,eventid);
-                oblist.add(et);
-            }
-           
-            eventbox.setItems(oblist);
-            eventselectbox.setItems(oblist);
-            
-        stmt.close();
-        }catch(SQLException e){
-            e.printStackTrace();
-        }
-    }
+    
+    
     private void setmemberbox(){
         ObservableList<String> oblist = FXCollections.observableArrayList();
         try {
@@ -138,11 +127,44 @@ public class EventParticipationController implements Initializable{
             e.printStackTrace();
         }
     }
-    private void loadeventsTable(List<EventPaTable> userlist) {
-        
+    //------------------------SET EVENTS INTO COMBO BOX-------------------------
+    
+    private void setEvents() {
+        ObservableList<EventPaTable> oblist = FXCollections.observableArrayList();
+        try {
 
-        ObservableList<EventPaTable> oblist = FXCollections.observableArrayList(userlist);
-        FilteredList<EventPaTable> filterdData = new FilteredList<>(oblist, b -> true);
+            Connection conn = DBConnection.getInstance().getconnection();
+            String query = "SELECT * FROM events";
+            Statement stmt = conn.createStatement();
+
+            ResultSet result = stmt.executeQuery(query);
+
+            while (result.next()) {
+                int eventid = result.getInt("event_id");
+                String event = result.getString("title");
+                Date date = result.getDate("event_date");
+                EventPaTable et = new EventPaTable(event, date, eventid);
+                oblist.add(et);
+            }
+
+            eventbox.setItems(oblist);
+            eventselectbox.setItems(oblist);
+
+            stmt.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    //--------------------SHOW EVENT PARTICIPATE TABLE--------------------------
+    
+    private void loadeventsTable(List<EventPaTable> eventlist) {
+        
+        ObservableList<EventPaTable> oblist = FXCollections.
+                observableArrayList(eventlist);
+        
+        FilteredList<EventPaTable> filterdData = 
+                new FilteredList<>(oblist, b -> true);
 
         searchbar.textProperty().addListener((Observable, oldValue, newValue) -> {
             filterdData.setPredicate(userss -> {
@@ -150,9 +172,11 @@ public class EventParticipationController implements Initializable{
                     return true;
                 }
                 String lowerCasefilter = newValue.toLowerCase();
-                if (userss.getAttended().toLowerCase().indexOf(lowerCasefilter) != -1) {
+                if (userss.getAttended().toLowerCase().
+                        indexOf(lowerCasefilter) != -1) {
                     return true;
-                } else if (userss.getMember().toLowerCase().indexOf(lowerCasefilter) != -1) {
+                } else if (userss.getMember().toLowerCase().
+                        indexOf(lowerCasefilter) != -1) {
                     return true;
                 } else {
                     return false;
@@ -166,6 +190,9 @@ public class EventParticipationController implements Initializable{
         participantTable.setItems(sortdata);
 
     }
+    
+    //--------------------------------------------------------------------------
+    
     private void loadEvents(){
         if (eventbox.getValue() == null) {
             return;
@@ -177,7 +204,8 @@ public class EventParticipationController implements Initializable{
         String venuee;
         try{
             Connection conn = DBConnection.getInstance().getconnection();
-            String query ="SELECT p.participation_id,p.attended,m.full_name,m.address,e.venue "
+            String query ="SELECT p.participation_id,p.attended,"
+                    + "m.full_name,m.address,e.venue "
                     + "FROM event_participation p "
                     + "INNER JOIN events e ON p.event_id = e.event_id "
                     + "INNER JOIN member m ON p.member_id = m.member_id "
@@ -224,14 +252,20 @@ public class EventParticipationController implements Initializable{
         }
     loadeventsTable(tblList);
     }
+    
+    //---------------------------SELECT EVENTS(ACTION)--------------------------
+    
     @FXML
     void selectEvent(ActionEvent event) {
        info.setText("");
         loadEvents();
     }
+    
+    //--------------------------CLICK ADD BUTTON(ACTION)------------------------
+    
     @FXML
     void clickaddbtn(ActionEvent event) {
-        
+        info.setText("");
         if(eventselectbox.getValue() == null){
             info.setText("Select a event to add");
             return;
@@ -251,7 +285,8 @@ public class EventParticipationController implements Initializable{
             }
   
             Connection conn = DBConnection.getInstance().getconnection();
-            String query = "INSERT INTO event_participation (event_id,member_id,attended) VALUES(?,?,?)";
+            String query = "INSERT INTO event_participation "
+                    + "(event_id,member_id,attended) VALUES(?,?,?)";
 
             PreparedStatement stmt = conn.prepareStatement(query);
             stmt.setInt(1, eventid);
@@ -263,11 +298,13 @@ public class EventParticipationController implements Initializable{
 
             if (result > 0) {
                 System.out.println("Member registered successfully!");
-                new Alert(Alert.AlertType.INFORMATION, "Member is added to list").show();
+                new Alert(Alert.AlertType.INFORMATION, 
+                        "Member is added to list").show();
                 clearForm();
             } else {
                 System.out.println("Something went wrong!");
-                new Alert(Alert.AlertType.INFORMATION, "Something went wrong!").show();
+                new Alert(Alert.AlertType.INFORMATION, 
+                        "Something went wrong!").show();
             }
 
             stmt.close();
@@ -281,11 +318,15 @@ public class EventParticipationController implements Initializable{
         }
 
     }
+    
+    //-------------------------------CLEAR FORM---------------------------------
+    
     private void clearForm(){
         //eventselectbox.cancelEdit();
         membertext.clear();
         info.setText("");
     }
+    
     @FXML
     void clickclearbtn(ActionEvent event) {
          clearForm();

@@ -123,11 +123,16 @@
             </VBox>
             <Button fx:id="assignedbtn" layoutX="18.0" layoutY="446.0" mnemonicParsing="false" onAction="#clickAssignedbtn" prefHeight="26.0" prefWidth="275.0" styleClass="login-button" text="Assigned" />
             <Button fx:id="clearbtn" layoutX="241.0" layoutY="59.0" mnemonicParsing="false" onAction="#clickClearbtn" styleClass="reset-button" text="Clear" />
-            <Button fx:id="updatebtn" layoutX="20.0" layoutY="401.0" mnemonicParsing="false" onAction="#clickUpdatebtn" prefHeight="26.0" prefWidth="112.0" styleClass="quick-button" text="Update">
+            <Button fx:id="updatebtn" layoutX="20.0" layoutY="401.0" mnemonicParsing="false" onAction="#clickUpdatebtn" prefHeight="26.0" prefWidth="112.0" styleClass="quick-button" text="Remove">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="12.0" />
                </font>
             </Button>
+            <Label fx:id="info" alignment="BASELINE_CENTER" layoutX="20.0" layoutY="310.0" prefHeight="30.0" prefWidth="275.0" textFill="RED">
+               <font>
+                  <Font name="Google Sans Regular" size="12.0" />
+               </font>
+            </Label>
          </children>
       </AnchorPane>
    </children>

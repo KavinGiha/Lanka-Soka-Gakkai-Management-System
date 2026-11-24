@@ -42,6 +42,7 @@ import lk.ijse.lsgmanagementsystem.controller.LoginController;
 import lk.ijse.lsgmanagementsystem.model.User;
 
 
+
 public class SaleController implements Initializable {
     
     @FXML
@@ -109,6 +110,8 @@ public class SaleController implements Initializable {
     User user = null;
     
     List<SaleItemTable> cartTbList = new ArrayList<SaleItemTable>();
+    
+    //--------------------------------------------------------------------------
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -185,6 +188,7 @@ public class SaleController implements Initializable {
                 }
                 
             }
+            stmt.close();
         }catch(SQLException e){
             e.printStackTrace();
         }
@@ -263,6 +267,7 @@ public class SaleController implements Initializable {
 
         Parent saledetailfxml = LSGManagementSystem.LoadFxml("SaleDetails");
         saleanchor.getChildren().setAll(saledetailfxml);
+        //loadsalesTable();
        
     }
     
