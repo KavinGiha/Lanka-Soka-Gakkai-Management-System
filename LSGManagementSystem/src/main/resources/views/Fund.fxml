@@ -113,31 +113,32 @@
          <children>
             <AnchorPane layoutX="22.0" layoutY="17.0" prefHeight="110.0" prefWidth="618.0" style="-fx-background-color: white; -fx-background-radius: 20 20 20 20;" styleClass="colordcard" stylesheets="@styles.css">
                <children>
-                  <Text layoutX="14.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Funds">
+                  <Text layoutX="14.0" layoutY="23.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Funds">
                      <font>
                         <Font name="Yu Gothic UI Semibold" size="15.0" />
                      </font>
                   </Text>
-                  <Text layoutX="93.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Today" />
-                  <Text layoutX="281.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="This Month" />
-                  <Text layoutX="470.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Last Month" />
+                  <Text layoutX="98.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Today" />
+                  <Text layoutX="296.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="This Month" />
+                  <Text layoutX="494.0" layoutY="47.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Last Month" />
                   <Separator layoutX="227.0" layoutY="48.0" orientation="VERTICAL" prefHeight="44.0" prefWidth="14.0" />
                   <Separator layoutX="432.0" layoutY="48.0" orientation="VERTICAL" prefHeight="44.0" prefWidth="14.0" />
-                  <Label fx:id="amountlabel" layoutX="34.0" layoutY="55.0" prefHeight="38.0" prefWidth="180.0" text="0.0">
+                  <Label fx:id="amountlabel" alignment="BASELINE_CENTER" layoutX="21.0" layoutY="55.0" prefHeight="38.0" prefWidth="187.0" text="0.0">
                      <font>
                         <Font name="Yu Gothic UI Semibold" size="26.0" />
                      </font>
                   </Label>
-                  <Label fx:id="thismontAmount" layoutX="276.0" layoutY="57.0" text="200000">
+                  <Label fx:id="thismonthAmount" alignment="BASELINE_CENTER" layoutX="237.0" layoutY="57.0" prefHeight="38.0" prefWidth="187.0" text="200000">
                      <font>
                         <Font name="Yu Gothic UI Semibold" size="26.0" />
                      </font>
                   </Label>
-                  <Label fx:id="lastmonthamount" layoutX="470.0" layoutY="55.0" text="450000">
+                  <Label fx:id="lastmonthamount" alignment="BASELINE_CENTER" layoutX="439.0" layoutY="59.0" prefHeight="34.0" prefWidth="175.0" text="450000">
                      <font>
                         <Font name="Yu Gothic UI Semibold" size="26.0" />
                      </font>
                   </Label>
+                  <Text layoutX="114.0" layoutY="22.0" strokeType="OUTSIDE" strokeWidth="0.0" text="( LKR. )" />
                </children>
             </AnchorPane>
          </children>

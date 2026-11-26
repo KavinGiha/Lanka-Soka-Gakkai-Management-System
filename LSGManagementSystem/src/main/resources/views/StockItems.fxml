@@ -67,11 +67,12 @@
             <TableView fx:id="itemTable" layoutX="6.0" layoutY="51.0" prefHeight="498.0" prefWidth="698.0">
               <columns>
                 <TableColumn fx:id="idT" prefWidth="64.7999849319458" text="Id" />
-                <TableColumn fx:id="itemT" prefWidth="146.4000244140625" text="Item" />
-                  <TableColumn fx:id="categoryT" prefWidth="145.59999084472656" text="Category" />
-                  <TableColumn fx:id="supplierT" prefWidth="136.00006103515625" text="Supplier" />
-                  <TableColumn fx:id="priceT" prefWidth="117.5999755859375" text="Price (Rs)" />
-                  <TableColumn fx:id="qtyT" prefWidth="85.60003662109375" text="Qty" />
+                <TableColumn fx:id="itemT" prefWidth="120.79998779296875" text="Item" />
+                  <TableColumn fx:id="categoryT" prefWidth="146.39996337890625" text="Category" />
+                  <TableColumn fx:id="supplierT" prefWidth="156.800048828125" text="Supplier" />
+                  <TableColumn fx:id="priceT" minWidth="0.0" prefWidth="101.60003662109375" text="Price (Rs)" />
+                  <TableColumn fx:id="rateT" minWidth="0.0" prefWidth="56.0" text="Rate" />
+                  <TableColumn fx:id="qtyT" prefWidth="47.2000732421875" text="Qty" />
               </columns>
             </TableView>
             <Text layoutX="15.0" layoutY="26.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Stock items">

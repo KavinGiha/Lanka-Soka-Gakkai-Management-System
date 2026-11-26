@@ -51,10 +51,13 @@ public class SalesInfoController implements Initializable{
 
     @FXML
     private Label totalsale;
+    
+    @FXML
+    private Label profitlabel;
 
     @FXML
     private TableColumn<?, ?> userT;
-
+    
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -109,10 +112,11 @@ public class SalesInfoController implements Initializable{
             Connection conn = DBConnection.getInstance().getconnection();
             String query = """
                           SELECT s.sale_id,s.sale_date,s.payment_method,
-                          s.total_amount,m.full_name,u.full_name
+                          s.total_amount,m.full_name,u.full_name AS user
                           FROM sales s
                           INNER JOIN member m ON s.member_id = m.member_id
-                          INNER JOIN users u ON s.user_id = u.user_id;
+                          INNER JOIN users u ON s.user_id = u.user_id
+                          ORDER BY sale_date;
                           """;
             Statement stmt = conn.createStatement();
 
@@ -120,15 +124,15 @@ public class SalesInfoController implements Initializable{
 
             while (result.next()) {
 
-                int eventid = result.getInt("sale_id");
+                int saledetailid = result.getInt("sale_id");
                 Date date = result.getDate("sale_date");
                 String paymethod = result.getString("payment_method");
                 double total = result.getDouble("total_amount");
                 String memname = result.getString("full_name");
-                String username = String.format("full_name");
+                String username = result.getString("user");
 
                 ViewSalesTable sales = new ViewSalesTable(
-                        eventid,
+                        String.format("SD%03d", saledetailid),
                         memname,
                         username,
                         date,
@@ -154,9 +158,38 @@ public class SalesInfoController implements Initializable{
 
             ResultSet result = stmt.executeQuery(query);
             if (result.next()) {
-                double count = result.getDouble("TOTAL");
-                totalsale.setText(Double.toString(count));
+                double tot = result.getDouble("TOTAL");
+                totalsale.setText(Double.toString(tot));
+                setProfit(tot);
             }
+            stmt.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    private void setProfit(double total) {
+        
+        double cost = 0;
+        double profit = 0;
+        try {
+            Connection conn = DBConnection.getInstance().getconnection();
+            String query = """
+                           SELECT s.unit_price,sd.quantity
+                           FROM stock_items s
+                           INNER JOIN sale_details sd ON s.item_id=sd.item_id;
+                           """;
+            Statement stmt = conn.createStatement();
+
+            ResultSet result = stmt.executeQuery(query);
+            while (result.next()) {
+                double price = result.getDouble("unit_price");
+                int qty = result.getInt("quantity");
+                cost = cost + (price * qty);
+
+            }
+            
+            profit = total-cost;
+            profitlabel.setText(Double.toString(profit));
             stmt.close();
         } catch (SQLException e) {
             e.printStackTrace();

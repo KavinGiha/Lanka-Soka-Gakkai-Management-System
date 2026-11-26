@@ -94,6 +94,8 @@ public class FundController implements Initializable{
     @FXML
     private Label amountlabel;
     
+    @FXML
+    private Label thismonthAmount;
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -106,9 +108,10 @@ public class FundController implements Initializable{
         byT.setCellValueFactory(new PropertyValueFactory<>("user"));
         
         loadFundsTable();
+        getThismonthFund();
         setTexts();
         userdata();
-        setLabel();
+        setDayDonation();
 
     }
     
@@ -135,7 +138,7 @@ public class FundController implements Initializable{
             
         }
     }
-    private void setLabel(){
+    private void setDayDonation(){
         Date date = new Date();
         try {
 
@@ -167,9 +170,10 @@ public class FundController implements Initializable{
 
             Connection conn = DBConnection.getInstance().getconnection();
             String qu = """
-                   SELECT *
+                   SELECT SUM(amount) as SUBAMOUNT
                    FROM fund_contribution
-                   WHERE date>=DATE_SUB(DATE_FORMAT(CURDATE(),'%Y-%m-01'),INTERVAL 0 MONTH)
+                   WHERE date>=DATE_SUB(DATE_FORMAT(CURDATE(),
+                   '%Y-%m-01'),INTERVAL 0 MONTH)
                    AND date<DATE_FORMAT(CURDATE(),'%Y-%M-01');
                    """;
 
@@ -177,15 +181,44 @@ public class FundController implements Initializable{
             ResultSet result = stmt.executeQuery(qu);
 
             while (result.next()) {
-                double amount = result.getDouble("AMOUNT");
+                double amount = result.getDouble("SUBAMOUNT");
                 System.out.println(amount);
-                amountlabel.setText(Double.toString(amount));
+                lastmonthamount.setText(Double.toString(amount));
 
             }
 
             stmt.close();
 
         }catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    private void getThismonthFund() {
+        try {
+
+            Connection conn = DBConnection.getInstance().getconnection();
+            String qu = """
+                        SELECT SUM(amount) as SUBAMOUNT
+                        FROM fund_contribution
+                        WHERE date >= DATE_FORMAT(CURDATE(),'%Y-%m-01')
+                        AND date < DATE_ADD(DATE_FORMAT(CURDATE(),
+                        '%Y-%m-01'),INTERVAL 1 MONTH);
+              
+                        """;
+
+            Statement stmt = conn.createStatement();
+            ResultSet result = stmt.executeQuery(qu);
+
+            if (result.next()) {
+                double amount = result.getDouble("SUBAMOUNT");
+                thismonthAmount.setText(Double.toString(amount));
+
+            }
+
+            stmt.close();
+
+        } catch (SQLException e) {
             e.printStackTrace();
         }
     }
@@ -222,6 +255,7 @@ public class FundController implements Initializable{
         amountText.clear();
         useridbox.setValue(null);
         methodbox.setValue(null);
+        info.setText("");
         
     }
     @FXML
@@ -329,6 +363,10 @@ public class FundController implements Initializable{
             String useid = use.substring(0, 1);
             
             double amount = Double.parseDouble(amo);
+            if(amount<=0){
+                info.setText("Amount cannot be 0.0");
+                return;
+            }
 
             Funds fund = new Funds(
                     Integer.parseInt(memid),
@@ -355,6 +393,7 @@ public class FundController implements Initializable{
                 new Alert(Alert.AlertType.INFORMATION, 
                         "Fund Collected to the database").show();
                 clearForm();
+                loadFundsTable();
             }else{
                 new Alert(Alert.AlertType.WARNING, 
                         "Something went wrong").show();
@@ -363,11 +402,11 @@ public class FundController implements Initializable{
         }catch(SQLException e){
             e.printStackTrace();
         
-        }catch(Exception e){
-            e.printStackTrace();
+        }catch(NumberFormatException e){
+            info.setText("Check the donation amount");
         }
     }
-
+   
    
     
 }

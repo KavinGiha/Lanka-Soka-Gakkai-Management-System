@@ -36,52 +36,52 @@
             </Text>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="7.0" layoutY="58.0" prefHeight="160.0" prefWidth="1006.0" style="-fx-background-color: white; -fx-border-color: gray;">
+      <AnchorPane layoutX="7.0" layoutY="58.0" prefHeight="166.0" prefWidth="1006.0" style="-fx-background-color: white; -fx-border-color: gray;">
          <children>
-            <Text layoutX="14.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add new item">
+            <Text layoutX="14.0" layoutY="19.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Add new item">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="14.0" />
                </font>
             </Text>
-            <AnchorPane layoutX="12.0" layoutY="34.0" prefHeight="114.0" prefWidth="982.0" styleClass="layout">
+            <AnchorPane layoutX="12.0" layoutY="34.0" prefHeight="123.0" prefWidth="982.0" styleClass="layout">
                <children>
-                  <VBox layoutX="14.0" layoutY="27.0" prefHeight="50.0" prefWidth="211.0">
+                  <VBox layoutX="14.0" layoutY="2.0" prefHeight="50.0" prefWidth="211.0">
                      <children>
                         <Text fill="#403b3bb8" strokeType="OUTSIDE" strokeWidth="0.0" text="Item name">
                            <font>
                               <Font name="Yu Gothic UI Semibold" size="12.0" />
                            </font></Text>
-                        <TextField fx:id="itemnameText" prefHeight="32.0" prefWidth="196.0" style="-fx-background-color: white; -fx-background-radius: 10 10 10 10;">
+                        <TextField fx:id="itemnameText" prefHeight="32.0" prefWidth="196.0" style="-fx-background-color: white; -fx-background-radius: 0 10 10 0; -fx-border-color: gray; -fx-border-width: 0 0 0 3;">
                            <VBox.margin>
                               <Insets top="3.0" />
                            </VBox.margin></TextField>
                      </children>
                   </VBox>
-                  <VBox layoutX="275.0" layoutY="4.0" prefHeight="46.0" prefWidth="166.0">
+                  <VBox layoutX="14.0" layoutY="58.0" prefHeight="50.0" prefWidth="211.0">
                      <children>
                         <Text fill="#403b3bb8" strokeType="OUTSIDE" strokeWidth="0.0" text="supplierid">
                            <font>
                               <Font name="Yu Gothic UI Semibold" size="12.0" />
                            </font></Text>
-                        <ComboBox fx:id="supcombo" prefHeight="26.0" prefWidth="178.0" style="-fx-background-color: white; -fx-background-radius: 10 10 10 10;">
+                        <ComboBox fx:id="supcombo" prefHeight="31.0" prefWidth="214.0" style="-fx-background-color: white; -fx-background-radius: 0 10 10 0; -fx-border-color: gray; -fx-border-width: 0 0 0 3;">
                            <VBox.margin>
                               <Insets top="3.0" />
                            </VBox.margin></ComboBox>
                      </children>
                   </VBox>
-                  <VBox layoutX="275.0" layoutY="52.0" prefHeight="50.0" prefWidth="166.0">
+                  <VBox layoutX="275.0" layoutY="2.0" prefHeight="50.0" prefWidth="166.0">
                      <children>
                         <Text fill="#403b3bb8" strokeType="OUTSIDE" strokeWidth="0.0" text="Category">
                            <font>
                               <Font name="Yu Gothic UI Semibold" size="12.0" />
                            </font></Text>
-                        <TextField fx:id="categorytext" prefHeight="30.0" prefWidth="166.0" style="-fx-background-color: white; -fx-background-radius: 10 10 10 10;">
+                        <TextField fx:id="categorytext" prefHeight="42.0" prefWidth="166.0" style="-fx-background-color: white; -fx-background-radius: 0 10 10 0; -fx-border-color: gray; -fx-border-width: 0 0 0 3;">
                            <VBox.margin>
                               <Insets top="3.0" />
                            </VBox.margin></TextField>
                      </children>
                   </VBox>
-                  <Button fx:id="additembtn" layoutX="740.0" layoutY="39.0" mnemonicParsing="false" onAction="#clickadditembtn" prefHeight="26.0" prefWidth="211.0" styleClass="login-button" text="Add ">
+                  <Button fx:id="additembtn" layoutX="740.0" layoutY="44.0" mnemonicParsing="false" onAction="#clickadditembtn" prefHeight="26.0" prefWidth="211.0" styleClass="login-button" text="Add ">
                      <font>
                         <Font name="Yu Gothic UI Semibold" size="12.0" />
                      </font></Button>
@@ -90,6 +90,19 @@
                         <Font name="Google Sans Regular" size="12.0" />
                      </font>
                   </Label>
+                  <VBox layoutX="276.0" layoutY="61.0" prefHeight="50.0" prefWidth="166.0">
+                     <children>
+                        <Text fill="#403b3bb8" strokeType="OUTSIDE" strokeWidth="0.0" text="Rate">
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="12.0" />
+                           </font>
+                           <VBox.margin>
+                              <Insets bottom="3.0" />
+                           </VBox.margin>
+                        </Text>
+                        <TextField fx:id="rateText" prefHeight="42.0" prefWidth="166.0" promptText="ex.10,20 " style="-fx-background-color: white; -fx-background-radius: 0 10 10 0; -fx-border-color: gray; -fx-border-width: 0 0 0 3;" />
+                     </children>
+                  </VBox>
                </children>
             </AnchorPane>
          </children>
@@ -189,11 +202,11 @@
             </Label>
             <AnchorPane layoutX="14.0" layoutY="38.0" prefHeight="75.0" prefWidth="526.0" style="-fx-background-color: #E7E9EA; -fx-background-radius: 20 20 20 20;" styleClass="layout">
                <children>
-                  <VBox layoutX="14.0" layoutY="12.0" prefHeight="50.0" prefWidth="184.0">
+                  <VBox layoutX="14.0" layoutY="9.0" prefHeight="50.0" prefWidth="184.0">
                      <children>
                         <Text fill="#403b3bb8" strokeType="OUTSIDE" strokeWidth="0.0" text="Supplier" wrappingWidth="62.936676025390625">
                            <VBox.margin>
-                              <Insets bottom="3.0" />
+                              <Insets bottom="5.0" />
                            </VBox.margin>
                            <font>
                               <Font name="Yu Gothic UI Semibold" size="12.0" />
@@ -202,14 +215,14 @@
                         <ComboBox fx:id="supplierid" onAction="#selectsupplier" prefHeight="27.0" prefWidth="184.0" promptText="Select supplier" style="-fx-background-color: white; -fx-background-radius: 10 10 10 10;" />
                      </children>
                   </VBox>
-                  <VBox layoutX="249.0" layoutY="12.0" prefHeight="50.0" prefWidth="184.0">
+                  <VBox layoutX="249.0" layoutY="8.0" prefHeight="50.0" prefWidth="184.0">
                      <children>
                         <Text fill="#403b3bb8" strokeType="OUTSIDE" strokeWidth="0.0" text="User" wrappingWidth="62.936676025390625">
                            <font>
                               <Font name="Yu Gothic UI Semibold" size="12.0" />
                            </font>
                            <VBox.margin>
-                              <Insets bottom="3.0" />
+                              <Insets bottom="5.0" />
                            </VBox.margin>
                         </Text>
                         <ComboBox fx:id="categorybox" prefHeight="28.0" prefWidth="184.0" promptText="Select the user" style="-fx-background-color: white; -fx-background-radius: 10 10 10 10;" />

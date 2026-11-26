@@ -121,7 +121,7 @@ public class EventParticipationController implements Initializable{
             }
             TextFields.bindAutoCompletion(membertext, oblist);
             
-
+            
             stmt.close();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -149,7 +149,7 @@ public class EventParticipationController implements Initializable{
 
             eventbox.setItems(oblist);
             eventselectbox.setItems(oblist);
-
+     
             stmt.close();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -194,14 +194,11 @@ public class EventParticipationController implements Initializable{
     //--------------------------------------------------------------------------
     
     private void loadEvents(){
-        if (eventbox.getValue() == null) {
-            return;
-        }
-        
+       
         int selection = eventbox.getValue().getId();
         List<EventPaTable> tblList= new ArrayList<>();
         EventPaTable eve=null;
-        String venuee;
+        System.out.println(selection);
         try{
             Connection conn = DBConnection.getInstance().getconnection();
             String query ="SELECT p.participation_id,p.attended,"
@@ -220,19 +217,18 @@ public class EventParticipationController implements Initializable{
                 String attend = result.getString("attended");
                 String mem = result.getString("full_name");
                 String address = result.getString("address");
+                String venuee =result.getString("venue");
+                venue.setText(venuee);
                 
                 eve = new EventPaTable(attend,mem,id);
                 String stringid = String.format("EP%03d", id);
+                
                 eve.setAddress(address);
                 eve.setStringId(stringid);
                 tblList.add(eve);
-                venuee =result.getString("venue");
-                venue.setText(venuee);
-                
+                           
             }
-           
-            
-            
+     
             String query2 ="SELECT COUNT(attended) AS ATTEND "
                     + " FROM event_participation "
                     + "WHERE attended ='Yes' and event_id =? ";
@@ -257,7 +253,11 @@ public class EventParticipationController implements Initializable{
     
     @FXML
     void selectEvent(ActionEvent event) {
-       info.setText("");
+        info.setText("");
+        if (eventbox.getValue() == null) {
+            return;
+        }
+
         loadEvents();
     }
     
@@ -283,7 +283,12 @@ public class EventParticipationController implements Initializable{
                 info.setText("Select the status");
                 return;
             }
-  
+            boolean isActive = serchMember(memid,eventid);
+            if(isActive==true){
+                info.setText(smem+" already in this event");
+                return;
+            }
+            
             Connection conn = DBConnection.getInstance().getconnection();
             String query = "INSERT INTO event_participation "
                     + "(event_id,member_id,attended) VALUES(?,?,?)";
@@ -292,7 +297,6 @@ public class EventParticipationController implements Initializable{
             stmt.setInt(1, eventid);
             stmt.setInt(2, memid);
             stmt.setString(3, status);
-           
             
             int result = stmt.executeUpdate();
 
@@ -308,7 +312,7 @@ public class EventParticipationController implements Initializable{
             }
 
             stmt.close();
-            //conn.close();
+            conn.close();
 
         } catch (SQLException e) {
             e.printStackTrace();
@@ -316,6 +320,37 @@ public class EventParticipationController implements Initializable{
             System.out.println("Something went wrong!");
 
         }
+
+    }
+    
+    //--------------Check the member alreday in the event or not----------------
+
+    public boolean serchMember(int memid,int eventid) {
+        try {
+            Connection conn = DBConnection.getInstance().getconnection();
+            String query = "SELECT * FROM event_participation"
+                    + " where event_id=? AND member_id=?";
+
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setInt(1, eventid);
+            stmt.setInt(2, memid);
+            ResultSet result = stmt.executeQuery();
+
+            if (result.next()) {
+                return true;
+
+            }
+
+            stmt.close();
+            //conn.close();
+
+        } catch (SQLException e) {
+
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+
+        }
+        return false;
 
     }
     

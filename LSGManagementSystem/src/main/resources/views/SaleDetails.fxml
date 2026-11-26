@@ -81,5 +81,24 @@
       </AnchorPane>
       <Text layoutX="54.0" layoutY="127.0" strokeType="OUTSIDE" strokeWidth="0.0" text="🔍" />
       <TextField fx:id="searchfield" layoutX="73.0" layoutY="106.0" prefHeight="26.0" prefWidth="230.0" promptText="Search bar" style="-fx-background-color: none; -fx-border-color: Black; -fx-border-width: 0 0 1 0;" />
+      <AnchorPane layoutX="379.0" layoutY="62.0" prefHeight="70.0" prefWidth="298.0" style="-fx-background-color: #E7E9EA;" styleClass="colordcard">
+         <children>
+            <Text layoutX="14.0" layoutY="41.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Sales profit">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="16.0" />
+               </font>
+            </Text>
+            <Text layoutX="107.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="LKR.">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+            </Text>
+            <Label fx:id="profitlabel" layoutX="143.0" layoutY="21.0" prefHeight="26.0" prefWidth="146.0">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="17.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
    </children>
 </AnchorPane>

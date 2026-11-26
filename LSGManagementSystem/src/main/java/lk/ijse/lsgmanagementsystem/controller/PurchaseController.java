@@ -55,6 +55,9 @@ public class PurchaseController  implements Initializable{
 
     @FXML
     private TextField qtyText;
+    
+    @FXML
+    private TextField rateText;
 
     @FXML
     private TableColumn<Purchase, String> itemT;
@@ -168,22 +171,33 @@ public class PurchaseController  implements Initializable{
     
     @FXML
     void clickadditembtn(ActionEvent event) {
+        info.setText("");
         if(itemnameText.getText().isEmpty()||categorytext.getText().isEmpty()){
             info.setText("Need more details");
-            //new Alert(Alert.AlertType.WARNING, "Need more details").show();
+            
              return;
         }else if(supcombo.getValue()==null){
             info.setText("Select supplier for the new item");
-            //new Alert(Alert.AlertType.WARNING, "Select supplier for \nthe new item").show();
+            
         }
         String item = itemnameText.getText().trim();
         String cate = categorytext.getText().trim();
         String strI = supcombo.getValue();
+        String getrate = rateText.getText().trim();
+        double rate=0;
+        try{
+             rate = Double.parseDouble(getrate);
+             if(rate<0||rate>=100){
+                 info.setText("Double check the rate!");
+                 return;
+             }
+        }catch(NumberFormatException e){
+            info.setText("Please enter correct rate");
+            return;
+        }
         String sid  = strI.substring(0,1);
         int suppid  = Integer.parseInt(sid);
-        
-      
-        
+              
         try{
             Connection conn = DBConnection.getInstance().getconnection();
 
@@ -196,7 +210,7 @@ public class PurchaseController  implements Initializable{
             if (rs.next()) {
                 int category_id=rs.getInt("category_id");
                 
-                String query = "INSERT INTO stock_items (category_id,supplier_id,item_name,unit_price,quantity) VALUES(?,?,?,?,?)";
+                String query = "INSERT INTO stock_items (category_id,supplier_id,item_name,unit_price,quantity,rate) VALUES(?,?,?,?,?,?)";
                 PreparedStatement stmt = conn.prepareStatement(query);
 
                 stmt.setInt(1, category_id);
@@ -204,6 +218,7 @@ public class PurchaseController  implements Initializable{
                 stmt.setString(3, item);
                 stmt.setDouble(4, 0);
                 stmt.setInt(5, 0);
+                stmt.setDouble(6, rate);
                 
                 int result = stmt.executeUpdate();
 

@@ -24,6 +24,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
@@ -71,7 +72,7 @@ public class DistrictController implements Initializable {
     private TableColumn<?, ?> idT;
 
     @FXML
-    private TableColumn<?, ?> statusT;
+    private TableColumn<DistrictTable, String> statusT;
 
     @FXML
     private TableColumn<?, ?> leaderT;
@@ -102,14 +103,30 @@ public class DistrictController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         idT.setCellValueFactory(new PropertyValueFactory<>("id"));
-        districT.setCellValueFactory(new PropertyValueFactory<>("distric"));
+        districT.setCellValueFactory(new PropertyValueFactory<>("dis"));
         leaderT.setCellValueFactory(new PropertyValueFactory<>("leader"));
         memberT.setCellValueFactory(new PropertyValueFactory<>("members"));
         statusT.setCellValueFactory(new PropertyValueFactory<>("status"));
         loadDistrictTable();
-        {
-            statusT.setStyle("-fx-text-fill:#66CD00;");
-        }
+        
+        statusT.setCellFactory(column -> new TableCell<DistrictTable, String>() {
+            @Override
+            protected void updateItem(String status, boolean empty) {
+                super.updateItem(status, empty);
+                if (empty || status == null) {
+                    setText("");
+                    setStyle("");
+                } else {
+                    setText(status);
+                    if (status.equals("Not assigned")) {
+                        setStyle("-fx-text-fill:#F01E2C;");
+                    } else {
+                        setStyle("-fx-text-fill:#66CD00;");
+                    }
+                }
+            }
+        });
+        getAllLeaders();
         ArrayList<Districts> dlist = new ArrayList<>
         (Arrays.asList(Districts.values()));
         TextFields.bindAutoCompletion(districtText, dlist);
@@ -121,7 +138,8 @@ public class DistrictController implements Initializable {
     //------------------------------LOAD TABLE----------------------------------
     
     private void loadDistrictTable() {
-        List<DistrictTable> leaderlist = getAllLeaders();
+        //List<DistrictTable> leaderlist = getAllLeaders();
+        List<DistrictTable> leaderlist = loaddistricts();
 
         ObservableList<DistrictTable> oblist = FXCollections.
                 observableArrayList(leaderlist);
@@ -136,7 +154,7 @@ public class DistrictController implements Initializable {
                 String lowerCasefilter = newValue.toLowerCase();
                 if (leder.getLeader().toLowerCase().indexOf(lowerCasefilter) != -1) {
                     return true;
-                } else if (leder.getDistric().name().toLowerCase().indexOf(lowerCasefilter) != -1) {
+                } else if (leder.getDis().toLowerCase().indexOf(lowerCasefilter) != -1) {
                     return true;
                 } else if (leder.getStatus().toLowerCase().indexOf(lowerCasefilter) != -1) {
                     return true;
@@ -191,15 +209,94 @@ public class DistrictController implements Initializable {
             
 
         } else if (result.equals("NO")) {
-            insert(id);
+            int disId = getdistrictid(distric);
+            boolean isTrue = getIsValidMember(id,disId);
+            if(isTrue){
+                insert(id);
+            }
+            info.setText(name+" is not in "+distric);
         }
 
         
         
     }
+    private boolean getIsValidMember(int memid,int disId){
+        try {
+            Connection conn = DBConnection.getInstance().getconnection();
+            String query = """
+                           SELECT district_id 
+                           FROM member 
+                           WHERE member_id = ? AND district_id=?; 
+                           """;
+
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setInt(1, memid);
+            stmt.setInt(2, disId);
+            ResultSet result = stmt.executeQuery();
+
+            if (result.next()) {
+               return true;
+            }
+            stmt.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
     
     //---------------------------GET ALL LEADERS--------------------------------
-    
+    public List<DistrictTable> loaddistricts(){
+        List<DistrictTable> leaderList = new ArrayList<DistrictTable>();
+        try{
+            Connection conn = DBConnection.getInstance().getconnection();
+            String query = """
+                            SELECT d.district_name , d.district_id,
+                            COALESCE(
+                            	(SELECT m.full_name FROM member m INNER JOIN member_category mc
+                            	ON m.category_id = mc.category_id WHERE m.district_id = d.district_id
+                            	AND mc.category_name = 'LEADER'
+                            	LIMIT 1),
+                            	'Not assigned yet'
+                            	)AS leader,
+                            	(SELECT COUNT(*) FROM member m WHERE m.district_id = d.district_id
+                            	)AS total_members
+                            
+                            	FROM districts d ORDER BY d.district_id;	
+                            
+                           """;
+
+            Statement stmt = conn.createStatement();
+            ResultSet result = stmt.executeQuery(query);
+            
+            while(result.next()){
+                String district = result.getString("district_name");
+                String leader = result.getString("leader");
+                int districid = result.getInt("district_id");
+                int count = result.getInt("total_members");
+                
+                DistrictTable dl= new DistrictTable();
+                dl.setId(String.format("D%03d", districid));
+                dl.setLeader(leader);
+                dl.setMembers(count);
+                dl.setDis(district);
+                
+                if(leader.equals("Not assigned yet")){
+                    dl.setStatus("Not assigned");
+                    leaderList.add(dl);
+                }else{
+                    dl.setStatus("Assigned");
+                    leaderList.add(dl);
+                }
+                
+                
+            }
+        }catch(SQLException e){
+            e.printStackTrace();
+
+        }
+        return leaderList;
+    }
     public List<DistrictTable> getAllLeaders() {
         List<DistrictTable> memberList = new ArrayList<DistrictTable>();
 
@@ -287,6 +384,32 @@ public class DistrictController implements Initializable {
         }
 
     }
+    
+    private int getdistrictid(String dis){
+        int disId=0;
+        try{
+            Connection conn = DBConnection.getInstance().getconnection();
+            String query = """
+                           SELECT district_id 
+                           FROM districts 
+                           WHERE district_name = ? 
+                           """;
+            
+            PreparedStatement stmt = conn.prepareStatement(query);
+            stmt.setString(1, dis);            
+            ResultSet result = stmt.executeQuery();
+
+            if (result.next()) {
+                disId = result.getInt("district_id");
+            }
+            stmt.close();
+
+        }catch(SQLException e){
+            e.printStackTrace();
+        }
+        return disId;
+    }
+   
 
     @FXML
     void clickAssignedbtn(ActionEvent event) {
@@ -323,6 +446,7 @@ public class DistrictController implements Initializable {
     void claerForm(){
         districtText.clear();
         memberbox.setValue(null);
+        info.setText("");
     }
     @FXML
     void clickClearbtn(ActionEvent event) {

@@ -1,7 +1,9 @@
 package lk.ijse.lsgmanagementsystem.model.enums;
 
 public enum Districts {
-    ALL(0),COLOMBO(1),KALUTHARA(2),GAMPAHA(3),GALLE(4),HAMBANTHOTA(5);
+    ALL(0),COLOMBO(1),KALUTHARA(2),GAMPAHA(3),GALLE(4),HAMBANTHOTA(5),
+    KANDY(6),MATALE(7),NUWARAELIYA(8),MATARA(9),JAFFNA(10),MANNAR(11),
+    VAVUNIYA(12),MULLAITIVU(13) ;
     
     private final int index;
     

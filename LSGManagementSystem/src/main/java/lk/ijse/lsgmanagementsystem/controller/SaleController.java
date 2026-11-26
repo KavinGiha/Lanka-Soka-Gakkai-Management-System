@@ -38,7 +38,6 @@ import lk.ijse.lsgmanagementsystem.model.Sales;
 import lk.ijse.lsgmanagementsystem.model.SalesDetails;
 import lk.ijse.lsgmanagementsystem.model.table.SaleItemTable;
 import org.controlsfx.control.textfield.TextFields;
-import lk.ijse.lsgmanagementsystem.controller.LoginController;
 import lk.ijse.lsgmanagementsystem.model.User;
 
 
@@ -306,7 +305,7 @@ public class SaleController implements Initializable {
         try {
             Connection conn = DBConnection.getInstance().getconnection();
          
-            String query ="SELECT s.item_name, s.unit_price, s.quantity ,"
+            String query ="SELECT s.item_name, s.unit_price, s.quantity ,s.rate ,"
                     + "s.item_id ,c.category_name "
                     + "FROM stock_items s "
                     + "INNER JOIN stock_categories c "
@@ -319,9 +318,12 @@ public class SaleController implements Initializable {
                 String item = result.getString("item_name");
                 double price = result.getDouble("unit_price");
                 int qty = result.getInt("quantity");
+                double rate = result.getDouble("rate");
                 String category = result.getString("category_name");
-               
-                sup = new SaleItemTable(item, price, qty,category,itemid);
+                
+                double pricerate = price * (rate+100)/100;
+                
+                sup = new SaleItemTable(item, pricerate, qty,category,itemid);
                 itemlist.add(sup);
 
             }

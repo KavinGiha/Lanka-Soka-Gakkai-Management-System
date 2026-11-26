@@ -62,6 +62,9 @@ public class StockItemsController implements Initializable{
 
     @FXML
     private TableColumn<?, ?> priceT;
+    
+    @FXML
+    private TableColumn<?, ?> rateT;
 
     @FXML
     private TableColumn<StockItem, Integer> qtyT;
@@ -94,6 +97,7 @@ public class StockItemsController implements Initializable{
         categoryT.setCellValueFactory(new PropertyValueFactory<>("category"));
         supplierT.setCellValueFactory(new PropertyValueFactory<>("supplier"));
         priceT.setCellValueFactory(new PropertyValueFactory<>("unitPrice"));
+        rateT.setCellValueFactory(new PropertyValueFactory<>("rates"));
         qtyT.setCellValueFactory(new PropertyValueFactory<>("qty"));
         loadItemTable();
          
@@ -194,7 +198,7 @@ public class StockItemsController implements Initializable{
                     + "INNER JOIN stock_categories c ON i.category_id = c.category_id";
             
             String q ="""
-                       SELECT i.item_id,i.item_name,i.unit_price,i.quantity,s.name,c.category_name
+                       SELECT i.item_id,i.item_name,i.unit_price,i.quantity,i.rate,s.name,c.category_name
                        FROM stock_items i
                        INNER JOIN suppliers s ON i.supplier_id = s.supplier_id
                        INNER JOIN stock_categories c ON i.category_id = c.category_id;
@@ -202,13 +206,23 @@ public class StockItemsController implements Initializable{
             Statement stmt = conn.createStatement();
             ResultSet result = stmt.executeQuery(q);
             while(result.next()){
+                
                 int id=result.getInt("item_id");
                 String item=result.getString("item_name");
                 double price=result.getDouble("unit_price");
                 int qty = result.getInt("quantity");
+                double rate = result.getInt("rate");
                 String supplier = result.getString("name");
                 String category = result.getString("category_name");
-                sup = new StockItem(id,supplier,item,category,price ,qty);
+                
+                sup = new StockItem(id,
+                        supplier,
+                        item,
+                        category,
+                        price ,
+                        qty,
+                        rate);
+                sup.setRates(rate+"%");
                 itemlist.add(sup);
                 
             }

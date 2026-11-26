@@ -38,6 +38,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import lk.ijse.lsgmanagementsystem.db.DBConnection;
 import lk.ijse.lsgmanagementsystem.model.Event;
+import lk.ijse.lsgmanagementsystem.model.User;
 import lk.ijse.lsgmanagementsystem.model.table.EventTable;
 
 public class EventController implements Initializable {
@@ -101,9 +102,14 @@ public class EventController implements Initializable {
     @FXML
     private TextField venuetext;
     
+    public User user = null;
+    
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        
+        user = LoginController.getLoginuser();
+        
         idT.setCellValueFactory(new PropertyValueFactory<>("event_id"));
         dateT.setCellValueFactory(new PropertyValueFactory<>("event_date"));
         timeT.setCellValueFactory(new PropertyValueFactory<>("time"));
@@ -171,19 +177,61 @@ public class EventController implements Initializable {
         starttimetext.clear();
         endTimetext.clear();
         information.setText("");
+        //info.setText("");
         selectevent.setValue(null);
     }
     @FXML
     void clickClearbtn(ActionEvent event) {
         clearForm();
     }
+    
+    //----------------------VALIDATION EVENTS-----------------------------------
+    
+     private boolean checkEvent(Event event){
+         try {
+
+             Connection conn = DBConnection.getInstance().getconnection();
+             String query = """
+                            SELECT * FROM events
+                            WHERE event_date = ?
+                            AND start_time < ?
+                            AND end_time > ?
+                            LIMIT 1;
+                            """;
+             PreparedStatement stmt = conn.prepareStatement(query);
+
+             stmt.setDate(1, new java.sql.Date(event.getEvent_date().getTime()));
+             stmt.setTime(2, event.getEnd_time());
+             stmt.setTime(3, event.getStart_time());
+                        
+             ResultSet result = stmt.executeQuery();
+             if(result.next()){
+                 return true;
+             }
+             
+             stmt.close();
+             
+         } catch (SQLException e) {
+             e.printStackTrace();
+             
+         }
+         
+         return false;
+     }
+     
+     private boolean isRightTime(LocalTime start,LocalTime end){
+         if(start.isBefore(end)){
+             return true;
+         }
+         return false;
+     }
 
     //---------------------------------ADD EVENT--------------------------------
     
     @FXML
     void clickSavebtn(ActionEvent event) {
        
-        DateTimeFormatter formatter=DateTimeFormatter.ofPattern("HH:MM");
+        DateTimeFormatter formatter=DateTimeFormatter.ofPattern("HH:mm");
         
         String title=titletext.getText().trim();
         LocalDate date=datepicker.getValue();
@@ -203,11 +251,20 @@ public class EventController implements Initializable {
         else{
             
             try {
+
                 LocalTime fstime = LocalTime.parse(stime, formatter);
                 LocalTime fltime = LocalTime.parse(ltime, formatter);
                 Date sqldate = Date.valueOf(date);
-                info.setText(venue+" is booked"+ stime +"-"+ltime+"on "+date);
-                Event newevent = new Event(2, 
+
+                boolean isTime = isRightTime(fstime,fltime);
+
+                if(!isTime){
+                    information.setText("Cannot schedule event, Check the time");
+                    return;
+                }
+                
+                Event newevent = new Event(
+                        user.getUser_id(), 
                         title, 
                         sqldate, 
                         venue, 
@@ -215,12 +272,24 @@ public class EventController implements Initializable {
                         Time.valueOf(fltime), 
                         status);
                 
+                boolean isOk = checkEvent(newevent);
+                
+                if(isOk){
+                    information.setText("Cannot schedule event !(booked)");
+                    return;
+                }
+                
+                info.setText(venue + " is booked" + stime + "-" + ltime + "on " + date);
+                
                 addEvent(newevent);
                 clearForm();
                 loadeventTable();
+                
             } catch (DateTimeParseException e) {
                 new Alert(Alert.AlertType.WARNING, 
                         "Invalid time format\nuse HH:MM").show();
+            }catch(Exception e){
+                e.printStackTrace();
             }
         }
         
@@ -282,15 +351,19 @@ public class EventController implements Initializable {
 
             ResultSet result = stmt.executeQuery(query);
             while (result.next()) {
+                String status = result.getString("status");
                 int id = result.getInt("event_id");
                 String title = result.getString("title");
-                events.add(String.format("E%03d",id)+title);
+                if(status.equals("Sheduled")){
+                    events.add(String.format("E%03d",id)+title);
+                }
+                
             }
             stmt.close();
             selectevent.getItems().addAll(events);
         
         } catch (SQLException e) {
-
+            e.printStackTrace();
         }
         
     }
@@ -303,18 +376,22 @@ public class EventController implements Initializable {
     //--------------------------EVENT TABLE LOAD--------------------------------
     
     private void loadeventTable() {
-        List<Event> memlist = getAllEvents();
+        List<Event> evelist = getAllEvents();
         List<EventTable> eventoblis = new ArrayList<EventTable>();
         
-        for (Event mem : memlist) {
-            String time = mem.getStart_time().toString()+"-"
-                    +mem.getEnd_time().toString();
+        for (Event mem : evelist) {
+            
+            String stime = mem.getStart_time().toString();
+            String ltime = mem.getEnd_time().toString();
+            String starttime = stime.substring(0,5);
+            String endtime = ltime.substring(0,5);
+            
             EventTable custbl = new EventTable(
                     mem.getUser_id(),
                     mem.getTitle(),
                     mem.getEvent_date(),
                     mem.getVenue(),
-                    time, 
+                    starttime+"-"+endtime, 
                     mem.getStatus());
             custbl.setEvent_id(String.format("E%03d", mem.getEvent_id()));
             eventoblis.add(custbl);
@@ -334,7 +411,7 @@ public class EventController implements Initializable {
     
     public List<Event> getAllEvents() {
 
-        List<Event> cusList = new ArrayList<Event>();
+        List<Event> eveList = new ArrayList<Event>();
 
         try {
 
@@ -366,7 +443,7 @@ public class EventController implements Initializable {
                         status);
                 
                 event.setEvent_id(eid);
-                cusList.add(event);
+                eveList.add(event);
             }
 
             stmt.close();
@@ -377,9 +454,10 @@ public class EventController implements Initializable {
             System.out.println("Something went wrong!");
         }
 
-        return cusList;
+        return eveList;
 
     }
+    
    
     
 }
