@@ -312,7 +312,7 @@ public class EventParticipationController implements Initializable{
             }
 
             stmt.close();
-            conn.close();
+            //conn.close();
 
         } catch (SQLException e) {
             e.printStackTrace();

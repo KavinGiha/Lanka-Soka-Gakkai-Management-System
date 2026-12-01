@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.lang.String?>
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.Cursor?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
-<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TableColumn?>
@@ -16,7 +14,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" style="-fx-background-color: #F2F0EB;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.StaffController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" style="-fx-background-color: #F4F6F9;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.StaffController">
    <children>
       <AnchorPane layoutX="14.0" prefHeight="50.0" prefWidth="994.0" style="-fx-background-color: white;">
          <children>
@@ -51,7 +49,7 @@
             </Text>
          </children>
       </AnchorPane>
-      <TableView fx:id="staffTable" layoutX="14.0" layoutY="231.0" prefHeight="397.0" prefWidth="682.0">
+      <TableView fx:id="staffTable" layoutX="14.0" layoutY="229.0" prefHeight="458.0" prefWidth="682.0" styleClass="custom-table">
          <columns>
             <TableColumn fx:id="tableId" prefWidth="70.3999605178833" text="ID" />
             <TableColumn fx:id="tableFullname" prefWidth="155.19998168945312" text="Full name" />
@@ -61,7 +59,7 @@
             <TableColumn fx:id="tableStatus" prefWidth="100.0" text="Status" />
          </columns>
       </TableView>
-      <AnchorPane layoutX="706.0" layoutY="67.0" prefHeight="560.0" prefWidth="300.0" style="-fx-background-color: white; -fx-background-radius: 20 20 20 20;">
+      <AnchorPane layoutX="706.0" layoutY="67.0" prefHeight="622.0" prefWidth="300.0" style="-fx-background-color: white; -fx-background-radius: 20 20 20 20;" styleClass="colordcard">
          <children>
             <Text fill="#020302" layoutX="14.0" layoutY="27.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Create a staff account">
                <font>
@@ -104,7 +102,7 @@
                   <ChoiceBox fx:id="statusbox" prefWidth="150.0" style="-fx-background-color: transparent; -fx-border-color: gray; -fx-border-width: 0 0 1 0;" />
                </children>
             </VBox>
-            <Button fx:id="deactivebtn" layoutX="14.0" layoutY="432.0" mnemonicParsing="false" onAction="#clickDeactivebtn" prefHeight="26.0" prefWidth="129.0" styleClass="deactive-button" text="Deactive">
+            <Button fx:id="deactivebtn" layoutX="14.0" layoutY="497.0" mnemonicParsing="false" onAction="#clickDeactivebtn" prefHeight="26.0" prefWidth="129.0" styleClass="deactive-button" text="Deactive">
                <font>
                   <Font name="Google Sans Regular" size="12.0" />
                </font></Button>
@@ -112,17 +110,18 @@
                <font>
                   <Font name="Google Sans Regular" size="12.0" />
                </font></Button>
-            <Button fx:id="saveAccountbtn" layoutX="14.0" layoutY="482.0" mnemonicParsing="false" onAction="#clickSavebtn" prefHeight="26.0" prefWidth="271.0" styleClass="login-button" text="Save account" />
-            <Button layoutX="150.0" layoutY="432.0" mnemonicParsing="false" onAction="#clickUpadtebtn" prefHeight="26.0" prefWidth="130.0" styleClass="quick-button" text="Update">
+            <Button fx:id="saveAccountbtn" layoutX="14.0" layoutY="550.0" mnemonicParsing="false" onAction="#clickSavebtn" prefHeight="26.0" prefWidth="271.0" styleClass="login-button" text="Save account" />
+            <Button layoutX="150.0" layoutY="497.0" mnemonicParsing="false" onAction="#clickUpadtebtn" prefHeight="26.0" prefWidth="130.0" styleClass="quick-button" text="Update">
                <font>
                   <Font name="Google Sans Regular" size="12.0" />
                </font>
             </Button>
+            <Label fx:id="info" alignment="BOTTOM_CENTER" layoutX="14.0" layoutY="426.0" prefHeight="18.0" prefWidth="271.0" textFill="RED">
+               <font>
+                  <Font name="Google Sans Regular" size="12.0" />
+               </font>
+            </Label>
          </children>
-         <styleClass>
-            <String fx:value="colordcard" />
-            <String fx:value="deactive-button" />
-         </styleClass>
       </AnchorPane>
       <AnchorPane layoutX="14.0" layoutY="50.0" prefHeight="164.0" prefWidth="682.0" style="-fx-background-color: white;" styleClass="dashpane">
          <children>
@@ -162,20 +161,6 @@
             </AnchorPane>
             <TextField fx:id="searchbar" layoutX="498.0" layoutY="98.0" prefHeight="26.0" prefWidth="175.0" promptText="Search Bar" style="-fx-background-color: transparent; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
             <Text layoutX="475.0" layoutY="116.0" strokeType="OUTSIDE" strokeWidth="0.0" text="🔍" />
-         </children>
-      </AnchorPane>
-      <AnchorPane layoutX="14.0" layoutY="638.0" prefHeight="79.0" prefWidth="994.0" style="-fx-background-color: white; -fx-background-radius: 20 20 20 20;">
-         <children>
-            <AnchorPane layoutX="14.0" layoutY="18.0" opacity="0.73" prefHeight="43.0" prefWidth="410.0" style="-fx-background-radius: 30 30 30 30; -fx-background-color: #E7E9EA;">
-               <children>
-                  <Text fill="#696060" layoutX="29.0" layoutY="26.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Select user id to update">
-                     <font>
-                        <Font name="Trebuchet MS Italic" size="12.0" />
-                     </font>
-                  </Text>
-                  <ComboBox fx:id="useridbox" layoutX="192.0" layoutY="8.0" onAction="#selectUseridbox" prefHeight="26.0" prefWidth="203.0" promptText="Select " style="-fx-background-color: none; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
-               </children>
-            </AnchorPane>
          </children>
       </AnchorPane>
    </children>

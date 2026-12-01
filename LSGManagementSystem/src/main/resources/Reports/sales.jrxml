@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport name="SalesReport" language="java" pageWidth="595" pageHeight="842" columnWidth="515" leftMargin="40" rightMargin="40" topMargin="35" bottomMargin="35" uuid="7b3f8c2a-9d41-4e6a-8b12-5c4d2e1f9a01">
+	<style name="TitleStyle" fontName="SansSerif" fontSize="18.0" bold="true" forecolor="#111827"/>
+	<style name="SubtitleStyle" fontName="SansSerif" fontSize="10.0" forecolor="#6B7280"/>
+	<style name="HeaderStyle" fontName="SansSerif" fontSize="10.0" bold="true" forecolor="#FFFFFF"/>
+	<style name="DetailStyle" fontName="SansSerif" fontSize="10.0" forecolor="#1F2937"/>
+	<parameter name="SALE_ID" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[null]]></defaultValueExpression>
+	</parameter>
+	<parameter name="REPORT_TITLE" class="java.lang.String">
+		<defaultValueExpression><![CDATA["Sales Report"]]></defaultValueExpression>
+	</parameter>
+	<query language="sql"><![CDATA[
+		SELECT
+			s.sale_id,
+			s.member_id,
+			COALESCE(m.full_name, CONCAT('Member #', s.member_id)) AS member_name,
+			COALESCE(m.phone, '-') AS member_phone,
+			s.user_id,
+			s.sale_date,
+			s.payment_method,
+			s.total_amount
+		FROM sales s
+		LEFT JOIN member m ON s.member_id = m.member_id
+		WHERE ($P{SALE_ID} IS NULL OR $P{SALE_ID} = 0 OR s.sale_id = $P{SALE_ID})
+		ORDER BY s.sale_date DESC, s.sale_id DESC
+	]]></query>
+	<field name="sale_id" class="java.lang.Integer"/>
+	<field name="member_id" class="java.lang.Integer"/>
+	<field name="member_name" class="java.lang.String"/>
+	<field name="member_phone" class="java.lang.String"/>
+	<field name="user_id" class="java.lang.Integer"/>
+	<field name="sale_date" class="java.sql.Date"/>
+	<field name="payment_method" class="java.lang.String"/>
+	<field name="total_amount" class="java.math.BigDecimal"/>
+	<variable name="TOTAL_SALES_SUM" class="java.math.BigDecimal" calculation="Sum">
+		<expression><![CDATA[$F{total_amount}]]></expression>
+		<initialValueExpression><![CDATA[java.math.BigDecimal.ZERO]]></initialValueExpression>
+	</variable>
+	<title height="65" splitType="Stretch">
+		<element kind="textField" uuid="11111111-1111-1111-1111-111111111101" x="0" y="0" width="350" height="28" style="TitleStyle">
+			<expression><![CDATA[$P{REPORT_TITLE}]]></expression>
+		</element>
+		<element kind="staticText" uuid="11111111-1111-1111-1111-111111111102" x="0" y="30" width="350" height="18" style="SubtitleStyle">
+			<text><![CDATA[LSG Management System - Sales Transactions]]></text>
+		</element>
+		<element kind="textField" uuid="11111111-1111-1111-1111-111111111103" x="355" y="6" width="160" height="18" pattern="yyyy-MM-dd HH:mm" hTextAlign="Right" style="SubtitleStyle">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="line" uuid="11111111-1111-1111-1111-111111111104" x="0" y="56" width="515" height="1" forecolor="#D1D5DB"/>
+	</title>
+	<columnHeader height="28" splitType="Stretch">
+		<element kind="rectangle" uuid="11111111-1111-1111-1111-111111111105" x="0" y="0" width="515" height="26" backcolor="#1F2937">
+			<pen lineWidth="0.0"/>
+		</element>
+		<element kind="staticText" uuid="11111111-1111-1111-1111-111111111106" x="8" y="0" width="52" height="26" vTextAlign="Middle" style="HeaderStyle">
+			<text><![CDATA[Sale ID]]></text>
+		</element>
+		<element kind="staticText" uuid="11111111-1111-1111-1111-111111111107" x="60" y="0" width="145" height="26" vTextAlign="Middle" style="HeaderStyle">
+			<text><![CDATA[Member]]></text>
+		</element>
+		<element kind="staticText" uuid="11111111-1111-1111-1111-111111111108" x="205" y="0" width="90" height="26" vTextAlign="Middle" style="HeaderStyle">
+			<text><![CDATA[Date]]></text>
+		</element>
+		<element kind="staticText" uuid="11111111-1111-1111-1111-111111111109" x="295" y="0" width="80" height="26" vTextAlign="Middle" style="HeaderStyle">
+			<text><![CDATA[Payment]]></text>
+		</element>
+		<element kind="staticText" uuid="11111111-1111-1111-1111-111111111110" x="375" y="0" width="40" height="26" hTextAlign="Center" vTextAlign="Middle" style="HeaderStyle">
+			<text><![CDATA[User]]></text>
+		</element>
+		<element kind="staticText" uuid="11111111-1111-1111-1111-111111111111" x="415" y="0" width="92" height="26" hTextAlign="Right" vTextAlign="Middle" style="HeaderStyle">
+			<text><![CDATA[Amount (LKR)]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="24" splitType="Stretch">
+			<element kind="textField" uuid="11111111-1111-1111-1111-111111111112" x="8" y="0" width="52" height="22" vTextAlign="Middle" style="DetailStyle">
+				<expression><![CDATA["#" + $F{sale_id}]]></expression>
+			</element>
+			<element kind="textField" uuid="11111111-1111-1111-1111-111111111113" x="60" y="0" width="145" height="22" blankWhenNull="true" vTextAlign="Middle" style="DetailStyle">
+				<expression><![CDATA[$F{member_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="11111111-1111-1111-1111-111111111114" x="205" y="0" width="90" height="22" pattern="yyyy-MM-dd" vTextAlign="Middle" style="DetailStyle">
+				<expression><![CDATA[$F{sale_date}]]></expression>
+			</element>
+			<element kind="textField" uuid="11111111-1111-1111-1111-111111111115" x="295" y="0" width="80" height="22" blankWhenNull="true" vTextAlign="Middle" style="DetailStyle">
+				<expression><![CDATA[$F{payment_method}]]></expression>
+			</element>
+			<element kind="textField" uuid="11111111-1111-1111-1111-111111111116" x="375" y="0" width="40" height="22" hTextAlign="Center" vTextAlign="Middle" style="DetailStyle">
+				<expression><![CDATA[$F{user_id}]]></expression>
+			</element>
+			<element kind="textField" uuid="11111111-1111-1111-1111-111111111117" x="415" y="0" width="92" height="22" pattern="#,##0.00" hTextAlign="Right" vTextAlign="Middle" style="DetailStyle">
+				<expression><![CDATA[$F{total_amount}]]></expression>
+			</element>
+			<element kind="line" uuid="11111111-1111-1111-1111-111111111118" x="0" y="23" width="515" height="1" forecolor="#E5E7EB"/>
+		</band>
+	</detail>
+	<summary height="36" splitType="Stretch">
+		<element kind="line" uuid="11111111-1111-1111-1111-111111111119" x="300" y="4" width="215" height="1" forecolor="#111827"/>
+		<element kind="staticText" uuid="11111111-1111-1111-1111-111111111120" x="300" y="10" width="115" height="22" bold="true" hTextAlign="Right" vTextAlign="Middle" style="DetailStyle">
+			<text><![CDATA[Total (LKR):]]></text>
+		</element>
+		<element kind="textField" uuid="11111111-1111-1111-1111-111111111121" x="415" y="10" width="92" height="22" pattern="#,##0.00" bold="true" hTextAlign="Right" vTextAlign="Middle" style="DetailStyle">
+			<expression><![CDATA[$V{TOTAL_SALES_SUM}]]></expression>
+		</element>
+	</summary>
+	<pageFooter height="24" splitType="Stretch">
+		<element kind="textField" uuid="11111111-1111-1111-1111-111111111122" x="0" y="4" width="250" height="16" style="SubtitleStyle">
+			<expression><![CDATA["Page " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+		<element kind="textField" uuid="11111111-1111-1111-1111-111111111123" x="265" y="4" width="250" height="16" evaluationTime="Report" hTextAlign="Right" style="SubtitleStyle">
+			<expression><![CDATA[" of " + $V{PAGE_NUMBER}]]></expression>
+		</element>
+	</pageFooter>
+</jasperReport>

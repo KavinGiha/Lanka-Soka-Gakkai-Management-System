@@ -5,6 +5,7 @@ import lk.ijse.lsgmanagementsystem.model.enums.Status;
 
 public class SupplierTable {
     private int id;
+    private String  supid;
     private String name;
     private String category;
     private String phone;
@@ -17,6 +18,10 @@ public class SupplierTable {
         this.phone = phone;
         this.email = email;
         this.status = status;
+    }
+
+    public String getSupid() {
+        return supid;
     }
 
     public int getId() {
@@ -45,6 +50,30 @@ public class SupplierTable {
 
     public void setId(int id) {
         this.id = id;
+    }
+
+    public void setSupid(String supid) {
+        this.supid = supid;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setCategory(String category) {
+        this.category = category;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
     }
     
 }

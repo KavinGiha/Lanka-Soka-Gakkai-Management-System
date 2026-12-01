@@ -76,7 +76,7 @@
       </AnchorPane>
       <AnchorPane layoutX="14.0" layoutY="181.0" prefHeight="535.0" prefWidth="687.0" style="-fx-background-color: white; -fx-background-radius: 20 0 0 20;">
          <children>
-            <TableView fx:id="participantTable" layoutX="8.0" layoutY="78.0" prefHeight="449.0" prefWidth="670.0">
+            <TableView fx:id="participantTable" layoutX="8.0" layoutY="78.0" prefHeight="449.0" prefWidth="670.0" styleClass="custom-table">
               <columns>
                 <TableColumn fx:id="idT" prefWidth="75.0" text="Id" />
                 <TableColumn fx:id="memberT" prefWidth="229.6000213623047" text="Member" />

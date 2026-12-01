@@ -1,0 +1,158 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="Stock" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e24c3790-b179-4c61-8633-3adeab405b8e">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LSGReports"/>
+	<parameter name="user" class="java.lang.String"/>
+	<query language="SQL"><![CDATA[SELECT i.item_name,i.quantity,i.unit_price,c.category_name,s.name,s.contact 
+                           FROM stock_items i
+                           INNER JOIN stock_categories c 
+                           ON i.category_id = c.category_id
+                           INNER JOIN suppliers s 
+                           ON i.supplier_id = s.supplier_id
+                           ]]></query>
+	<field name="item_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="item_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="item_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="stock_items"/>
+	</field>
+	<field name="quantity" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="quantity"/>
+		<property name="com.jaspersoft.studio.field.label" value="quantity"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="stock_items"/>
+	</field>
+	<field name="unit_price" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="unit_price"/>
+		<property name="com.jaspersoft.studio.field.label" value="unit_price"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="stock_items"/>
+	</field>
+	<field name="category_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="category_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="category_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="stock_categories"/>
+	</field>
+	<field name="name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="name"/>
+		<property name="com.jaspersoft.studio.field.label" value="name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="suppliers"/>
+	</field>
+	<field name="contact" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="contact"/>
+		<property name="com.jaspersoft.studio.field.label" value="contact"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="suppliers"/>
+	</field>
+	<variable name="lowStocks" calculation="Sum" class="java.lang.Integer">
+		<expression><![CDATA[10>($F{quantity})?1:0]]></expression>
+	</variable>
+	<variable name="allItems" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{item_name}]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="69" splitType="Stretch">
+		<element kind="staticText" uuid="13a46f70-3385-495f-b135-639471f97c82" x="-20" y="22" width="595" height="47" forecolor="#0D0202" backcolor="#38344A" mode="Transparent" fontSize="19.0" bold="true" hTextAlign="Left">
+			<text><![CDATA[	Stock Items]]></text>
+		</element>
+		<element kind="staticText" uuid="bab0bae7-0908-462b-ba26-9b54a8690b49" x="-17" y="45" width="276" height="16" forecolor="#7A7777" fontSize="8.0">
+			<text><![CDATA[	LSG Management system - avilable and low stock items]]></text>
+		</element>
+		<element kind="textField" uuid="4eccbbb9-9331-4811-9ec3-a45f969db03b" x="430" y="30" width="100" height="30" pattern="MMMMM dd, yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</title>
+	<pageHeader height="11" splitType="Stretch">
+		<element kind="line" uuid="6c1feb16-571f-4b88-bdeb-585fd0b3cce7" x="15" y="5" width="515" height="1" forecolor="#E5E7EB"/>
+	</pageHeader>
+	<columnHeader height="36" splitType="Stretch">
+		<element kind="staticText" uuid="1e7039b8-8890-4d7e-85ac-2f32a62591dd" x="20" y="3" width="100" height="27" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Item Name]]></text>
+		</element>
+		<element kind="staticText" uuid="63b69dc2-2be6-4c58-bf20-4db21812a3f7" x="120" y="3" width="100" height="27" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Unit price]]></text>
+		</element>
+		<element kind="staticText" uuid="6e160c14-2ae4-4359-86ab-00a9316bcada" x="220" y="3" width="100" height="27" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Qunatity]]></text>
+		</element>
+		<element kind="staticText" uuid="c66d8fe8-363c-4f43-bb47-9bf6bc0d08c9" x="320" y="3" width="110" height="27" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Supplier]]></text>
+		</element>
+		<element kind="staticText" uuid="e2d860bf-3e13-42ff-9855-7b67d6950c38" x="430" y="3" width="100" height="27" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Contact no]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="35" splitType="Stretch">
+			<element kind="textField" uuid="76618b62-63f7-498f-aced-9918c5d49d39" x="20" y="1" width="100" height="30">
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#E5E7EB"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{item_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="983a35e9-6e32-4ef4-8f5e-c843a81c58c0" x="120" y="1" width="100" height="30">
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#E5E7EB"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{unit_price}]]></expression>
+			</element>
+			<element kind="textField" uuid="02812bd3-0fed-4d48-8c0c-60de150e2a71" x="220" y="1" width="100" height="30" hTextAlign="Justified">
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#E5E7EB"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{quantity}]]></expression>
+			</element>
+			<element kind="textField" uuid="16284093-6c14-4153-87cf-4c7245c3d1d9" x="320" y="1" width="110" height="30">
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#E5E7EB"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{name}]]></expression>
+			</element>
+			<element kind="textField" uuid="5e29f7a3-0f17-465a-8ba6-3a5db989de80" x="430" y="1" width="100" height="30" hTextAlign="Justified">
+				<box>
+					<pen lineWidth="1.0" lineColor="#E5E7EB"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#E5E7EB"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<expression><![CDATA[$F{contact}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="5" splitType="Stretch"/>
+	<summary height="111" splitType="Stretch">
+		<element kind="textField" uuid="2208701a-156a-4e02-82b4-dfcf60b97875" x="159" y="36" width="100" height="18" forecolor="#0D4517" fontSize="12.0" bold="true" vTextAlign="Bottom">
+			<expression><![CDATA[$V{allItems}]]></expression>
+		</element>
+		<element kind="staticText" uuid="3764ae90-e301-4d0d-9a9f-f8020a84815b" x="40" y="36" width="110" height="18" fontSize="12.0" bold="true" vTextAlign="Bottom">
+			<text><![CDATA[All items]]></text>
+		</element>
+		<element kind="textField" uuid="7ece9f44-32e7-4ae4-89b5-942120b04366" x="159" y="4" width="100" height="26" forecolor="#FF0703" fontSize="12.0" bold="true" vTextAlign="Bottom">
+			<expression><![CDATA[$V{lowStocks}]]></expression>
+		</element>
+		<element kind="staticText" uuid="14a7096c-83db-4546-8c22-5e465278a1a9" x="40" y="4" width="110" height="26" fontSize="12.0" bold="true" vTextAlign="Bottom">
+			<text><![CDATA[Low stock items : ]]></text>
+		</element>
+		<element kind="line" uuid="47767cbd-b3ca-4a47-92a7-a382569247c7" x="20" y="15" width="1" height="41"/>
+		<element kind="staticText" uuid="6661f276-853a-43a4-acb1-9fd5158b60a9" x="20" y="80" width="80" height="19">
+			<text><![CDATA[Generated by -]]></text>
+		</element>
+		<element kind="textField" uuid="ba91a976-b52b-4248-be0f-6d25b4ccf453" x="100" y="80" width="100" height="18">
+			<expression><![CDATA[$P{user}]]></expression>
+		</element>
+	</summary>
+</jasperReport>

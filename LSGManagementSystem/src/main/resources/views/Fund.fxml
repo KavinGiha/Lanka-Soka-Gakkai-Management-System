@@ -73,7 +73,7 @@
                         <Insets bottom="5.0" />
                      </VBox.margin>
                   </Text>
-                  <ComboBox fx:id="methodbox" prefHeight="32.0" prefWidth="249.0" style="-fx-background-color: #F2F0EB; -fx-background-radius: 10 10 10 10; -fx-border-radius: 10 10 10 10; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
+                  <ComboBox fx:id="methodbox" prefHeight="32.0" prefWidth="249.0" promptText="Cash/Card" style="-fx-background-color: #E7E9EA; -fx-background-radius: 10 10 10 10; -fx-border-radius: 10 10 10 10; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
                </children>
             </VBox>
             <Text layoutX="14.0" layoutY="33.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Record Contribution">
@@ -88,7 +88,7 @@
                         <Insets bottom="5.0" />
                      </VBox.margin>
                   </Text>
-                  <ComboBox fx:id="useridbox" prefHeight="32.0" prefWidth="249.0" style="-fx-background-color: #F2F0EB; -fx-background-radius: 10 10 10 10; -fx-border-radius: 10 10 10 10; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
+                  <ComboBox fx:id="useridbox" prefHeight="32.0" prefWidth="249.0" style="-fx-background-color: #E7E9EA; -fx-background-radius: 10 10 10 10; -fx-border-radius: 10 10 10 10; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
                </children>
             </VBox>
             <Button fx:id="clearbtn" layoutX="262.0" layoutY="70.0" mnemonicParsing="false" onAction="#clickclearbtn" styleClass="reset-button" text="Clear">
@@ -101,7 +101,6 @@
                   <Font name="Google Sans Regular" size="12.0" />
                </font>
             </Button>
-            <Label layoutX="27.0" layoutY="454.0" prefHeight="38.0" prefWidth="279.0" style="-fx-background-color: #F5D2D2; -fx-background-radius: 10 10 10 10;" />
             <Label fx:id="info" alignment="BASELINE_CENTER" layoutX="27.0" layoutY="424.0" prefHeight="18.0" prefWidth="279.0" textFill="RED">
                <font>
                   <Font name="Google Sans Regular" size="12.0" />
@@ -145,7 +144,7 @@
       </AnchorPane>
       <AnchorPane layoutX="352.0" layoutY="217.0" prefHeight="498.0" prefWidth="659.0" style="-fx-background-color: white;">
          <children>
-            <TableView fx:id="fundTable" layoutX="10.0" layoutY="58.0" prefHeight="427.0" prefWidth="636.0">
+            <TableView fx:id="fundTable" layoutX="10.0" layoutY="58.0" prefHeight="427.0" prefWidth="636.0" styleClass="custom-table" stylesheets="@styles.css">
               <columns>
                 <TableColumn fx:id="idT" prefWidth="68.79998779296875" text="ID" />
                 <TableColumn fx:id="dateT" prefWidth="95.99996948242188" text="Date" />

@@ -1,29 +1,369 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" styleClass="layout" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane fx:id="reportsAnchor" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" style="-fx-background-color: #F4F6F9;" styleClass="layout" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.ReportsController">
    <children>
-      <AnchorPane layoutX="7.0" prefHeight="50.0" prefWidth="1006.0" style="-fx-background-color: white;">
+      <!-- Top Header Bar matching Sales.fxml -->
+      <AnchorPane layoutX="13.0" prefHeight="50.0" prefWidth="1000.0" style="-fx-background-color: white;">
          <children>
             <Text layoutX="51.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="| Reports |">
                <font>
-                  <Font name="Google Sans Bold" size="22.0" />
+                  <Font name="Yu Gothic UI Semibold" size="22.0" />
                </font>
             </Text>
-            <Text layoutX="181.0" layoutY="26.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Reports generate">
+            <Text fill="#6b7280" layoutX="178.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Preview and export Jasper Reports as PDF" />
+            <Separator layoutX="41.0" layoutY="40.0" prefHeight="9.0" prefWidth="390.0" />
+            <Label layoutX="915.0" layoutY="11.0" opacity="0.41" prefHeight="28.0" prefWidth="74.0" style="-fx-border-color: black; -fx-border-radius: 20 20 20 20;" text="Admin">
                <font>
-                  <Font name="Google Sans Regular" size="12.0" />
+                  <Font name="Yu Gothic UI Semibold" size="17.0" />
                </font>
-            </Text>
-            <Separator layoutX="41.0" layoutY="40.0" prefHeight="9.0" prefWidth="339.0" />
+               <padding>
+                  <Insets left="10.0" right="2.0" />
+               </padding>
+            </Label>
+            <Separator layoutX="896.0" layoutY="6.0" orientation="VERTICAL" prefHeight="36.0" prefWidth="2.0" />
          </children>
       </AnchorPane>
-      <VBox layoutX="7.0" layoutY="50.0" prefHeight="669.0" prefWidth="230.0" style="-fx-background-color: gray;" />
+      <HBox layoutX="74.0" layoutY="78.0" prefHeight="100.0" prefWidth="200.0" />
+      <VBox layoutX="15.0" layoutY="60.0" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="-9.600000000000023" AnchorPane.leftAnchor="15.0" AnchorPane.rightAnchor="15.400000000000091" AnchorPane.topAnchor="60.0">
+         <children>
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="30.0">
+               <children>
+                  <VBox prefWidth="325.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 16;">
+                     <children>
+                        <Label text="Member Directory">
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="Members by district and category" textFill="#7b818c">
+                           <font>
+                              <Font name="Yu Gothic UI" size="12.0" />
+                           </font>
+                        </Label>
+                        <VBox spacing="4.0">
+                           <padding>
+                              <Insets top="4.0" />
+                           </padding>
+                           <children>
+                              <Label text="Parameter" textFill="#374151">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <ComboBox fx:id="cmbMemberFilter" maxWidth="Infinity" prefHeight="30.0" promptText="Select districts " style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
+                           </children>
+                        </VBox>
+                        <HBox spacing="10.0">
+                           <padding>
+                              <Insets top="6.0" />
+                           </padding>
+                           <children>
+                              <Button fx:id="btnPreviewMembers" maxWidth="Infinity" mnemonicParsing="false" onAction="#handlePreviewMembers" prefHeight="30.0" styleClass="preview-button" text="Preview" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="btnExportMembers" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleExportMembersPdf" prefHeight="30.0" styleClass="report-button" text="Export PDF" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox prefWidth="325.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 16;">
+                     <children>
+                        <Label text="Sales &amp; Invoices">
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="Sales transactions and item breakdown" textFill="#7b818c">
+                           <font>
+                              <Font name="Yu Gothic UI" size="12.0" />
+                           </font>
+                        </Label>
+                        <VBox spacing="4.0">
+                           <padding>
+                              <Insets top="4.0" />
+                           </padding>
+                           <children>
+                              <Label text="Parameter" textFill="#374151">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <ComboBox fx:id="cmbSaleSelect" maxWidth="Infinity" prefHeight="30.0" promptText="Select sale / period" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
+                           </children>
+                        </VBox>
+                        <HBox spacing="10.0">
+                           <padding>
+                              <Insets top="6.0" />
+                           </padding>
+                           <children>
+                              <Button fx:id="btnPreviewSales" maxWidth="Infinity" mnemonicParsing="false" onAction="#handlePreviewSales" prefHeight="30.0" styleClass="preview-button" text="Preview" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Google Sans Bold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="btnExportSales" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleExportSalesPdf" prefHeight="30.0" styleClass="report-button" text="Export PDF" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox prefWidth="325.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 16;">
+                     <children>
+                        <Label text="Stock Level Report">
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="Current stock items and availability" textFill="#7b818c">
+                           <font>
+                              <Font name="Yu Gothic UI" size="12.0" />
+                           </font>
+                        </Label>
+                        <VBox spacing="4.0">
+                           <padding>
+                              <Insets top="4.0" />
+                           </padding>
+                           <children>
+                              <Label text="Parameter" textFill="#374151">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <ComboBox fx:id="cmbStockFilter" maxWidth="Infinity" prefHeight="30.0" promptText="All stock items" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
+                           </children>
+                        </VBox>
+                        <HBox spacing="10.0">
+                           <padding>
+                              <Insets top="6.0" />
+                           </padding>
+                           <children>
+                              <Button fx:id="btnPreviewStock" maxWidth="Infinity" mnemonicParsing="false" onAction="#handlePreviewStock" prefHeight="30.0" styleClass="preview-button" text="Preview" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="btnExportStock" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleExportStockPdf" prefHeight="30.0" styleClass="report-button" text="Export PDF" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="30.0">
+               <children>
+                  <VBox prefWidth="325.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 16;">
+                     <children>
+                        <Label text="Funds &amp; Contributions">
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="Fund collections and ledger summary" textFill="#7b818c">
+                           <font>
+                              <Font name="Yu Gothic UI" size="12.0" />
+                           </font>
+                        </Label>
+                        <VBox spacing="4.0">
+                           <padding>
+                              <Insets top="4.0" />
+                           </padding>
+                           <children>
+                              <Label text="Parameter" textFill="#374151">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <ComboBox fx:id="cmbFundFilter" maxWidth="Infinity" prefHeight="30.0" promptText="Select fund / period" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
+                           </children>
+                        </VBox>
+                        <HBox spacing="10.0">
+                           <padding>
+                              <Insets top="6.0" />
+                           </padding>
+                           <children>
+                              <Button fx:id="btnPreviewFunds" maxWidth="Infinity" mnemonicParsing="false" onAction="#handlePreviewFunds" prefHeight="30.0" styleClass="preview-button" text="Preview" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="btnExportFunds" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleExportFundsPdf" prefHeight="30.0" styleClass="report-button" text="Export PDF" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox prefWidth="325.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 16;">
+                     <children>
+                        <Label text="Event Participation">
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="Events and member attendance records" textFill="#7b818c">
+                           <font>
+                              <Font name="Yu Gothic UI" size="12.0" />
+                           </font>
+                        </Label>
+                        <VBox spacing="4.0">
+                           <padding>
+                              <Insets top="4.0" />
+                           </padding>
+                           <children>
+                              <Label text="Parameter" textFill="#374151">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <ComboBox fx:id="cmbEventFilter" maxWidth="Infinity" prefHeight="30.0" promptText="Select event" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
+                           </children>
+                        </VBox>
+                        <HBox spacing="10.0">
+                           <padding>
+                              <Insets top="6.0" />
+                           </padding>
+                           <children>
+                              <Button fx:id="btnPreviewEvents" maxWidth="Infinity" mnemonicParsing="false" onAction="#handlePreviewEvents" prefHeight="30.0" styleClass="preview-button" text="Preview" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="btnExportEvents" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleExportEventsPdf" prefHeight="30.0" styleClass="report-button" text="Export PDF" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+                  <VBox prefWidth="325.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 16;">
+                     <children>
+                        <Label text="Purchases &amp; Suppliers">
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="Purchase orders by supplier and date" textFill="#7b818c">
+                           <font>
+                              <Font name="Yu Gothic UI" size="12.0" />
+                           </font>
+                        </Label>
+                        <VBox spacing="4.0">
+                           <padding>
+                              <Insets top="4.0" />
+                           </padding>
+                           <children>
+                              <Label text="Parameter" textFill="#374151">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <ComboBox fx:id="cmbSupplierFilter" maxWidth="Infinity" prefHeight="30.0" promptText="All suppliers" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
+                           </children>
+                        </VBox>
+                        <HBox spacing="10.0">
+                           <padding>
+                              <Insets top="6.0" />
+                           </padding>
+                           <children>
+                              <Button fx:id="btnPreviewPurchases" maxWidth="Infinity" mnemonicParsing="false" onAction="#handlePreviewPurchases" prefHeight="30.0" styleClass="preview-button" text="Preview" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="btnExportPurchases" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleExportPurchasesPdf" prefHeight="30.0" styleClass="report-button" text="Export PDF" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" top="20.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="30.0">
+               <children>
+                  <VBox prefWidth="310.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 16;">
+                     <children>
+                        <Label text="Staff &amp; District Summary">
+                           <font>
+                              <Font name="Yu Gothic UI Semibold" size="16.0" />
+                           </font>
+                        </Label>
+                        <Label text="Staff roles and district overview" textFill="#7b818c">
+                           <font>
+                              <Font name="Yu Gothic UI" size="12.0" />
+                           </font>
+                        </Label>
+                        <VBox spacing="4.0">
+                           <padding>
+                              <Insets top="4.0" />
+                           </padding>
+                           <children>
+                              <Label text="Parameter" textFill="#374151">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <ComboBox fx:id="cmbDistrictFilter" maxWidth="Infinity" prefHeight="30.0" promptText="All districts" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
+                           </children>
+                        </VBox>
+                        <HBox spacing="10.0">
+                           <padding>
+                              <Insets top="6.0" />
+                           </padding>
+                           <children>
+                              <Button fx:id="btnPreviewSummary" maxWidth="Infinity" mnemonicParsing="false" onAction="#handlePreviewSummary" prefHeight="30.0" styleClass="preview-button" text="Preview" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="btnExportSummary" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleExportSummaryPdf" prefHeight="30.0" styleClass="report-button" text="Export PDF" HBox.hgrow="ALWAYS">
+                                 <font>
+                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
    </children>
 </AnchorPane>

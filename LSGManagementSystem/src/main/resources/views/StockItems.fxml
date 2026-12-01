@@ -33,7 +33,7 @@
          <children>
             <TextField fx:id="searchbar" layoutX="58.0" layoutY="45.0" prefHeight="26.0" prefWidth="214.0" promptText="Search" style="-fx-background-color: none; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
             <Text layoutX="43.0" layoutY="64.0" strokeType="OUTSIDE" strokeWidth="0.0" text="🔍" />
-            <AnchorPane layoutX="489.0" layoutY="14.0" prefHeight="66.0" prefWidth="240.0" style="-fx-background-color: #E7E9EA;" styleClass="colordcard">
+            <AnchorPane layoutX="489.0" layoutY="14.0" prefHeight="66.0" prefWidth="240.0" style="-fx-background-color: #E7E9EA; -fx-border-color: gray; -fx-border-radius: 20; -fx-border-width: 0 0 0 5;" styleClass="dashbord-label">
                <children>
                   <Text layoutX="14.0" layoutY="37.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Available Items">
                      <font>
@@ -46,7 +46,7 @@
                      </font>
                   </Label>
                </children></AnchorPane>
-            <AnchorPane layoutX="751.0" layoutY="14.0" prefHeight="66.0" prefWidth="240.0" style="-fx-background-color: #F5D2D2;" styleClass="colordcard">
+            <AnchorPane layoutX="751.0" layoutY="14.0" prefHeight="66.0" prefWidth="240.0" style="-fx-background-color: #F5D2D2; -fx-border-color: red; -fx-border-radius: 20 20 20 20; -fx-border-width: 0 0 0 5;" styleClass="dashbord-label">
                <children>
                   <Label fx:id="lowstock" layoutX="202.0" layoutY="19.0" text="0" textFill="#f01e2c">
                      <font>
@@ -64,7 +64,7 @@
       </AnchorPane>
       <AnchorPane layoutX="7.0" layoutY="149.0" prefHeight="559.0" prefWidth="710.0" style="-fx-background-color: white; -fx-background-radius: 20 0 0 20;">
          <children>
-            <TableView fx:id="itemTable" layoutX="6.0" layoutY="51.0" prefHeight="498.0" prefWidth="698.0">
+            <TableView fx:id="itemTable" layoutX="6.0" layoutY="51.0" prefHeight="498.0" prefWidth="698.0" styleClass="custom-table">
               <columns>
                 <TableColumn fx:id="idT" prefWidth="64.7999849319458" text="Id" />
                 <TableColumn fx:id="itemT" prefWidth="120.79998779296875" text="Item" />
@@ -84,7 +84,7 @@
       </AnchorPane>
       <AnchorPane layoutX="721.0" layoutY="149.0" prefHeight="559.0" prefWidth="291.0" style="-fx-background-color: white; -fx-background-radius: 0 20 20 0;" styleClass="colordcard">
          <children>
-            <TableView fx:id="categoryTable" layoutX="3.0" layoutY="309.0" prefHeight="235.0" prefWidth="287.0">
+            <TableView fx:id="categoryTable" layoutX="3.0" layoutY="309.0" prefHeight="235.0" prefWidth="287.0" styleClass="custom-table">
               <columns>
                 <TableColumn fx:id="cidT" prefWidth="98.4000244140625" text="Id" />
                 <TableColumn fx:id="cstockCategoryT" prefWidth="185.5999755859375" text="Stock_categorie" />
@@ -114,7 +114,10 @@
                </font>
             </Text>
             <Button fx:id="clearbtn" layoutX="233.0" layoutY="89.0" mnemonicParsing="false" onAction="#clickClearbtn" styleClass="reset-button" text="Clear" />
-            <Button fx:id="categorybtn" layoutX="20.0" layoutY="209.0" mnemonicParsing="false" onAction="#addCategorybtn" prefHeight="30.0" prefWidth="264.0" styleClass="login-button" text="Add Category" />
+            <Button fx:id="categorybtn" layoutX="20.0" layoutY="209.0" mnemonicParsing="false" onAction="#addCategorybtn" prefHeight="30.0" prefWidth="264.0" styleClass="login-button" text="✚ Add Category">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font></Button>
          </children>
       </AnchorPane>
    </children>

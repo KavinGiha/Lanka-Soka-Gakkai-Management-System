@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" styleClass="layout" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.EventDetailsController">
+   <children>
+      <AnchorPane prefHeight="50.0" prefWidth="994.0" style="-fx-background-color: white;" AnchorPane.leftAnchor="12.5" AnchorPane.rightAnchor="12.5">
+         <children>
+            <Text layoutX="51.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="| Events Planning |">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="22.0" />
+               </font>
+            </Text>
+            <Text layoutX="273.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Plan your events from here" />
+            <Separator layoutX="41.0" layoutY="40.0" prefHeight="9.0" prefWidth="339.0" />
+            <Separator layoutX="896.0" layoutY="6.0" orientation="VERTICAL" prefHeight="36.0" prefWidth="2.0" />
+         </children>
+      </AnchorPane>
+      <AnchorPane layoutX="13.0" layoutY="58.0" prefHeight="659.0" prefWidth="994.0" style="-fx-background-color: white;">
+         <children>
+            <TableView fx:id="eventTable" layoutX="21.0" layoutY="112.0" prefHeight="530.0" prefWidth="951.0" styleClass="custom-table">
+              <columns>
+                <TableColumn fx:id="idT" prefWidth="103.20000839233398" text="Event_Id" />
+                <TableColumn fx:id="dateT" prefWidth="91.20001220703125" text="Date" />
+                  <TableColumn fx:id="titleT" prefWidth="175.20008850097656" text="Title" />
+                  <TableColumn fx:id="startT" prefWidth="132.0" text="Start time" />
+                  <TableColumn fx:id="endT" prefWidth="115.199951171875" text="End time" />
+                  <TableColumn fx:id="venueT" prefWidth="198.400146484375" text="Venue" />
+                  <TableColumn fx:id="statusT" prefWidth="138.39990234375" text="Status" />
+              </columns>
+            </TableView>
+            <AnchorPane layoutX="16.0" layoutY="11.0" prefHeight="72.0" prefWidth="951.0" style="-fx-border-color: #383838; -fx-border-radius: 15;">
+               <children>
+                  <Text fill="#6b7280" layoutX="577.0" layoutY="40.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Completed events">
+                     <font>
+                        <Font name="Yu Gothic UI Semibold" size="14.0" />
+                     </font>
+                  </Text>
+                  <Label fx:id="completeEV" layoutX="734.0" layoutY="18.0" text="1" textFill="#2e1616">
+                     <font>
+                        <Font name="Yu Gothic UI Semibold" size="22.0" />
+                     </font>
+                  </Label>
+                  <Text layoutX="21.0" layoutY="48.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Text" />
+                  <TextField fx:id="searchbar" layoutX="50.0" layoutY="31.0" prefHeight="26.0" prefWidth="212.0" promptText="Search" />
+               </children>
+            </AnchorPane>
+            <Text fill="#6b7280" layoutX="19.0" layoutY="100.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Details about the completed events">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="12.0" />
+               </font>
+            </Text>
+         </children>
+      </AnchorPane>
+   </children>
+</AnchorPane>

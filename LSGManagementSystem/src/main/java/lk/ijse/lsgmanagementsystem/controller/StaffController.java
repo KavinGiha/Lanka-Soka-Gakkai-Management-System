@@ -37,7 +37,7 @@ import lk.ijse.lsgmanagementsystem.model.table.StaffTable;
 
 public class StaffController implements Initializable{
     
-    //--------------------------------------Text Field---------------------------------------
+    //--------------------------------------Text Field--------------------------
     @FXML
     private TextField addEmail;
 
@@ -53,7 +53,7 @@ public class StaffController implements Initializable{
     @FXML
     private TextField searchbar;
     
-    //--------------------------------------Buttons---------------------------------------
+    //--------------------------------------Buttons-----------------------------
 
     @FXML
     private Button deactivebtn;
@@ -64,10 +64,10 @@ public class StaffController implements Initializable{
     @FXML
     private Button saveAccountbtn;
     
-    //------------------------------------------Table------------------------------------------------
+    //------------------------------------------Table---------------------------
     
     @FXML
-    private TableView<User> staffTable;
+    private TableView<StaffTable> staffTable;
 
     @FXML
     private TableColumn<User, String> tableEmail;
@@ -87,7 +87,7 @@ public class StaffController implements Initializable{
     @FXML
     private TableColumn<User, String> tableUsername;
     
-    //-----------------------------------------------Choice box--------------------------------------
+    //-----------------------------------------------Choice box-----------------
     
     @FXML
     private ChoiceBox<Roles> rolebox;
@@ -95,9 +95,7 @@ public class StaffController implements Initializable{
     @FXML
     private ChoiceBox<Status> statusbox;
     
-    @FXML
-    private ComboBox<Integer> useridbox;
-    //-----------------------------------------------Labels---------------------------------------
+    //-----------------------------------------------Labels---------------------
     @FXML
     private Label activeLabel;
     
@@ -109,17 +107,24 @@ public class StaffController implements Initializable{
     
     @FXML
     private Label datelabel;
-   
-
     
+    @FXML
+    private Label info;
 
+   
     private int deactivec =0;
+    
+    private int selectUserId = 0;
+    
     private final String USER_EMAIL_REGEX = "^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$";
     private final String USER_NAME_REGEX = "^[A-Za-z]+(?:\\s+[A-Za-z]+)*$";
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        tableId.setCellValueFactory(new PropertyValueFactory<>("user_id"));
+        
+        clickOnAction();
+        
+        tableId.setCellValueFactory(new PropertyValueFactory<>("userId"));
         tableFullname.setCellValueFactory(new PropertyValueFactory<>("full_name"));
         tableUsername.setCellValueFactory(new PropertyValueFactory<>("user_name"));
         tableEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
@@ -132,7 +137,6 @@ public class StaffController implements Initializable{
         loadstaffTable();
         setActiveDeactiveLabel();
         setChoiceBoxses();
-        loadUserIdComboBox();
        
         datelabel.setText(LocalDate.now().toString());
         
@@ -150,8 +154,8 @@ public class StaffController implements Initializable{
     void setActiveDeactiveLabel(){
         int activecount =0;
         int dactivecount =deactivec;
-        List<User> userlist = getAllUsers();
-        for (User user : userlist) {
+        List<StaffTable> userlist = getAllUsers();
+        for (StaffTable user : userlist) {
             if(user.getStatus()==Status.ACTIVE){
                 activecount++;
             }
@@ -163,10 +167,12 @@ public class StaffController implements Initializable{
     }
     
     private void loadstaffTable() {
-        List<User> userlist = getAllUsers();
+        List<StaffTable> userlist = getAllUsers();
 
-        ObservableList<User> oblist = FXCollections.observableArrayList(userlist);
-        FilteredList<User> filterdData = new FilteredList<>(oblist, b -> true);
+        ObservableList<StaffTable> oblist = 
+                FXCollections.observableArrayList(userlist);
+        FilteredList<StaffTable> filterdData = new FilteredList<>
+        (oblist, b -> true);
 
         searchbar.textProperty().addListener((Observable, oldValue, newValue) -> {
             filterdData.setPredicate(userss -> {
@@ -174,11 +180,14 @@ public class StaffController implements Initializable{
                     return true;
                 }
                 String lowerCasefilter = newValue.toLowerCase();
-                if (userss.getFull_name().toLowerCase().indexOf(lowerCasefilter) != -1) {
+                if (userss.getFull_name().toLowerCase().
+                        indexOf(lowerCasefilter) != -1) {
                     return true;
-                } else if (userss.getRole_name().name().toLowerCase().indexOf(lowerCasefilter) != -1) {
+                } else if (userss.getRole_name().name().toLowerCase().
+                        indexOf(lowerCasefilter) != -1) {
                     return true;
-                } else if (userss.getUser_name().toLowerCase().indexOf(lowerCasefilter) != -1) {
+                } else if (userss.getUser_name().toLowerCase().
+                        indexOf(lowerCasefilter) != -1) {
                     return true;
                 } else {
                     return false;
@@ -187,108 +196,38 @@ public class StaffController implements Initializable{
             });
         });
         
-        SortedList<User> sortdata = new SortedList<>(filterdData);
+        SortedList<StaffTable> sortdata = new SortedList<>(filterdData);
         sortdata.comparatorProperty().bind(staffTable.comparatorProperty());
         staffTable.setItems(sortdata);
 
 
     }
-    private void sorted(){
-        List<User> userlist = getAllUsers();
+    private void clickOnAction() {
 
-        ObservableList<User> oblist = FXCollections.observableArrayList(userlist);
-        FilteredList<User> filterdData = new FilteredList<>(oblist,b-> true);
-        
-        searchbar.textProperty().addListener((Observable,oldValue,newValue)->{
-            filterdData.setPredicate(userss-> {
-                if(newValue == null || newValue.isEmpty()){
-                    return true;
-                }
-                String lowerCasefilter = newValue.toLowerCase();
-                if(userss.getFull_name().toLowerCase().indexOf(lowerCasefilter)!=-1){
-                    return true;
-                }else if(userss.getRole_name().name().toLowerCase().indexOf(lowerCasefilter)!=-1){
-                    return true;
-                }else if(userss.getUser_name().toLowerCase().indexOf(lowerCasefilter)!=-1){
-                    return true;
-                }else{
-                    return false;
-                }
-                
-            }); 
-        });
-        staffTable.setItems(filterdData);
-        rolebox.getSelectionModel().selectedItemProperty().addListener((observable, oldValue, newValue) -> {
-            filterdData.setPredicate(userr -> {
-                if (newValue == null || newValue == Roles.ADMIN) {
-                    return true;
-                }
-                return userr.getRole_name().name().equalsIgnoreCase(newValue.name());
-            });
-        });
-        
-        
-        SortedList<User> sortdata = new SortedList<>(filterdData);
-        sortdata.comparatorProperty().bind(staffTable.comparatorProperty());
-        staffTable.setItems(sortdata);
+        staffTable.setOnMouseClicked(selectUser -> {
+            if (selectUser.getClickCount() == 2) {
+                saveAccountbtn.setDisable(true);
 
-        
-        
-    }
-    private void loadUserIdComboBox() {
-        List<Integer> itemlist = new ArrayList<Integer>();
-        ObservableList<Integer> oblist = FXCollections.observableArrayList();
-        try {
-
-            Connection conn = DBConnection.getInstance().getconnection();
-
-            String query = "SELECT * FROM users ORDER BY user_id DESC";
-
-            Statement stmt = conn.createStatement();
-
-            ResultSet result = stmt.executeQuery(query);
-
-            while (result.next()) {
-                String status =result.getString("status");
-                int id = result.getInt("user_id");
-                if(status.equals("ACTIVE")){
-                    itemlist.add(id);
-                }
-                
+                StaffTable user = staffTable.getSelectionModel().getSelectedItem();
+                selectUserId = user.getUser_id();
+                addFullname.setText(user.getFull_name());
+                addUsername.setText(user.getUser_name());
+                rolebox.setValue(user.getRole_name());
+                statusbox.setValue(user.getStatus());
+                addEmail.setText(user.getEmail());
             }
-            oblist.addAll(itemlist);
-            useridbox.setItems(oblist);
 
-            stmt.close();
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-            System.out.println("Something went wrong!");
-        }
-        
+        });
     }
-    @FXML
-    void selectUseridbox(ActionEvent event) {
-        int id = useridbox.getSelectionModel().getSelectedItem();
-        User user=searchUser(id);
-        if(user!=null){
-            addFullname.setText(user.getFull_name());
-            addUsername.setText(user.getUser_name());
-            rolebox.setValue(user.getRole_name());
-            statusbox.setValue(user.getStatus());
-            addEmail.setText(user.getEmail());
-
-        }
-    }
-    
     private void sortchoice(){
-        List<User> userlist = getAllUsers();
+        List<StaffTable> userlist = getAllUsers();
 
-        ObservableList<User> oblist = FXCollections.observableArrayList(userlist);
-        FilteredList<User> filterdData = new FilteredList<>(oblist, b -> true);
+        ObservableList<StaffTable> oblist = FXCollections.observableArrayList(userlist);
+        FilteredList<StaffTable> filterdData = new FilteredList<>(oblist, b -> true);
         
         staffTable.setItems(filterdData);
-        rolebox.getSelectionModel().selectedItemProperty().addListener((observable,oldValue,newValue)->{
+        rolebox.getSelectionModel().selectedItemProperty()
+                .addListener((observable,oldValue,newValue)->{
             filterdData.setPredicate(userr ->{
                 if(newValue== null|| newValue==Roles.ADMIN){
                     return true;
@@ -312,20 +251,33 @@ public class StaffController implements Initializable{
         String email    = addEmail.getText().trim();
         
         if (!fullname.matches(USER_NAME_REGEX)) {
-            new Alert(Alert.AlertType.WARNING, "Invalid Name").show();
+            info.setText("Invalid Name");
+
         } else if (!email.matches(USER_EMAIL_REGEX)) {
-            new Alert(Alert.AlertType.WARNING, "Invalid email").show();
+            info.setText("Invalid email");
+
         } else if (addPassword.getText().isEmpty()) {
-            new Alert(Alert.AlertType.WARNING, "Invalid Password").show();
+            info.setText("Invalid Password");
+
         } else if (role.equals(Roles.STAFF.name())) {
-            User user = new User(role.getIndex(), role, fullname, username, password, email);
+            User user = new User(role.getIndex(),
+                    role, 
+                    fullname, 
+                    username, 
+                    password, 
+                    email);
             addUser(user);
 
         } else {
-            User user = new User(role.getIndex(), role, fullname, username, password, email);
+            User user = new User(role.getIndex(), 
+                    role, 
+                    fullname, 
+                    username, 
+                    password, 
+                    email);
             addUser(user);
         }
-        sorted();
+        loadstaffTable();
         cleanForm();
 
 
@@ -336,7 +288,9 @@ public class StaffController implements Initializable{
 
         try {
             Connection conn = DBConnection.getInstance().getconnection();
-            String query = "INSERT INTO users (role_id,full_name,user_name,password,email,status) VALUES(?,?,?,?,?,?)";
+            String query = "INSERT INTO users "
+                    + "(role_id,full_name,user_name,password,email,status)"
+                    + " VALUES(?,?,?,?,?,?)";
 
             PreparedStatement stmt = conn.prepareStatement(query);
 
@@ -349,9 +303,11 @@ public class StaffController implements Initializable{
             int result = stmt.executeUpdate();
 
             if (result > 0) {
-                new Alert(Alert.AlertType.INFORMATION, "User saved successfully!").show();
+                new Alert(Alert.AlertType.INFORMATION, 
+                        "User saved successfully!").show();
             } else {
-                new Alert(Alert.AlertType.INFORMATION, "Something went wrong!").show();
+                new Alert(Alert.AlertType.INFORMATION, 
+                        "Something went wrong!").show();
             }
 
             stmt.close();
@@ -368,9 +324,10 @@ public class StaffController implements Initializable{
         
     //                         VIEW USERS
 
-    public List<User> getAllUsers() {
+    public List<StaffTable> getAllUsers() {
 
-        List<User> userList = new ArrayList<User>();
+        List<StaffTable> userList = new ArrayList<StaffTable>();
+        StaffTable user = null;
 
         try {
 
@@ -391,14 +348,27 @@ public class StaffController implements Initializable{
                 String email = result.getString("email");
                 String status = result.getString("status");
                 
+                user = new StaffTable(
+                        id,
+                        rid,
+                        fullName,
+                        userName,
+                        password,
+                        email);
+                user.setStatus(Status.ACTIVE);
+                
                 if(rid==1 && status.equals(Status.ACTIVE.name())){
-                    User user = new User(rid,Roles.ADMIN, fullName,userName,password,  email);
-                    user.setUser_id(id);
+                    
+                    user.setRole_name(Roles.ADMIN);
+                    user.setUserId(String.format("US%03d", id));
                     userList.add(user);
+                    
                 }else if(rid==2 && status.equals(Status.ACTIVE.name())){
-                    User user = new User(rid, Roles.STAFF, fullName, userName, password, email);
-                    user.setUser_id(id);
+                    
+                    user.setRole_name(Roles.STAFF);
+                    user.setUserId(String.format("US%03d", id));
                     userList.add(user);
+                    
                 }else if(status.equals(Status.DEACTIVE.name())){
                     deactivec+=1;
                 }
@@ -433,10 +403,15 @@ public class StaffController implements Initializable{
             int result = stmt.executeUpdate();
 
             if (result > 0) {
-                if(user.getStatus().equals("ACTIVE")){
-                    new Alert(Alert.AlertType.INFORMATION, "User Updated successfully!").show();
+                if(user.getStatus()== Status.ACTIVE){
+
+                    new Alert(Alert.AlertType.INFORMATION, 
+                            "User Updated successfully!").show();
+                    
                 }else if(user.getStatus()==Status.DEACTIVE){
-                    new Alert(Alert.AlertType.INFORMATION, "User deactivated successfully!").show();
+                    
+                    new Alert(Alert.AlertType.INFORMATION, 
+                            "User deactivated successfully!").show();
                 }
             }else {
                 new Alert(Alert.AlertType.ERROR, "Something went wrong!!").show();
@@ -474,10 +449,20 @@ public class StaffController implements Initializable{
                 String status = result.getString("status");
                 
                 if (roleid == 1 && status.equals(Status.ACTIVE.name())) {
-                    user = new User(roleid, Roles.ADMIN, fullName, userName, password, email);
+                    user = new User(roleid, 
+                            Roles.ADMIN, 
+                            fullName, 
+                            userName, 
+                            password, 
+                            email);
                     user.setUser_id(id);
                 } else if (roleid == 2 && status.equals(Status.ACTIVE.name())) {
-                    user = new User(roleid, Roles.STAFF, fullName, userName, password, email);
+                    user = new User(roleid,
+                            Roles.STAFF, 
+                            fullName, 
+                            userName, 
+                            password, 
+                            email);
                     user.setUser_id(id);
                 }
 
@@ -498,23 +483,34 @@ public class StaffController implements Initializable{
 
     }
     private void cleanForm(){
+        saveAccountbtn.setDisable(false);
         addFullname.clear();
         addUsername.clear();
         addPassword.clear();
         rolebox.setValue(Roles.STAFF);
         statusbox.setValue(Status.ACTIVE);
         addEmail.clear();
-        //useridbox.setValue(Integer);
+        selectUserId = 0;
+        info.setText("");
+        
     }
     @FXML
     void clickDeactivebtn(ActionEvent event) {
+        info.setText("");
         if(addFullname.getText().isBlank()&&addUsername.getText().isEmpty()){
-            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+            info.setText("Something went wrong!");
+            return;
+            
+        }else if(selectUserId == 0){
+            info.setText("Select user");
+            return;
         }else{
-            int id = useridbox.getSelectionModel().getSelectedItem();
-            User user = searchUser(id);
+            
+            User user = searchUser(selectUserId);
             Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-            alert.setContentText("You are trying to delete \nuser id "+user.getUser_id()+" - "+user.getFull_name());
+            alert.setContentText("You are trying to delete \nuser id "
+                    + ""+user.getUser_id()+" - "
+                    +user.getFull_name());
             Optional<ButtonType> result = alert.showAndWait();
             
             if (result.isEmpty()) {
@@ -533,17 +529,21 @@ public class StaffController implements Initializable{
     
     @FXML
     void clickUpadtebtn(ActionEvent event) {
+        info.setText("");
         if(addFullname.getText().isEmpty()||addEmail.getText().isEmpty()){
-            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+            info.setText("Something went wrong");
+            return;
+        }else if(selectUserId == 0){
+            info.setText("Select user ");
             return;
         }
-        int id = useridbox.getSelectionModel().getSelectedItem();
-        User user = searchUser(id);
+        
+        User user = searchUser(selectUserId);
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setContentText("Do you want to upadet \n "+user.getFull_name());
+        alert.setContentText("Do you want to update \n "+user.getFull_name());
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isEmpty()) {
-
+            return;
         } else if (result.get() == ButtonType.OK) {
             
             if (user != null) {
@@ -552,7 +552,15 @@ public class StaffController implements Initializable{
                 Roles role = rolebox.getValue();
                 Status status = statusbox.getValue();
                 String email = addEmail.getText().trim();
-                User updateuser=new User(id,role,fullname,username,email,status);
+                
+                User updateuser=new User(
+                        selectUserId,
+                        role,
+                        fullname,
+                        username,
+                        email,
+                        status);
+                
                 updateUser(updateuser);
                 loadstaffTable();
                 cleanForm();

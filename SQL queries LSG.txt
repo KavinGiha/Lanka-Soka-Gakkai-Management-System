@@ -1,0 +1,149 @@
+CREATE TABLE roles(
+		role_id INT PRIMARY KEY AUTO_INCREMENT,
+		role_name VARCHAR(50) NOT NULL
+		);
+
+CREATE TABLE users(
+		user_id INT PRIMARY KEY AUTO_INCREMENT,
+		role_id INT NOT NULL,
+		full_name VARCHAR(100) NOT NULL,
+		user_name VARCHAR(50) NOT NULL,
+		password VARCHAR(20) NOT NULL,
+		email VARCHAR(50) NOT NULL,
+		status VARCHAR(15) NOT NULL,
+
+		FOREIGN KEY(role_id) REFERENCES roles(role_id)
+		);
+		
+CREATE TABLE member_category(
+		category_id INT PRIMARY KEY AUTO_INCREMENT,
+		category_name VARCHAR(20) NOT NULL
+		);
+
+CREATE TABLE districts(
+		district_id INT PRIMARY KEY AUTO_INCREMENT,
+		district_name VARCHAR(20) NOT NULL
+		);		
+
+CREATE TABLE member(
+		member_id INT PRIMARY KEY AUTO_INCREMENT,
+		category_id INT NOT NULL,
+		district_id INT NOT NULL,
+		full_name VARCHAR(100) NOT NULL,
+		phone VARCHAR(15) NOT NULL,
+		email VARCHAR(50) NOT NULL,
+		address VARCHAR(100) NOT NULL,
+		joined_date DATE NOT NULL,
+		status VARCHAR(15) NOT NULL,
+
+		FOREIGN KEY(category_id) REFERENCES member_category(category_id),
+		FOREIGN KEY(district_id) REFERENCES districts(district_id)
+		);
+
+CREATE TABLE stock_categories(
+		category_id INT PRIMARY KEY AUTO_INCREMENT,
+		category_name VARCHAR(20) NOT NULL
+		);
+
+CREATE TABLE suppliers(
+		supplier_id INT PRIMARY KEY AUTO_INCREMENT,
+		name VARCHAR(50) NOT NULL,
+		category VARCHAR(20) NOT NULL,
+		contact VARCHAR(15) NOT NULL,
+		email VARCHAR(50) NOT NULL,
+		status VARCHAR(15) NOT NULL
+		);
+
+CREATE TABLE stock_items(
+		item_id INT PRIMARY KEY AUTO_INCREMENT,
+		category_id INT NOT NULL,
+		supplier_id INT NOT NULL,
+		item_name VARCHAR(20) NOT NULL,
+		unit_price DECIMAL(12,2) NOT NULL,
+		quantity INT NOT NULL,
+		rate DECIMAL(6, 2) NOT NULL,
+
+		FOREIGN KEY(category_id) REFERENCES stock_categories(category_id),
+		FOREIGN KEY(supplier_id) REFERENCES suppliers(supplier_id)
+		);
+
+CREATE TABLE purchases(
+		purchase_id INT PRIMARY KEY AUTO_INCREMENT,
+		supplier_id INT NOT NULL,
+		user_id INT NOT NULL,
+		date Date NOT NULL,
+		total DECIMAL(12,2) NOT NULL,
+
+		FOREIGN KEY(supplier_id) REFERENCES suppliers(supplier_id),
+ 		FOREIGN KEY(user_id) REFERENCES users(user_id)
+		);
+
+CREATE TABLE purchase_details(
+		purchase_details_id  INT PRIMARY KEY AUTO_INCREMENT,
+		purchase_id INT NOT NULL,
+		item_id INT NOT NULL,
+		quantity INT NOT NULL,
+		unit_cost DECIMAL(12,2) NOT NULL,
+		
+		FOREIGN KEY(purchase_id) REFERENCES purchases(purchase_id),
+ 		FOREIGN KEY(item_id) REFERENCES stock_items(item_id)
+		);
+
+CREATE TABLE sales(
+		sale_id INT PRIMARY KEY AUTO_INCREMENT,
+		member_id INT NOT NULL,
+		user_id INT NOT NULL,
+		sale_date DATE NOT NULL,
+		payment_method VARCHAR(20) NOT NULL,
+		total_amount DECIMAL(12,2) NOT NULL,
+		
+		FOREIGN KEY(member_id) REFERENCES member(member_id),
+ 		FOREIGN KEY(user_id) REFERENCES users(user_id)
+		);
+
+CREATE TABLE events(
+		event_id INT PRIMARY KEY AUTO_INCREMENT,
+		user_id INT NOT NULL,
+		title VARCHAR (20) NOT NULL,
+		event_date DATE NOT NULL,
+		venue VARCHAR(50) NOT NULL,
+		start_time TIME NOT NULL,
+		end_time   TIME NOT NULL,
+		status VARCHAR(15) NOT NULL,
+		
+		FOREIGN KEY(user_id) REFERENCES users(user_id)
+		);
+
+CREATE TABLE fund_contribution(
+		contribution_id INT PRIMARY KEY AUTO_INCREMENT,
+		member_id INT NOT NULL,
+		user_id INT NOT NULL,
+		amount DECIMAL(12,2) NOT NULL,
+		date DATE NOT NULL,
+		payment_method VARCHAR(20) NOT NULL,
+
+		FOREIGN KEY(member_id) REFERENCES member(member_id),
+ 		FOREIGN KEY(user_id) REFERENCES users(user_id)
+		);
+
+CREATE TABLE sale_details(
+		sale_detail_id INT PRIMARY KEY AUTO_INCREMENT,
+		sale_id INT NOT NULL,
+		item_id INT NOT NULL,
+		quantity INT NOT NULL,
+		unit_price DECIMAL(12,2) NOT NULL,
+
+		FOREIGN KEY(sale_id) REFERENCES sales(sale_id),
+ 		FOREIGN KEY(item_id) REFERENCES stock_items(item_id)
+		);
+
+CREATE TABLE event_participation(
+		participation_id INT PRIMARY KEY AUTO_INCREMENT,
+		event_id INT NOT NULL,
+		member_id INT NOT NULL,
+		attended VARCHAR (10) NOT NULL,
+	
+		FOREIGN KEY(member_id) REFERENCES member(member_id),
+		FOREIGN KEY(event_id) REFERENCES events(event_id)
+		);
+		

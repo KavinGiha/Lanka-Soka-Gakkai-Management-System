@@ -46,6 +46,9 @@ public class LayoutController implements Initializable{
     private Button fundbtn;
     
     @FXML
+    private Button reportsBtn;
+    
+    @FXML
     void clickLogOutbtn(ActionEvent event) throws IOException {
          Parent salesfxml = LSGManagementSystem.LoadFxml("Login");
          layoutBorder.getChildren().setAll(salesfxml);
@@ -102,6 +105,18 @@ public class LayoutController implements Initializable{
     void clicksupplierbtn(ActionEvent event) throws IOException {
         selectFxmlfile("Supplier");
     }
+    
+    @FXML
+    void clickReportBtn(ActionEvent event) throws IOException {
+        selectFxmlfile("Reports");
+    }
+    
+    @FXML
+    void clickBackupbtn(ActionEvent event) throws IOException {
+        selectFxmlfile("Backup");
+    }
+
+    
     void selectFxmlfile(String file) throws IOException{
         
         Parent salesfxml = LSGManagementSystem.LoadFxml(file);

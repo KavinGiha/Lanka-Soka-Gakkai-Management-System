@@ -68,8 +68,6 @@ public class SuppliersController implements Initializable{
     @FXML
     private TableColumn<?, ?> idT;
 
-    @FXML
-    private ComboBox<String> idbox;
 
     @FXML
     private TableColumn<?, ?> nameT;
@@ -100,6 +98,8 @@ public class SuppliersController implements Initializable{
     
     int acount;
     int dcount;
+    
+    int selectSupId = 0;
 
     private final String NAME_REGEX = "^[A-Za-z]+(?:\\s+[A-Za-z]+)*$";
     private final String PHONE_REGEX = "^(?:(?:\\+94|0094|94)[\\s.-]?(?:0)?[1-9]\\d{8}|0(?:[1-9]\\d{8}))$";
@@ -108,7 +108,9 @@ public class SuppliersController implements Initializable{
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        idT.setCellValueFactory(new PropertyValueFactory<>("id"));
+        
+        clickOnAction();
+        idT.setCellValueFactory(new PropertyValueFactory<>("supid"));
         nameT.setCellValueFactory(new PropertyValueFactory<>("name"));
         categoryT.setCellValueFactory(new PropertyValueFactory<>("category"));
         contacT.setCellValueFactory(new PropertyValueFactory<>("phone"));
@@ -119,7 +121,6 @@ public class SuppliersController implements Initializable{
             statusT.setStyle("-fx-text-fill:#66CD00;");
         }
         suggest();
-        loadsupplieridBox();
         setlabels();
         statusbox.getItems().addAll(Status.ACTIVE);
         statusbox.setValue(Status.ACTIVE);
@@ -155,6 +156,23 @@ public class SuppliersController implements Initializable{
         supplierTable.setItems(sortdata);
 
     }
+    private void clickOnAction() {
+
+        supplierTable.setOnMouseClicked(mem -> {
+            if (mem.getClickCount() == 2) {
+                addsupplierbtn.setDisable(true);
+
+                SupplierTable sup = supplierTable.getSelectionModel().getSelectedItem();
+                selectSupId=sup.getId();
+                nametext.setText(sup.getName());
+                categorytext.setText(sup.getCategory());
+                phonetext.setText(sup.getPhone());
+                emailtext.setText(sup.getEmail());
+            }
+
+        });
+    }
+       
     public void suggest(){
         List<String> category = new ArrayList<String>();
         try{
@@ -207,6 +225,7 @@ public class SuppliersController implements Initializable{
                             email,
                             Status.ACTIVE);
                     sup.setId(id);
+                    sup.setSupid(String.format("S%03d", sup.getId()));
                     suplist.add(sup);
                     acount+=1;
                 }else if(status.equals("DEACTIVE")){
@@ -286,16 +305,16 @@ public class SuppliersController implements Initializable{
                     Status.ACTIVE);    
         }
         if(perform.equals("ADD")&& sup!=null){
-            System.out.println("hi");
+
             addSupplier(sup);
             clearForm();
             
         }else if(perform.equals("UPDATE")&& sup!=null){
-            int id = getselectid();
-            if (id == 0) {
+            
+            if (selectSupId == 0) {
                 return;
             }
-            sup.setId(id);
+            sup.setId(selectSupId);
             updateSupplier(sup);
             clearForm();
             addsupplierbtn.setDisable(false);
@@ -315,8 +334,8 @@ public class SuppliersController implements Initializable{
         categorytext.clear();
         phonetext.clear();
         emailtext.clear();
-        idbox.setValue(null);
         info.setText("");
+        selectSupId=0;
         addsupplierbtn.setDisable(false);
     }
 
@@ -363,35 +382,13 @@ public class SuppliersController implements Initializable{
         return sup;
 
     }
-    @FXML
-    void selectid(ActionEvent event) {
-        info.setText("");
-        addsupplierbtn.setDisable(true);
-        int id =getselectid();
-        if(id==0){
-            return;
-        }
-        Supplier sup=serchSupplier(id);
-        nametext.setText(sup.getName());
-        categorytext.setText(sup.getCategory());
-        phonetext.setText(sup.getPhone());
-        emailtext.setText(sup.getEmail());
-    }
-    private int getselectid(){
-        String stringid = idbox.getSelectionModel().getSelectedItem();
-        if (stringid == null) {
-            return 0;
-        }
-        int id = Integer.parseInt(stringid.substring(0, 1));
-        return id;
-    }
-
-
+ 
     @FXML
     void clickdeletebtn(ActionEvent event) {
         info.setText("");
-        int id = getselectid();
-        if (id == 0) {
+        
+        if (selectSupId == 0) {
+            info.setText("Select a supplier");
             return;
         } 
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -406,7 +403,7 @@ public class SuppliersController implements Initializable{
                 PreparedStatement stmt = conn.prepareStatement(query);
 
                 stmt.setString(1, "DEACTIVE");
-                stmt.setInt(2, id);
+                stmt.setInt(2, selectSupId);
                 int results = stmt.executeUpdate();
                 if(results>0){
                     new Alert(Alert.AlertType.INFORMATION, "Supplier Deleted successfully!").show();
@@ -422,37 +419,7 @@ public class SuppliersController implements Initializable{
             }
         }
     }
-    private void loadsupplieridBox() {
-        List<String> suplist = new ArrayList<String>();
-        ObservableList<String> oblist = FXCollections.observableArrayList();
-        try {
-
-            Connection conn = DBConnection.getInstance().getconnection();
-            String query = "SELECT * FROM suppliers ORDER BY supplier_id DESC";
-            Statement stmt = conn.createStatement();
-
-            ResultSet result = stmt.executeQuery(query);
-
-            while (result.next()) {
-                String status = result.getString("status");
-                int id = result.getInt("supplier_id");
-                String name = result.getString("name");
-                if (status.equals("ACTIVE")) {
-                    suplist.add(id+" - "+name);
-                }
-            }
-            oblist.addAll(suplist);
-            idbox.setItems(oblist);
-
-            stmt.close();
-
-        } catch (SQLException e) {
-            
-            e.printStackTrace();
-            System.out.println("Something went wrong!");
-        }
-
-    }
+    
     public void updateSupplier(Supplier sup) {
        
         try {
@@ -492,7 +459,6 @@ public class SuppliersController implements Initializable{
         addsupplierbtn.setDisable(true);
         if (nametext.getText().isEmpty() || emailtext.getText().isEmpty()) {
             info.setText("Something went wrong!");
-            //new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
             addsupplierbtn.setDisable(false);
             return;
         }

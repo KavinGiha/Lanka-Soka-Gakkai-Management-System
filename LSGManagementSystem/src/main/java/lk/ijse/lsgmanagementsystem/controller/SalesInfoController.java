@@ -1,5 +1,6 @@
 package lk.ijse.lsgmanagementsystem.controller;
 
+import java.io.IOException;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -13,14 +14,17 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
 import javafx.collections.transformation.SortedList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import lk.ijse.lsgmanagementsystem.LSGManagementSystem;
 import lk.ijse.lsgmanagementsystem.db.DBConnection;
 import lk.ijse.lsgmanagementsystem.model.table.ViewSalesTable;
 
@@ -195,6 +199,10 @@ public class SalesInfoController implements Initializable{
             e.printStackTrace();
         }
     }
-
+    @FXML
+    void clickbackbtn(ActionEvent event) throws IOException {
+        Parent salesfxml = LSGManagementSystem.LoadFxml("Sale");
+        //dashboardPane.getChildren().setAll(salesfxml);
+    }
     
 }

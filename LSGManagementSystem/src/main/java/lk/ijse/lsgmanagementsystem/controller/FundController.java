@@ -153,11 +153,15 @@ public class FundController implements Initializable{
 
             while (result.next()) {
                 double amount=result.getDouble("AMOUNT");
-                System.out.println(amount);
+                
+                amountlabel.setStyle("-fx-text-fill:#66CD00;");
                 amountlabel.setText(Double.toString(amount));
+                return;
                 
             }
-   
+            amountlabel.setStyle("-fx-text-fill:#F01E2C;");
+            amountlabel.setText("0.0");
+
             stmt.close();
 
         } catch (SQLException e) {

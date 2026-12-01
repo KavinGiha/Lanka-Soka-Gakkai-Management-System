@@ -42,7 +42,7 @@
       </AnchorPane>
       <AnchorPane layoutX="13.0" layoutY="62.0" prefHeight="635.0" prefWidth="550.0" style="-fx-background-color: white; -fx-background-radius: 20 20 20 20;">
          <children>
-            <TableView fx:id="itemTable" layoutX="14.0" layoutY="176.0" prefHeight="399.0" prefWidth="519.0">
+            <TableView fx:id="itemTable" layoutX="14.0" layoutY="176.0" prefHeight="399.0" prefWidth="519.0" styleClass="custom-table">
               <columns>
                 <TableColumn fx:id="itemT" prefWidth="146.39999389648438" text="Item" />
                 <TableColumn fx:id="priceT" prefWidth="154.4000244140625" text="Price" />
@@ -74,12 +74,12 @@
                   <Font name="Yu Gothic UI Semibold" size="19.0" />
                </font>
             </Text>
-            <TableView fx:id="cartTable" layoutX="20.0" layoutY="205.0" prefHeight="200.0" prefWidth="412.0">
+            <TableView fx:id="cartTable" layoutX="20.0" layoutY="205.0" prefHeight="200.0" prefWidth="412.0" styleClass="custom-table">
               <columns>
-                <TableColumn fx:id="citemT" prefWidth="170.4000244140625" text="Item" />
-                <TableColumn fx:id="cpriceT" prefWidth="128.0" text="Price" />
-                  <TableColumn fx:id="cqtyT" prefWidth="68.0" text="Qty" />
-                  <TableColumn fx:id="cremove" prefWidth="40.7999267578125" text="-" />
+                <TableColumn fx:id="citemT" prefWidth="148.79998779296875" text="Item" />
+                <TableColumn fx:id="cpriceT" prefWidth="117.59991455078125" text="Price" />
+                  <TableColumn fx:id="cqtyT" prefWidth="96.0" text="Qty" />
+                  <TableColumn fx:id="cremove" prefWidth="46.39990234375" text="-" />
               </columns>
             </TableView>
             <Text layoutX="27.0" layoutY="449.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total">

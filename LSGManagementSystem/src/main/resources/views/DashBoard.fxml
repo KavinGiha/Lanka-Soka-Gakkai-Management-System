@@ -17,7 +17,7 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" styleClass="layout" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.DashboardController">
    <children>
-      <AnchorPane layoutX="14.0" layoutY="1.0" prefHeight="50.0" prefWidth="994.0" style="-fx-background-color: white;">
+      <AnchorPane layoutX="14.0" layoutY="1.0" prefHeight="50.0" prefWidth="1001.0" style="-fx-background-color: white;">
          <children>
             <Text layoutX="51.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="| Dashboard |">
                <font>
@@ -50,11 +50,11 @@
             </Text>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="14.0" layoutY="51.0" prefHeight="151.0" prefWidth="994.0" style="-fx-background-color: white;" styleClass="dashpane">
+      <AnchorPane layoutX="14.0" layoutY="51.0" prefHeight="151.0" prefWidth="1002.0" style="-fx-background-color: #E0E0E0; -fx-background-radius: 0 0 20 20;">
          <children>
             <HBox layoutX="67.0" layoutY="25.0" prefHeight="101.0" prefWidth="862.0">
                <children>
-                  <AnchorPane prefHeight="139.0" prefWidth="210.0" styleClass="colordcard">
+                  <AnchorPane prefHeight="139.0" prefWidth="210.0" styleClass="dashbord-label">
                      <children>
                         <Label layoutX="22.0" layoutY="14.0" text="Total members" textFill="WHITE">
                            <font>
@@ -71,7 +71,7 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </AnchorPane>
-                  <AnchorPane prefHeight="139.0" prefWidth="203.0" style="-fx-background-color: #E7E9EA;" styleClass="colordcard">
+                  <AnchorPane prefHeight="139.0" prefWidth="203.0" style="-fx-background-color: #E7E9EA;" styleClass="dashbord-label">
                      <HBox.margin>
                         <Insets left="20.0" />
                      </HBox.margin>
@@ -91,7 +91,7 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </AnchorPane>
-                  <AnchorPane layoutX="236.0" layoutY="10.0" prefHeight="139.0" prefWidth="203.0" style="-fx-background-color: #E7E9EA;" styleClass="colordcard">
+                  <AnchorPane layoutX="236.0" layoutY="10.0" prefHeight="139.0" prefWidth="203.0" style="-fx-background-color: #E7E9EA;" styleClass="dashbord-label">
                      <children>
                         <Label layoutX="31.0" layoutY="14.0" text="Funds">
                            <font>
@@ -116,7 +116,7 @@
                         <Cursor fx:constant="HAND" />
                      </cursor>
                   </AnchorPane>
-                  <AnchorPane layoutX="440.0" layoutY="10.0" prefHeight="139.0" prefWidth="203.0" style="-fx-background-color: #E7E9EA;" styleClass="colordcard">
+                  <AnchorPane layoutX="440.0" layoutY="10.0" prefHeight="139.0" prefWidth="203.0" style="-fx-background-color: #E7E9EA;" styleClass="dashbord-label">
                      <children>
                         <Label layoutX="31.0" layoutY="14.0" text="Upcomming events">
                            <font>
@@ -140,9 +140,9 @@
             </HBox>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="14.0" layoutY="208.0" prefHeight="284.0" prefWidth="504.0" style="-fx-background-color: white; -fx-background-radius: 20 0 0 0;">
+      <AnchorPane layoutX="14.0" layoutY="208.0" prefHeight="284.0" prefWidth="504.0" style="-fx-background-radius: 20 0 0 0; -fx-background-color: white;">
          <children>
-            <BarChart fx:id="barchart" layoutX="8.0" layoutY="42.0" prefHeight="238.0" prefWidth="438.0" style="-fx-background-color: white;" styleClass="chart-bar">
+            <BarChart fx:id="barchart" layoutX="8.0" layoutY="42.0" prefHeight="238.0" prefWidth="438.0" style="-fx-background-color: none;" styleClass="chart-bar">
               <xAxis>
                 <CategoryAxis side="BOTTOM" />
               </xAxis>
@@ -157,7 +157,7 @@
             </Text>
             <Separator layoutX="110.0" layoutY="16.0" orientation="VERTICAL" prefHeight="29.0" prefWidth="18.0" />
          </children></AnchorPane>
-      <AnchorPane layoutX="522.0" layoutY="495.0" prefHeight="226.0" prefWidth="485.0" style="-fx-background-color: white; -fx-background-radius: 0 0 20 0;">
+      <AnchorPane layoutX="522.0" layoutY="495.0" prefHeight="226.0" prefWidth="492.0" style="-fx-background-color: white;" styleClass="dashboard-panel">
          <children>
             <Text layoutX="25.0" layoutY="33.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Quick  actions" wrappingWidth="159.9999877929688">
                <font>
@@ -183,27 +183,27 @@
             <Separator layoutX="175.0" layoutY="13.0" orientation="VERTICAL" prefHeight="30.0" prefWidth="17.0" />
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="522.0" layoutY="208.0" prefHeight="284.0" prefWidth="485.0" style="-fx-background-color: white; -fx-background-radius: 0 20 0 0;">
+      <AnchorPane layoutX="522.0" layoutY="208.0" prefHeight="284.0" prefWidth="492.0" style="-fx-background-radius: 0 20 0 0; -fx-background-color: white;" styleClass="dashboard-panel">
          <children>
             <Text layoutX="14.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Low stock alerts " wrappingWidth="159.9999877929688">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="15.0" />
                </font>
             </Text>
-            <TableView fx:id="lowStockTable" layoutX="14.0" layoutY="49.0" prefHeight="214.0" prefWidth="462.0">
+            <TableView fx:id="lowStockTable" layoutX="14.0" layoutY="49.0" prefHeight="214.0" prefWidth="462.0" styleClass="custom-table">
               <columns>
                 <TableColumn fx:id="itemT" prefWidth="98.4000244140625" text="Item" />
-                <TableColumn fx:id="categoryT" prefWidth="155.20001220703125" text="Category" />
-                  <TableColumn fx:id="qtyT" prefWidth="74.39996337890625" text="Aailable qty" />
+                <TableColumn fx:id="categoryT" prefWidth="111.20001220703125" text="Category" />
+                  <TableColumn fx:id="qtyT" prefWidth="119.20001220703125" text="Aailable qty" />
                   <TableColumn fx:id="supNomberT" prefWidth="130.4000244140625" text="Supplier Contact" />
               </columns>
             </TableView>
             <Separator layoutX="174.0" layoutY="13.0" orientation="VERTICAL" prefHeight="29.0" prefWidth="18.0" />
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="14.0" layoutY="494.0" prefHeight="226.0" prefWidth="504.0" style="-fx-background-color: white; -fx-background-radius: 0 0 0 20;">
+      <AnchorPane layoutX="14.0" layoutY="494.0" prefHeight="226.0" prefWidth="504.0" style="-fx-background-color: white;">
          <children>
-            <TableView fx:id="evntTable" layoutX="8.0" layoutY="50.0" prefHeight="160.0" prefWidth="492.0">
+            <TableView fx:id="evntTable" layoutX="8.0" layoutY="50.0" prefHeight="160.0" prefWidth="492.0" styleClass="custom-table">
               <columns>
                 <TableColumn fx:id="titleT" prefWidth="112.79998397827148" text="Title" />
                 <TableColumn fx:id="dateT" prefWidth="101.5999755859375" text="Date" />

@@ -15,7 +15,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" style="-fx-background-color: #F2F0EB;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.MemberController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="730.0" prefWidth="1020.0" style="-fx-background-color: #F4F6F9;" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.lsgmanagementsystem.controller.MemberController">
    <children>
       <AnchorPane layoutX="11.0" prefHeight="50.0" prefWidth="1006.0" style="-fx-background-color: white;" AnchorPane.topAnchor="0.0">
          <children>
@@ -32,14 +32,14 @@
             <Separator layoutX="41.0" layoutY="40.0" prefHeight="9.0" prefWidth="339.0" />
          </children>
       </AnchorPane>
-      <TableView fx:id="memberTable" layoutX="11.0" layoutY="155.0" prefHeight="494.0" prefWidth="699.0">
+      <TableView fx:id="memberTable" layoutX="11.0" layoutY="155.0" prefHeight="559.0" prefWidth="699.0" styleClass="custom-table">
         <columns>
           <TableColumn fx:id="idT" prefWidth="65.60000801086426" text="Id" />
-          <TableColumn fx:id="nameT" prefWidth="194.39998626708984" text="Full name" />
-            <TableColumn fx:id="mobileT" prefWidth="153.60000610351562" text="Mobile" />
-            <TableColumn fx:id="joinedT" minWidth="0.0" prefWidth="112.80001831054688" text="Joined" />
-            <TableColumn fx:id="statusT" prefWidth="88.79998779296875" text="Status" />
-            <TableColumn prefWidth="80.79997558593755" text="Action" />
+          <TableColumn fx:id="nameT" prefWidth="186.39999389648438" text="Full name" />
+            <TableColumn fx:id="mobileT" prefWidth="108.0" text="Mobile" />
+            <TableColumn fx:id="emailT" prefWidth="159.20001220703125" text="E-mail" />
+            <TableColumn fx:id="joinedT" minWidth="0.0" prefWidth="99.20001220703125" text="Joined" />
+            <TableColumn fx:id="statusT" prefWidth="80.79998779296875" text="Status" />
         </columns>
          <cursor>
             <Cursor fx:constant="HAND" />
@@ -91,7 +91,7 @@
             </AnchorPane>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="714.0" layoutY="155.0" prefHeight="559.0" prefWidth="301.0" style="-fx-background-color: white;" styleClass="colordcard">
+      <AnchorPane layoutX="714.0" layoutY="155.0" prefHeight="559.0" prefWidth="302.0" style="-fx-background-color: white;" styleClass="colordcard">
          <children>
             <VBox layoutX="15.0" layoutY="55.0" prefHeight="44.0" prefWidth="270.0">
                <children>
@@ -198,24 +198,6 @@
                   <Font name="Google Sans Regular" size="12.0" />
                </font>
             </Label>
-         </children>
-      </AnchorPane>
-      <AnchorPane layoutX="11.0" layoutY="655.0" prefHeight="62.0" prefWidth="699.0" style="-fx-background-color: white; -fx-background-radius: 20 20 20 20;">
-         <children>
-            <AnchorPane layoutX="75.0" layoutY="14.0" prefHeight="30.0" prefWidth="200.0">
-               <children>
-                  <AnchorPane layoutX="-45.0" layoutY="-5.0" prefHeight="44.0" prefWidth="438.0" style="-fx-background-color: #E7E9EA; -fx-background-radius: 30 30 30 30;">
-                     <children>
-                        <Text fill="#696060" layoutX="37.0" layoutY="26.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Select user id to update">
-                           <font>
-                              <Font name="Trebuchet MS Italic" size="12.0" />
-                           </font>
-                        </Text>
-                        <ComboBox fx:id="idbox" layoutX="230.0" layoutY="8.0" onAction="#selectidbox" prefHeight="26.0" prefWidth="186.0" promptText="Select" style="-fx-background-color: none; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
-                     </children>
-                  </AnchorPane>
-               </children>
-            </AnchorPane>
          </children>
       </AnchorPane>
    </children>

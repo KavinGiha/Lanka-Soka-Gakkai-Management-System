@@ -158,7 +158,7 @@
                   <Font name="Yu Gothic UI Semibold" size="12.0" />
                </font>
             </Button>
-            <TableView fx:id="itemtable" layoutX="15.0" layoutY="205.0" prefHeight="202.0" prefWidth="534.0">
+            <TableView fx:id="itemtable" layoutX="15.0" layoutY="205.0" prefHeight="202.0" prefWidth="534.0" styleClass="custom-table">
               <columns>
                 <TableColumn fx:id="itemT" prefWidth="139.19997787475586" text="Item" />
                 <TableColumn fx:id="qtyT" prefWidth="93.5999755859375" text="Quantity" />
@@ -167,7 +167,7 @@
                   <TableColumn fx:id="removeT" text="Remove" />
               </columns>
             </TableView>
-            <TableView fx:id="purchaseDetails" layoutX="571.0" layoutY="117.0" prefHeight="358.0" prefWidth="426.0">
+            <TableView fx:id="purchaseDetails" layoutX="571.0" layoutY="117.0" prefHeight="358.0" prefWidth="426.0" styleClass="custom-table">
               <columns>
                 <TableColumn fx:id="pidT" prefWidth="75.0" text="ID" />
                 <TableColumn fx:id="pdateT" prefWidth="117.5999755859375" text="Date" />

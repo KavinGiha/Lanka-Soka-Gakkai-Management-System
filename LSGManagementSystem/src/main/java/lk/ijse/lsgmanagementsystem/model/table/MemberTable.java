@@ -7,10 +7,13 @@ import lk.ijse.lsgmanagementsystem.model.enums.Status;
 
 public class MemberTable {
     private int member_id;
+    private String memberId;
     private MemberCategory category;
     private Districts district;
     private String full_name;
     private String phone;
+    private String email;
+    private String address;
     private Date joined_date;
     private Status status;
 
@@ -22,6 +25,14 @@ public class MemberTable {
         this.phone = phone;
         this.joined_date = joined_date;
         this.status = status;
+    }
+
+    public String getMemberId() {
+        return memberId;
+    }
+
+    public String getAddress() {
+        return address;
     }
 
     public int getMember_id() {
@@ -51,5 +62,52 @@ public class MemberTable {
     public Status getStatus() {
         return status;
     }
+    
+    public String getEmail() {
+        return email;
+    }
+
+    public void setMember_id(int member_id) {
+        this.member_id = member_id;
+    }
+
+    public void setCategory(MemberCategory category) {
+        this.category = category;
+    }
+
+    public void setDistrict(Districts district) {
+        this.district = district;
+    }
+
+    public void setFull_name(String full_name) {
+        this.full_name = full_name;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public void setJoined_date(Date joined_date) {
+        this.joined_date = joined_date;
+    }
+
+    public void setStatus(Status status) {
+        this.status = status;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setMemberId(String memberId) {
+        this.memberId = memberId;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+    
+
+    
     
 }

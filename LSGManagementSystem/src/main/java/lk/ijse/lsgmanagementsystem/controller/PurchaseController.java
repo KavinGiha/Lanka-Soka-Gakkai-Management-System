@@ -506,7 +506,10 @@ public class PurchaseController  implements Initializable{
         String user = categorybox.getSelectionModel().getSelectedItem();
         
         if (user == null) {
-            new Alert(Alert.AlertType.ERROR, "Select the user").show();
+            new Alert(Alert.AlertType.WARNING, "Select the user").show();
+            return;
+        }else if(cartTbList.isEmpty()){
+            new Alert(Alert.AlertType.WARNING, "Add items to purchase").show();
             return;
         }
         
@@ -535,7 +538,6 @@ public class PurchaseController  implements Initializable{
         order.setOrderlist(orderlist);
         order.setUid(userid);
         order.setTotal(tot);
-        
         placeOrder(order);
         
     }
@@ -545,9 +547,13 @@ public class PurchaseController  implements Initializable{
         try {
             conn = DBConnection.getInstance().getconnection();
             conn.setAutoCommit(false);
-            String query = "INSERT INTO purchases(supplier_id,user_id,date,total) VALUES(?,?,?,?)";
+            String query = "INSERT INTO purchases"
+                    + "(supplier_id,user_id,date,total)"
+                    + " VALUES(?,?,?,?)";
 
-            PreparedStatement stmt = conn.prepareStatement(query, Statement.RETURN_GENERATED_KEYS);
+            PreparedStatement stmt = conn.prepareStatement
+        (query, Statement.RETURN_GENERATED_KEYS);
+            
             stmt.setInt(1, order.getSid());
             stmt.setInt(2, order.getUid());
             stmt.setDate(3, new java.sql.Date(order.getDate().getTime()));
@@ -565,7 +571,8 @@ public class PurchaseController  implements Initializable{
 
                         order.setPid(rs.getInt(1));
                         addOrderDetails(conn, order);
-                        new Alert(Alert.AlertType.INFORMATION, "Items are purchased successfully").show();
+                        new Alert(Alert.AlertType.INFORMATION,
+                                "Items are purchased successfully").show();
                         addtoItems();
                         loadItemtable();
 
@@ -609,7 +616,10 @@ public class PurchaseController  implements Initializable{
             for (Purchase items : cartTbList) {
                 Connection conn = DBConnection.getInstance().getconnection();
                
-                    String query = "Update stock_items set quantity= quantity + ?, unit_price= ?  where item_id= ?";
+                    String query = "Update stock_items "
+                            + "set quantity= quantity + ?, unit_price= ?  "
+                            + "where item_id= ?";
+                    
                     PreparedStatement stmt1 = conn.prepareStatement(query);
 
                     stmt1.setInt(1, items.getQty());
@@ -631,7 +641,9 @@ public class PurchaseController  implements Initializable{
     public void addOrderDetails(Connection conn, Purchase order) throws Exception {
 
         for (PurchaseDetail orderDetials : order.getOrderlist()) {
-            String query = "INSERT INTO purchase_details(purchase_id,item_id,quantity,unit_cost) VALUES(?, ?, ?, ?)";
+            String query = "INSERT INTO purchase_details"
+                    + "(purchase_id,item_id,quantity,unit_cost)"
+                    + " VALUES(?, ?, ?, ?)";
 
             PreparedStatement pstmt = conn.prepareStatement(query);
 

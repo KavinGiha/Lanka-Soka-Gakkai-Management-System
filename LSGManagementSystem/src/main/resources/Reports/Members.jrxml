@@ -1,0 +1,188 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="Members" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="e7fe2455-21eb-4fe3-92f7-99526f6eb6ed">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LSGReports"/>
+	<parameter name="district" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[SELECT
+CONCAT('M', LPAD(m.member_id, 3, '0')) AS member_id,
+c.category_name,  m.full_name,  m.phone, m.address, m.status
+ FROM member m
+ INNER JOIN member_category c ON m.category_id = c.category_id
+ WHERE m.district_id =$P{district}]]></query>
+	<field name="member_id" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="member_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="member_id"/>
+	</field>
+	<field name="category_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="category_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="category_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="member_category"/>
+	</field>
+	<field name="full_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="full_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="full_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="member"/>
+	</field>
+	<field name="phone" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="phone"/>
+		<property name="com.jaspersoft.studio.field.label" value="phone"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="member"/>
+	</field>
+	<field name="address" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="address"/>
+		<property name="com.jaspersoft.studio.field.label" value="address"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="member"/>
+	</field>
+	<field name="status" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="status"/>
+		<property name="com.jaspersoft.studio.field.label" value="status"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="member"/>
+	</field>
+	<variable name="totalMem" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{member_id}]]></expression>
+	</variable>
+	<variable name="leaders" calculation="Sum" class="java.lang.Integer">
+		<expression><![CDATA[$F{category_name}.equals("LEADER") ? 1 : 0]]></expression>
+	</variable>
+	<variable name="permenent" calculation="Sum" class="java.lang.Integer">
+		<expression><![CDATA[$F{category_name}.equals("PERMENENT") ? 1 : 0]]></expression>
+	</variable>
+	<variable name="tempory" calculation="Sum" class="java.lang.Integer">
+		<expression><![CDATA[$F{category_name}.equals("TEMPORY") ? 1 : 0]]></expression>
+	</variable>
+	<variable name="activeMem" calculation="Sum" class="java.lang.Integer">
+		<expression><![CDATA[$F{status}.equals("ACTIVE") ? 1 : 0]]></expression>
+	</variable>
+	<variable name="inactiveMem" calculation="Sum" class="java.lang.Integer">
+		<expression><![CDATA[$F{status}.equals("INACTIVE") ? 1 : 0]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="81" splitType="Stretch">
+		<element kind="staticText" uuid="be0402f7-51e6-4b94-ade9-ef14c6052d5e" x="0" y="20" width="160" height="30" fontSize="19.0" bold="true">
+			<text><![CDATA[Member details]]></text>
+		</element>
+		<element kind="staticText" uuid="53455a0e-6a18-4e2b-b4f2-1ee779b4c842" x="0" y="50" width="190" height="19" forecolor="#7A7777">
+			<text><![CDATA[Results show about the select district]]></text>
+		</element>
+		<element kind="textField" uuid="d3175a1c-1bd2-42af-8278-742f81acd008" x="490" y="26" width="58" height="19" pattern="HH:mm">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="12c31fbe-5c0c-452e-b4f7-2bdcea4da3ee" x="388" y="26" width="100" height="19" pattern="MMMMM dd, yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</title>
+	<pageHeader height="14" splitType="Stretch">
+		<element kind="line" uuid="2054bf3e-7446-49e0-a436-f8b6426f7646" x="0" y="6" width="549" height="1" forecolor="#E5E7EB"/>
+	</pageHeader>
+	<columnHeader height="70" splitType="Stretch">
+		<element kind="staticText" uuid="c28b67bc-5ae1-4b21-a4d2-f56921a437ed" x="0" y="40" width="70" height="30" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Member_id]]></text>
+		</element>
+		<element kind="staticText" uuid="e584f284-d83d-424b-a08a-223a7bb9fdbc" x="70" y="40" width="110" height="30" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Name]]></text>
+		</element>
+		<element kind="staticText" uuid="a3f15de5-4ede-4e95-99ac-f410d02998ca" x="180" y="40" width="139" height="30" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Address]]></text>
+		</element>
+		<element kind="staticText" uuid="31451925-7975-45bc-8651-6a5d4d4726e0" x="319" y="40" width="100" height="30" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Category]]></text>
+		</element>
+		<element kind="staticText" uuid="ecacf776-838b-4ebf-b694-dfa37dbe2148" x="419" y="40" width="79" height="30" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Mobile]]></text>
+		</element>
+		<element kind="staticText" uuid="cab3d0f4-f22d-42a8-bfef-91c6511618f3" x="498" y="40" width="60" height="30" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Status]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="37" splitType="Stretch">
+			<element kind="textField" uuid="d61c6871-7bbf-472b-b7c8-a28d8ef6d5a0" x="0" y="0" width="70" height="30" hTextAlign="Left" vTextAlign="Middle">
+				<box>
+					<pen lineColor="#E5E7EB"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<expression><![CDATA[$F{member_id}]]></expression>
+			</element>
+			<element kind="textField" uuid="d587ed5d-85c3-4b03-9196-8d233e26dcc8" x="70" y="0" width="110" height="30" hTextAlign="Left" vTextAlign="Middle">
+				<box>
+					<pen lineColor="#E5E7EB"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<expression><![CDATA[$F{full_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="03d6a575-208e-473b-ae2b-ba2419aaaecf" x="180" y="0" width="138" height="30" hTextAlign="Left" vTextAlign="Middle">
+				<box>
+					<pen lineColor="#E5E7EB"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<expression><![CDATA[$F{address}]]></expression>
+			</element>
+			<element kind="textField" uuid="79140b35-bf95-48ab-982c-1f937c93b3ed" x="319" y="0" width="100" height="30" hTextAlign="Left" vTextAlign="Middle">
+				<box>
+					<pen lineColor="#E5E7EB"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<expression><![CDATA[$F{category_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="d0bd3060-3e8f-4a80-81d0-470e7ad4ec75" x="420" y="0" width="80" height="30" hTextAlign="Left" vTextAlign="Middle">
+				<box>
+					<pen lineColor="#E5E7EB"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<expression><![CDATA[$F{phone}]]></expression>
+			</element>
+			<element kind="textField" uuid="e12c5ea0-10db-4f1d-9133-2e63c332361b" x="500" y="0" width="59" height="30" hTextAlign="Left" vTextAlign="Middle">
+				<box>
+					<pen lineColor="#E5E7EB"/>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<expression><![CDATA[$F{status}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="29" splitType="Stretch"/>
+	<pageFooter height="18" splitType="Stretch">
+		<element kind="staticText" uuid="69421c38-d972-407d-9e15-6c3aff81f277" x="0" y="-2" width="79" height="16">
+			<text><![CDATA[Generated by :]]></text>
+		</element>
+	</pageFooter>
+	<summary height="186" splitType="Stretch">
+		<element kind="line" uuid="d2fd4e17-afaa-40ed-9b69-ea407753daa8" x="0" y="10" width="1" height="27"/>
+		<element kind="textField" uuid="2c2d0e3b-0183-4af5-8ec1-6e42b9d3c64b" x="117" y="9" width="100" height="19" forecolor="#10224A" mode="Transparent" fontSize="14.0" bold="true" vTextAlign="Bottom">
+			<expression><![CDATA[$V{totalMem}]]></expression>
+		</element>
+		<element kind="staticText" uuid="9c7f5260-f886-4d29-959a-5bc6c628cb2d" x="10" y="10" width="90" height="19" fontSize="14.0" bold="true">
+			<text><![CDATA[ Members]]></text>
+		</element>
+		<element kind="staticText" uuid="404dfb77-b21c-4544-8415-8e1f7a514f2a" x="27" y="33" width="90" height="19" fontSize="12.0">
+			<text><![CDATA[- Leaders]]></text>
+		</element>
+		<element kind="textField" uuid="6809a605-ee87-454d-ba04-f75a2ba392de" x="117" y="32" width="100" height="16" forecolor="#10224A" vTextAlign="Middle">
+			<expression><![CDATA[$V{leaders}]]></expression>
+		</element>
+		<element kind="staticText" uuid="d1a76ffc-ffeb-4874-8d23-418abb5a0598" x="27" y="56" width="90" height="19" fontSize="12.0">
+			<text><![CDATA[- Permenent]]></text>
+		</element>
+		<element kind="staticText" uuid="f56e99ac-3a96-4ac1-98f9-9ed92aa37caf" x="26" y="79" width="90" height="19" fontSize="12.0">
+			<text><![CDATA[- Tempory]]></text>
+		</element>
+		<element kind="textField" uuid="f1044ef4-7881-4d2f-aed5-749deae72421" x="117" y="57" width="100" height="16" forecolor="#10224A" vTextAlign="Top">
+			<expression><![CDATA[$V{permenent}]]></expression>
+		</element>
+		<element kind="textField" uuid="b2227a65-f4ad-4eb8-88ef-f1a474d1341a" x="117" y="78" width="100" height="19" forecolor="#10224A" vTextAlign="Middle">
+			<expression><![CDATA[$V{tempory}]]></expression>
+		</element>
+		<element kind="staticText" uuid="358ebc30-d844-4a36-9888-92920529233e" x="338" y="38" width="110" height="19" fontSize="12.0" bold="true">
+			<text><![CDATA[Active members]]></text>
+		</element>
+		<element kind="staticText" uuid="3db2f8c7-39e2-4214-8f23-057c7a7d9056" x="454" y="38" width="110" height="19" fontSize="12.0" bold="true">
+			<text><![CDATA[Inactive members]]></text>
+		</element>
+		<element kind="textField" uuid="d42f106b-40d5-4ff5-b5b2-b1671fa01062" x="375" y="11" width="39" height="20" forecolor="#137D26" fontSize="14.0" bold="true" hTextAlign="Center">
+			<expression><![CDATA[$V{activeMem}]]></expression>
+		</element>
+		<element kind="textField" uuid="c6ee4d57-f53d-4d99-ae11-b4a293554e89" x="475" y="11" width="52" height="20" fontSize="14.0" bold="true" hTextAlign="Center">
+			<expression><![CDATA[$V{inactiveMem}]]></expression>
+		</element>
+	</summary>
+</jasperReport>

@@ -55,9 +55,6 @@ public class MemberController implements Initializable{
     @FXML
     private ChoiceBox<Status> statusbox;
     
-    @FXML
-    private ComboBox<Integer> idbox;
-
     
     //-----------------------------TEXT FIELDS----------------------------------
     
@@ -95,6 +92,9 @@ public class MemberController implements Initializable{
     
     @FXML
     private TableColumn<MemberTable, String> statusT;
+    
+    @FXML
+    private TableColumn<MemberTable, String> emailT;
 
     //--------------------------------LABELS------------------------------------
     
@@ -107,12 +107,15 @@ public class MemberController implements Initializable{
     @FXML
     private Button registerbtn;
     
+    private int selectMemId = 0;
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        
-        idT.setCellValueFactory(new PropertyValueFactory<>("member_id"));
+        clickOnAction();
+        idT.setCellValueFactory(new PropertyValueFactory<>("memberId"));
         nameT.setCellValueFactory(new PropertyValueFactory<>("full_name"));
         mobileT.setCellValueFactory(new PropertyValueFactory<>("phone"));
+        emailT.setCellValueFactory(new PropertyValueFactory<>("email"));
         joinedT.setCellValueFactory(new PropertyValueFactory<>("joined_date"));
         statusT.setCellValueFactory(new PropertyValueFactory<>("status"));
         sorted();
@@ -121,7 +124,6 @@ public class MemberController implements Initializable{
         }
         setLabels();
         setChoiceBox();
-        loadMemberidBox();
         
     }
     
@@ -141,6 +143,7 @@ public class MemberController implements Initializable{
         statusbox.setValue(Status.ACTIVE);
         info.setText("");
         registerbtn.setDisable(false);
+        selectMemId=0;
     }
     
     //--------------------------SET ACTIVE LABELS-------------------------------
@@ -253,6 +256,9 @@ public class MemberController implements Initializable{
                     mem.getJoined_date(),
                     mem.getStatus()
             );
+            custbl.setMemberId(String.format("M%03d", mem.getMember_id()));
+            custbl.setAddress(mem.getAddress());
+            custbl.setEmail(mem.getEmail());
             memberoblis.add(custbl);
         }
 
@@ -308,7 +314,25 @@ public class MemberController implements Initializable{
         memberTable.setItems(sortdata);
 
     }
-    
+    private void clickOnAction(){
+        
+        memberTable.setOnMouseClicked(mem ->{
+            if(mem.getClickCount()==2){
+                registerbtn.setDisable(true);
+                
+                MemberTable clickmem = memberTable.getSelectionModel().getSelectedItem();
+                selectMemId = clickmem.getMember_id();
+                
+                fullnametext.setText(clickmem.getFull_name());
+                emailtext.setText(clickmem.getEmail());
+                categorybox.setValue(clickmem.getCategory());
+                mobiletext.setText(clickmem.getPhone());
+                addresstext.setText(clickmem.getAddress());
+                districtsbox.setValue(clickmem.getDistrict());
+            }
+            
+        });
+    }
     public List<Member> getAllMembers() {
         Member member=null;
         List<Member> memberList = new ArrayList<Member>();
@@ -482,13 +506,16 @@ public class MemberController implements Initializable{
         registerbtn.setDisable(true);
         if (fullnametext.getText().isEmpty() || emailtext.getText().isEmpty()) {
             info.setText("Something went wrong!");
-            //new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+           
             registerbtn.setDisable(false);
             return;
         }
+        if(selectMemId==0){
+            info.setText("Please select member to update ");
+            return;
+        }
         
-        int id = idbox.getSelectionModel().getSelectedItem();
-        Member mem = searchMember(id);
+        Member mem = searchMember(selectMemId);
         
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setContentText("Do you want to update \n " + mem.getFull_name());
@@ -520,7 +547,7 @@ public class MemberController implements Initializable{
                 } else if (mobiletext.getText().isEmpty() &&
                         !number.matches(PHONE_REGEX)) {
                     info.setText("Invalid phone number");
-                } else {
+                } else if(selectMemId!=0){
                     Member newMember = new Member(
                             category,
                             district,
@@ -529,9 +556,11 @@ public class MemberController implements Initializable{
                             email,
                             address,
                             status,
-                            id);
+                            selectMemId);
                     
                     updateMember(newMember);
+                }else{
+                    System.out.println("Something Went wrong");
                 }
             }
         } 
@@ -539,66 +568,30 @@ public class MemberController implements Initializable{
         clearForm();
     }
     
-    //---------------------------LOAD MEMBERS TO THE COMBO BOX------------------
-    
-    private void loadMemberidBox() {
-        List<Integer> memlist = new ArrayList<Integer>();
-        ObservableList<Integer> oblist = FXCollections.observableArrayList();
-        try {
-
-            Connection conn = DBConnection.getInstance().getconnection();
-
-            String query = "SELECT * FROM member ORDER BY member_id DESC";
-
-            Statement stmt = conn.createStatement();
-
-            ResultSet result = stmt.executeQuery(query);
-
-            while (result.next()) {
-                String status = result.getString("status");
-                int id = result.getInt("member_id");
-                String name = result.getString("full_name");
-                if(status.equals("ACTIVE")){
-                    memlist.add(id);
-                }
-                
-
-            }
-            oblist.addAll(memlist);
-            idbox.setItems(oblist);
-
-            stmt.close();
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-            System.out.println("Something went wrong!");
-        }
-
-    }
     
     //------------------------------CLICK DELETE BUTTON-------------------------
     
     @FXML
     void clickDeletebtn(ActionEvent event) {
        
-        if(idbox.getValue()==null){
+        if( selectMemId==0){
             info.setText("Please selet a member to delete");
             return;
         }
-        int id = idbox.getSelectionModel().getSelectedItem();
+
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.setContentText("Do you want to Delete \n" +fullnametext.getText());
         Optional<ButtonType> result = alert.showAndWait();
         if (result.isEmpty()) {
 
-        } else if (result.get() == ButtonType.OK) {
+        } else if (result.get() == ButtonType.OK ) {
             try {
                 Connection conn = DBConnection.getInstance().getconnection();
                 String query = "Update member set status= ? where member_id= ?";
                 PreparedStatement stmt = conn.prepareStatement(query);
 
                 stmt.setString(1, "DEACTIVE");
-                stmt.setInt(1, id);
+                stmt.setInt(1, selectMemId);
                 int results = stmt.executeUpdate();
                 if(results>0){
                     new Alert(Alert.AlertType.INFORMATION, 
@@ -611,6 +604,8 @@ public class MemberController implements Initializable{
             } catch (SQLException e) {
                 e.printStackTrace();
             }
+        }else{
+            info.setText("Please selet a member to delete");
         }
         
          
@@ -620,14 +615,7 @@ public class MemberController implements Initializable{
     
     @FXML
     void selectidbox(ActionEvent event) {
-        registerbtn.setDisable(true);
-        int id = idbox.getSelectionModel().getSelectedItem();
-        Member mem=searchMember(id);
-        fullnametext.setText(mem.getFull_name());
-        emailtext.setText(mem.getEmail());
-        categorybox.setValue(mem.getCategory());
-        mobiletext.setText(mem.getPhone());
-        addresstext.setText(mem.getAddress());  
+       
         
     }
 
