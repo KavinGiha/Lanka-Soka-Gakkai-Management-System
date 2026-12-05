@@ -87,16 +87,18 @@ public class LoginController implements Initializable{
                 int id = result.getInt("user_id");
                 String username = result.getString("user_name");
                 String password = result.getString("password");
+                String name = result.getString("full_name");
                 
                 if(username.equals(uname) && password.equals(pass)){
                     loginuser = new User();
                     loginuser.setUser_id(id);
                     loginuser.setUser_name(username);
                     loginuser.setPassword(password);
+                    loginuser.setFull_name(name);
                     return true;
                 }
             }
-            
+            stmt.close();
         }catch(SQLException e){
             e.printStackTrace();
         }

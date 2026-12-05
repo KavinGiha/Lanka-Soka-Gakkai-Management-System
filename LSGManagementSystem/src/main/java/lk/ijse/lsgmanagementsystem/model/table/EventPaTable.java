@@ -79,7 +79,7 @@ public class EventPaTable {
 
     @Override
     public String toString() {
-        return  "[ event=" + event + ", date=" + date + ']';
+        return  "[ " + event + " - " + date + ']';
     }
     
 }

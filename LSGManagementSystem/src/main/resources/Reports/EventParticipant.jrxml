@@ -1,0 +1,145 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="EventParticipant" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="98d79003-7bf2-41a9-bba3-45c82c729158">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LSGReports"/>
+	<parameter name="event" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[SELECT 
+    CONCAT('EP', LPAD(p.participation_id, 3, '0')) AS participation_id,
+    p.attended,
+    m.full_name,
+    m.address,
+    m. email,
+    e.venue,
+    e.title,
+    e.event_date
+FROM event_participation p
+INNER JOIN events e ON p.event_id = e.event_id
+INNER JOIN member m ON p.member_id = m.member_id
+WHERE e.event_id = $P{event}]]></query>
+	<field name="participation_id" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="participation_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="participation_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="event_participation"/>
+	</field>
+	<field name="attended" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="attended"/>
+		<property name="com.jaspersoft.studio.field.label" value="attended"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="event_participation"/>
+	</field>
+	<field name="full_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="full_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="full_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="member"/>
+	</field>
+	<field name="address" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="address"/>
+		<property name="com.jaspersoft.studio.field.label" value="address"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="member"/>
+	</field>
+	<field name="email" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="email"/>
+		<property name="com.jaspersoft.studio.field.label" value="email"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="member"/>
+	</field>
+	<field name="venue" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="venue"/>
+		<property name="com.jaspersoft.studio.field.label" value="venue"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="events"/>
+	</field>
+	<field name="title" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="title"/>
+		<property name="com.jaspersoft.studio.field.label" value="title"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="events"/>
+	</field>
+	<field name="event_date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="event_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="event_date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="events"/>
+	</field>
+	<variable name="attend" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{participation_id}]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="73" splitType="Stretch">
+		<element kind="staticText" uuid="c27a472f-0dd4-4387-afc5-665fd16dfc91" x="0" y="20" width="260" height="30" fontSize="19.0" bold="true">
+			<text><![CDATA[Event Participant Details]]></text>
+		</element>
+		<element kind="staticText" uuid="b9bb34f6-1a6a-4ab4-ac4d-134b6cf2d00e" x="0" y="50" width="190" height="19" forecolor="#7A7777">
+			<text><![CDATA[Results show about the select Event]]></text>
+		</element>
+		<element kind="textField" uuid="d9cad1e5-0658-4bcd-b0b6-33246f0d1dbb" x="390" y="26" width="100" height="18" pattern="MMMMM dd, yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="db64c515-b7a3-4201-a8d9-26971a269f3c" x="490" y="26" width="70" height="18" pattern="HH:mm">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+	</title>
+	<pageHeader height="50" splitType="Stretch">
+		<element kind="line" uuid="6b57e01a-cbe4-4fe9-96c6-feb36c316a16" x="0" y="40" width="549" height="1" forecolor="#E5E7EB"/>
+		<element kind="textField" uuid="85e25105-d589-4638-80da-5e91ddb7ac82" x="0" y="10" width="80" height="19" forecolor="#032A5E" bold="true">
+			<expression><![CDATA[$F{title}]]></expression>
+		</element>
+		<element kind="textField" uuid="cb787d03-c898-4ed0-b348-9f497bb9789a" x="80" y="10" width="50" height="18" forecolor="#032A5E">
+			<expression><![CDATA[$F{event_date}]]></expression>
+		</element>
+	</pageHeader>
+	<columnHeader height="25" splitType="Stretch">
+		<element kind="staticText" uuid="d3f763a3-8cc1-4b24-9b15-e61962cebcf8" x="0" y="0" width="80" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Participant ID]]></text>
+		</element>
+		<element kind="staticText" uuid="cdfe3e05-81b6-44ea-974d-2673abd0f5e2" x="80" y="0" width="100" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Member]]></text>
+		</element>
+		<element kind="staticText" uuid="20f10e67-4c9f-47d6-8b9e-ef0015100d25" x="180" y="0" width="150" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Address]]></text>
+		</element>
+		<element kind="staticText" uuid="1d7af5bf-f66a-467b-b805-12bddf299f95" x="460" y="0" width="100" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Attended]]></text>
+		</element>
+		<element kind="staticText" uuid="6bdf2378-177e-4b29-bb45-d4f34153bea6" x="330" y="0" width="130" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" vTextAlign="Middle">
+			<text><![CDATA[Email]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="24" splitType="Stretch">
+			<element kind="textField" uuid="7dc5e113-8d42-4b03-a7f8-8eafcdd7fd01" x="0" y="0" width="80" height="19">
+				<expression><![CDATA[$F{participation_id}]]></expression>
+			</element>
+			<element kind="textField" uuid="9f1dc46a-5b09-41ae-a8e3-0c70937186f4" x="80" y="0" width="100" height="18">
+				<expression><![CDATA[$F{full_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="8273f50f-b020-42e3-877a-0fab6b8abffa" x="460" y="0" width="100" height="18">
+				<expression><![CDATA[$F{attended}]]></expression>
+			</element>
+			<element kind="textField" uuid="8e0902ea-7218-4bbf-aa20-fe988417b912" x="330" y="0" width="130" height="18">
+				<expression><![CDATA[$F{email}]]></expression>
+			</element>
+			<element kind="textField" uuid="4247a488-c5b4-4d87-9941-dd1bf284d202" x="180" y="0" width="150" height="18">
+				<expression><![CDATA[$F{address}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="21" splitType="Stretch"/>
+	<pageFooter height="10" splitType="Stretch"/>
+	<summary height="156" splitType="Stretch">
+		<element kind="staticText" uuid="c290b860-5452-4550-9af3-01c3275b0323" x="15" y="30" width="75" height="19" forecolor="#000000" fontName="Lucida Bright" fontSize="10.0">
+			<text><![CDATA[Event Location ]]></text>
+		</element>
+		<element kind="textField" uuid="e02c79ad-6a96-4598-b77a-e8930b4b68b9" x="100" y="30" width="100" height="18" forecolor="#000000" vTextAlign="Top">
+			<expression><![CDATA[$F{venue}]]></expression>
+		</element>
+		<element kind="staticText" uuid="2c361581-f0dc-4ee6-96a0-2105e8de09a2" x="-2" y="0" width="100" height="19" fontName="Century Gothic" fontSize="12.0" bold="true" italic="false">
+			<text><![CDATA[Summary
+]]></text>
+		</element>
+		<element kind="staticText" uuid="bae5b4a1-5b68-4b65-88bc-97427c374365" x="16" y="56" width="74" height="19" forecolor="#000000" fontName="Lucida Bright" vTextAlign="Top">
+			<text><![CDATA[Attendance]]></text>
+		</element>
+		<element kind="textField" uuid="a502445b-4b62-49ff-bf4b-9bbc2fc666bf" x="101" y="55" width="64" height="18" forecolor="#000000" fontSize="12.0" hTextAlign="Left" vTextAlign="Top">
+			<expression><![CDATA[$V{attend}]]></expression>
+		</element>
+		<element kind="staticText" uuid="b2ee3137-1a16-43f1-bd23-1cefd2fcd894" x="0" y="137" width="190" height="19" forecolor="#7A7777" bold="true">
+			<text><![CDATA[Genertaed By : Saman Balasuriya]]></text>
+		</element>
+	</summary>
+</jasperReport>

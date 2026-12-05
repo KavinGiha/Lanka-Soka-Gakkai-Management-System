@@ -4,6 +4,7 @@ import java.io.File;
 import java.io.InputStream;
 import java.net.URL;
 import java.sql.Connection;
+import java.sql.Date;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -26,6 +27,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Window;
 import lk.ijse.lsgmanagementsystem.db.DBConnection;
 import lk.ijse.lsgmanagementsystem.model.enums.Districts;
+import lk.ijse.lsgmanagementsystem.model.table.EventPaTable;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -83,7 +85,7 @@ public class ReportsController implements Initializable{
     private ComboBox<String> cmbDistrictFilter;
 
     @FXML
-    private ComboBox<String> cmbEventFilter;
+    private ComboBox<EventPaTable> cmbEventFilter;
 
     @FXML
     private ComboBox<String> cmbFundFilter;
@@ -110,13 +112,122 @@ public class ReportsController implements Initializable{
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         memberbox();
+        setEvents();
     }
+    
+    //---------------PREVIEW AND EXPORT EVENTS----------------------------------
     
     @FXML
     void handleExportEventsPdf(ActionEvent event) {
+        if (cmbEventFilter.getSelectionModel().isEmpty()) {
+            return;
+        }
+        String eventdate = cmbEventFilter.getValue().getDate().toString();
+        String title = cmbEventFilter.getValue().getEvent();
+        exportEventPdf(eventdate+" - "+title);
+        
+    }
+    
+    @FXML
+    void handlePreviewEvents(ActionEvent event) throws Exception {
+        if (cmbEventFilter.getSelectionModel().isEmpty()) {
+            return;
+        }
+        buildEventsReport();
 
     }
+    private void exportEventPdf(String type) {
+        try {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Save Event Report PDF");
+            fileChooser.setInitialFileName(type == null ? 
+                    "event_report.pdf" : "event" + type + ".pdf");
+            fileChooser.getExtensionFilters().add(new FileChooser.
+                    ExtensionFilter("PDF Files (*.pdf)", "*.pdf"));
 
+            Window owner = (reportsAnchor != null && 
+                    reportsAnchor.getScene() != null)
+                    
+                    ? reportsAnchor.getScene().getWindow()
+                    : null;
+
+            File file = fileChooser.showSaveDialog(owner);
+            if (file != null) {
+                JasperPrint jp = buildEventsReport();
+                JasperExportManager.exportReportToPdfFile(jp, file.getAbsolutePath());
+                new Alert(Alert.AlertType.INFORMATION, 
+                        "PDF exported successfully:\n" 
+                                + file.getAbsolutePath()).show();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR,
+                    "Failed to export PDF: " + e.getMessage()).show();
+        }
+    }
+    
+    private JasperPrint buildEventsReport() throws Exception {
+        Map<String, Object> params = null;
+        JasperReport jr = null;
+        if (!cmbEventFilter.getSelectionModel().isEmpty()) {
+            int eventId = cmbEventFilter.getValue().getId();
+            Connection conn = null;
+            
+            try {
+               
+                conn = DBConnection.getInstance().getconnection();
+
+                InputStream inputStream = getClass().
+                        getResourceAsStream("/Reports/EventParticipant.jrxml");
+
+                jr = JasperCompileManager.compileReport(inputStream);
+
+                params = new HashMap<>();
+                params.put("event", eventId);
+                JasperPrint jp = JasperFillManager.fillReport(jr, params, conn);
+                JasperViewer.viewReport(jp, false);
+                
+                
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+            }
+            
+        }
+       
+       return JasperFillManager.fillReport(jr, params, conn);
+    }
+    
+    //--------------------------SET FILTERED EVENTS TO CHOISE BOX---------------
+
+    private void setEvents() {
+        ObservableList<EventPaTable> oblist = FXCollections.observableArrayList();
+        try {
+
+            Connection conn = DBConnection.getInstance().getconnection();
+            String query = "SELECT * FROM events";
+            Statement stmt = conn.createStatement();
+
+            ResultSet result = stmt.executeQuery(query);
+
+            while (result.next()) {
+                int eventid = result.getInt("event_id");
+                String event = result.getString("title");
+                Date date = result.getDate("event_date");
+                EventPaTable et = new EventPaTable(event, date, eventid);
+                oblist.add(et);
+            }
+
+            cmbEventFilter.setItems(oblist);
+
+            stmt.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    
     @FXML
     void handleExportFundsPdf(ActionEvent event) {
 
@@ -297,15 +408,12 @@ public class ReportsController implements Initializable{
 
     }
 
-    @FXML
-    void handlePreviewEvents(ActionEvent event) {
-
-    }
-
+    
     @FXML
     void handlePreviewFunds(ActionEvent event) {
 
     }
+    
     private void memberbox(){
         cmbMemberFilter.getItems().addAll(Districts.values());
         cmbMemberFilter.setValue(Districts.COLOMBO);

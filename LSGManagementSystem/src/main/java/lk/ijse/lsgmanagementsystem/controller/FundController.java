@@ -27,6 +27,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import lk.ijse.lsgmanagementsystem.db.DBConnection;
 import lk.ijse.lsgmanagementsystem.model.Funds;
+import lk.ijse.lsgmanagementsystem.model.User;
 import lk.ijse.lsgmanagementsystem.model.table.FundTable;
 import org.controlsfx.control.textfield.TextFields;
 
@@ -71,9 +72,7 @@ public class FundController implements Initializable{
     
     @FXML
     private ComboBox<String> methodbox;
-    
-    @FXML
-    private ComboBox<String> useridbox;
+
     
     //------------------------------BUTTONS-------------------------------------
     
@@ -97,8 +96,12 @@ public class FundController implements Initializable{
     @FXML
     private Label thismonthAmount;
     
+    public User user = null;
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        
+        user = LoginController.getLoginuser();
 
         idT.setCellValueFactory(new PropertyValueFactory<>("id"));
         dateT.setCellValueFactory(new PropertyValueFactory<>("date"));
@@ -109,8 +112,8 @@ public class FundController implements Initializable{
         
         loadFundsTable();
         getThismonthFund();
+        getlastmonthFund();
         setTexts();
-        userdata();
         setDayDonation();
 
     }
@@ -129,7 +132,8 @@ public class FundController implements Initializable{
             while(result.next()){
                 int id = result.getInt("member_id");
                 String name=result.getString("full_name");
-                memlist.add(id+" - "+name);
+                String memId = String.format("M%03d", id);
+                memlist.add(memId+" - "+name);
             }
             stmt.close();
             TextFields.bindAutoCompletion(memberText, memlist);
@@ -174,11 +178,11 @@ public class FundController implements Initializable{
 
             Connection conn = DBConnection.getInstance().getconnection();
             String qu = """
-                   SELECT SUM(amount) as SUBAMOUNT
-                   FROM fund_contribution
-                   WHERE date>=DATE_SUB(DATE_FORMAT(CURDATE(),
-                   '%Y-%m-01'),INTERVAL 0 MONTH)
-                   AND date<DATE_FORMAT(CURDATE(),'%Y-%M-01');
+                    SELECT SUM(amount) as SUBAMOUNT
+                    FROM fund_contribution
+                    WHERE date >= DATE_FORMAT
+                        (CURRENT_DATE - INTERVAL 1 MONTH, '%Y-%m-01')
+                    AND date < DATE_FORMAT(CURRENT_DATE, '%Y-%m-01');
                    """;
 
             Statement stmt = conn.createStatement();
@@ -190,7 +194,7 @@ public class FundController implements Initializable{
                 lastmonthamount.setText(Double.toString(amount));
 
             }
-
+           
             stmt.close();
 
         }catch (SQLException e) {
@@ -227,39 +231,14 @@ public class FundController implements Initializable{
         }
     }
     
-    private void userdata(){
-        List<String> userList = new ArrayList<>();
-        ObservableList<String> oblist = FXCollections.observableArrayList();
-        try {
-            
-            Connection conn = DBConnection.getInstance().getconnection();
-            String query = "SELECT * FROM users";
-            Statement stmt = conn.createStatement();
-            ResultSet result = stmt.executeQuery(query);
-            
-            while (result.next()) {
-                int id = result.getInt("user_id");
-                String name = result.getString("full_name");
-                userList.add(id + " - " + name);
-            }
-            
-            oblist.addAll(userList);
-            useridbox.setItems(oblist);
-            stmt.close();
-
-        } catch (SQLException e) {
-
-        }
-    }
-    
     //-----------------------------CLEAR FORM-----------------------------------
    
     private void clearForm(){
         memberText.clear();
         amountText.clear();
-        useridbox.setValue(null);
         methodbox.setValue(null);
         info.setText("");
+        
         
     }
     @FXML
@@ -300,6 +279,8 @@ public class FundController implements Initializable{
         SortedList<FundTable> sortdata = new SortedList<>(filterdData);
         sortdata.comparatorProperty().bind(fundTable.comparatorProperty());
         fundTable.setItems(sortdata);
+        setDayDonation();
+        getThismonthFund();
 
     }
     private List<FundTable> getallFunds(){
@@ -312,7 +293,7 @@ public class FundController implements Initializable{
             Connection conn = DBConnection.getInstance().getconnection();
             String query = """
                            SELECT f.contribution_id,f.amount,f.date,f.payment_method,
-                           m.full_name,u.full_name
+                           m.full_name,u.full_name AS user
                            FROM fund_contribution f
                            INNER JOIN member m ON f.member_id = m.member_id
                            INNER JOIN users u ON f.user_id = u.user_id;
@@ -327,9 +308,9 @@ public class FundController implements Initializable{
                 String date = result.getString("date");
                 String method = result.getString("payment_method");
                 String memname = result.getString("full_name");
-                String uname = result.getString("full_name");
+                String uname = result.getString("user");
                 ca = new FundTable(
-                        "F00"+id,
+                        String.format("F%03d",id),
                         memname,
                         uname,
                         amount,
@@ -352,19 +333,17 @@ public class FundController implements Initializable{
         if(memberText.getText().isEmpty()||amountText.getText().isEmpty()){
             info.setText("Missing some details");
             return;
-        }else if(methodbox.getValue()==null||useridbox.getValue()==null){
+        }else if(methodbox.getValue()==null){
             info.setText("Fill the data input fields");
             return;
         }
         String mem   = memberText.getText();
         String method= methodbox.getValue();
         String amo   = amountText.getText().trim();
-        String use   = useridbox.getValue();
         Date date    = new Date();
         try{
            
-            String memid = mem.substring(0, 1);
-            String useid = use.substring(0, 1);
+            String memid = mem.substring(1, 4);
             
             double amount = Double.parseDouble(amo);
             if(amount<=0){
@@ -374,7 +353,7 @@ public class FundController implements Initializable{
 
             Funds fund = new Funds(
                     Integer.parseInt(memid),
-                    Integer.parseInt(useid),
+                    user.getUser_id(),
                     amount,
                     date,
                     method);
@@ -386,7 +365,7 @@ public class FundController implements Initializable{
 
             PreparedStatement stmt = conn.prepareStatement(query);
             stmt.setInt(1, fund.getMemid());
-            stmt.setInt(2, fund.getUserid());
+            stmt.setInt(2, user.getUser_id());
             stmt.setDouble(3, fund.getAmount());
             stmt.setDate(4, new java.sql.Date(fund.getDate().getTime()));
             stmt.setString(5, fund.getPaymethod());

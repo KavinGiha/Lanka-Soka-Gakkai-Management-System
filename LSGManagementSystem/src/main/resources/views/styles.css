@@ -122,7 +122,15 @@
 .preview-button:hover {
     -fx-background-color: #FF7043;
 }
-
+.restore-button{
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #E64A19;
+    -fx-border-color: #E64A19;
+}
+.restore-button:hover {
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
 .nav-button {
     -fx-background-color:  #041D56;
     -fx-text-fill: #ffffff;
@@ -174,11 +182,13 @@
     -fx-scale-x: 1.03;
     -fx-scale-y: 1.03;
 }
+
+/* Table items */
+
 .custom-table {
     -fx-background-color: none;
     -fx-padding: 0;
 }
-
 .custom-table .column-header-background {
     -fx-background-color: #5B5B5F;
 }

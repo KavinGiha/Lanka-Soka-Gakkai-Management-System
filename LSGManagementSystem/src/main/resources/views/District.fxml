@@ -114,7 +114,7 @@
                         <Font name="Google Sans Regular" size="12.0" />
                      </font>
                   </Text>
-                  <ComboBox fx:id="memberbox" prefHeight="45.0" prefWidth="275.0" promptText="Select the member" style="-fx-border-color: gray;">
+                  <ComboBox fx:id="memberbox" prefHeight="45.0" prefWidth="275.0" promptText="Select the member" style="-fx-background-color: #E7E9EA;">
                      <cursor>
                         <Cursor fx:constant="HAND" />
                      </cursor>

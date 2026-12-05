@@ -76,11 +76,11 @@
                      <font>
                         <Font name="Google Sans Regular" size="12.0" />
                      </font></Text>
-                  <VBox layoutX="96.0" layoutY="120.0" prefHeight="51.0" prefWidth="290.0">
+                  <VBox layoutX="96.0" layoutY="115.0" prefHeight="51.0" prefWidth="290.0">
                      <children>
-                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Useraname">
+                        <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Username">
                            <VBox.margin>
-                              <Insets bottom="2.0" />
+                              <Insets bottom="5.0" />
                            </VBox.margin>
                            <font>
                               <Font name="Google Sans Regular" size="12.0" />
@@ -104,7 +104,10 @@
                         <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Password">
                            <font>
                               <Font name="Google Sans Regular" size="12.0" />
-                           </font></Text>
+                           </font>
+                           <VBox.margin>
+                              <Insets bottom="5.0" />
+                           </VBox.margin></Text>
                         <PasswordField fx:id="getPassword" promptText="Enter the password">
                            <cursor>
                               <Cursor fx:constant="TEXT" />

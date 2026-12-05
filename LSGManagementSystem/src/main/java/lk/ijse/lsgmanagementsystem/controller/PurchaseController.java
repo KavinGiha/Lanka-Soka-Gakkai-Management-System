@@ -28,6 +28,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import lk.ijse.lsgmanagementsystem.db.DBConnection;
 import lk.ijse.lsgmanagementsystem.model.Purchase;
 import lk.ijse.lsgmanagementsystem.model.PurchaseDetail;
+import lk.ijse.lsgmanagementsystem.model.User;
 import lk.ijse.lsgmanagementsystem.model.table.PurchaseTable;
 import org.controlsfx.control.textfield.TextFields;
 
@@ -84,9 +85,6 @@ public class PurchaseController  implements Initializable{
     private ComboBox<String> supplierid;
     
     @FXML
-    private ComboBox<String> categorybox;
-    
-    @FXML
     private ComboBox<String> supcombo;
     
     @FXML
@@ -112,13 +110,23 @@ public class PurchaseController  implements Initializable{
    
     @FXML
     private Label date;
+    
+    @FXML
+    private Label userName;
+
+    
     private double tot=0;
+    
+    private User user = null;
     
     List<Purchase> cartTbList = new ArrayList<Purchase>();
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         
+        user = LoginController.getLoginuser();
+        userName.setText(user.getFull_name());
+
         itemT.setCellValueFactory(new PropertyValueFactory<>("item"));
         qtyT.setCellValueFactory(new PropertyValueFactory<>("qty"));
         unitcosT.setCellValueFactory(new PropertyValueFactory<>("price"));
@@ -151,7 +159,6 @@ public class PurchaseController  implements Initializable{
         category();
         loadItemtable();
         loadsupplieridBox();
-        loaduserBox();
         date.setText(LocalDate.now().toString());
     }
     private void loadItemtable(){
@@ -210,7 +217,10 @@ public class PurchaseController  implements Initializable{
             if (rs.next()) {
                 int category_id=rs.getInt("category_id");
                 
-                String query = "INSERT INTO stock_items (category_id,supplier_id,item_name,unit_price,quantity,rate) VALUES(?,?,?,?,?,?)";
+                String query = "INSERT INTO stock_items "
+                        + "(category_id,supplier_id,item_name,"
+                        + "unit_price,quantity,rate) "
+                        + "VALUES(?,?,?,?,?,?)";
                 PreparedStatement stmt = conn.prepareStatement(query);
 
                 stmt.setInt(1, category_id);
@@ -223,7 +233,8 @@ public class PurchaseController  implements Initializable{
                 int result = stmt.executeUpdate();
 
                 if (result > 0) {
-                     new Alert(Alert.AlertType.INFORMATION, "New item added\n "+item ).show();
+                     new Alert(Alert.AlertType.INFORMATION, 
+                             "New item added\n "+item ).show();
                 }
                 
             } else {
@@ -284,7 +295,6 @@ public class PurchaseController  implements Initializable{
     }
     private void clearForm(){
         supplierid.setValue(null);
-        categorybox.setValue(null);
         itemidselect.setValue(null);
         qtyText.clear();
         costText.clear();
@@ -302,7 +312,7 @@ public class PurchaseController  implements Initializable{
     }
     @FXML
     void selectsupplier(ActionEvent event) {
-         info.setText("");
+        info.setText("");
         loadItemBox();
     }
 
@@ -357,35 +367,7 @@ public class PurchaseController  implements Initializable{
             
         }
     }
-    private void loaduserBox() {
-        List<String> category = new ArrayList<String>();
-        ObservableList<String> oblist = FXCollections.observableArrayList();
-        try {
-
-            Connection conn = DBConnection.getInstance().getconnection();
-            String query = "SELECT * FROM users ORDER BY user_id DESC";
-            Statement stmt = conn.createStatement();
-
-            ResultSet result = stmt.executeQuery(query);
-
-            while (result.next()) {
-                int uid = result.getInt("user_id");
-                String name = result.getString("full_name"); 
-                category.add(uid+" - "+name);
-                
-            }
-            oblist.addAll(category);
-            categorybox.setItems(oblist);
-
-            stmt.close();
-
-        } catch (SQLException e) {
-
-            e.printStackTrace();
-            System.out.println("Something went wrong!");
-        }
-
-    }
+    
     private int getsupId(){
         try{
             
@@ -503,18 +485,12 @@ public class PurchaseController  implements Initializable{
     @FXML
     void clickpurchasebtn(ActionEvent event) {
         
-        String user = categorybox.getSelectionModel().getSelectedItem();
-        
-        if (user == null) {
-            new Alert(Alert.AlertType.WARNING, "Select the user").show();
-            return;
-        }else if(cartTbList.isEmpty()){
+         if(cartTbList.isEmpty()){
             new Alert(Alert.AlertType.WARNING, "Add items to purchase").show();
             return;
         }
         
-        String stringuid = user.substring(0, 1);
-        int userid = Integer.parseInt(stringuid);
+       
          int id=getsupId();
          if(id<0){
               new Alert(Alert.AlertType.ERROR, "Invalid Details").show();
@@ -536,7 +512,7 @@ public class PurchaseController  implements Initializable{
         order.setSid(id);
         order.setDate(orderDate);
         order.setOrderlist(orderlist);
-        order.setUid(userid);
+        order.setUid(user.getUser_id());
         order.setTotal(tot);
         placeOrder(order);
         

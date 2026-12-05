@@ -133,7 +133,7 @@ public class EventController implements Initializable {
         {
             statusT.setStyle("-fx-text-fill:#66CD00;");
         } 
-        
+        statusbox.setValue("Sheduled");
         loadeventTable();        
     }
 
@@ -183,6 +183,7 @@ public class EventController implements Initializable {
     //-----------------------------CLEAR OPTIONS--------------------------------
     
     public void clearForm(){
+        savebtn.setDisable(false);
         titletext.clear();
         datepicker.setValue(null);
         venuetext.clear();
@@ -242,69 +243,7 @@ public class EventController implements Initializable {
     @FXML
     void clickSavebtn(ActionEvent event) {
        
-        DateTimeFormatter formatter=DateTimeFormatter.ofPattern("HH:mm");
-        
-        String title=titletext.getText().trim();
-        LocalDate date=datepicker.getValue();
-        String venue=venuetext.getText().trim();
-        String stime=starttimetext.getText().trim();
-        String ltime=endTimetext.getText().trim();
-        String status = statusbox.getSelectionModel().getSelectedItem();
-        
-        if(titletext.getText().isEmpty()){
-            
-            information.setText("Please enter the title");
-        }else if(venuetext.getText().isEmpty()){
-            information.setText("Please enter the venue");
-        }else if(date==null){
-            information.setText("Required date");
-        }
-        else{
-            
-            try {
-
-                LocalTime fstime = LocalTime.parse(stime, formatter);
-                LocalTime fltime = LocalTime.parse(ltime, formatter);
-                Date sqldate = Date.valueOf(date);
-
-                boolean isTime = isRightTime(fstime,fltime);
-
-                if(!isTime){
-                    information.setText("Cannot schedule event, Check the time");
-                    return;
-                }
-                
-                Event newevent = new Event(
-                        user.getUser_id(), 
-                        title, 
-                        sqldate, 
-                        venue, 
-                        Time.valueOf(fstime), 
-                        Time.valueOf(fltime), 
-                        status);
-                
-                boolean isOk = checkEvent(newevent);
-                
-                if(isOk){
-                    information.setText("Cannot schedule event !(booked)");
-                    return;
-                }
-                
-                info.setText(venue + " is booked" + stime + "-" + ltime + "on " + date);
-                
-                addEvent(newevent);
-                clearForm();
-                loadeventTable();
-                
-            } catch (DateTimeParseException e) {
-                new Alert(Alert.AlertType.WARNING, 
-                        "Invalid time format\nuse HH:MM").show();
-            }catch(Exception e){
-                e.printStackTrace();
-            }
-        }
-        
-        
+        updateOrAddEvent("ADD");
     }
    
     public void addEvent(Event event) {
@@ -347,6 +286,122 @@ public class EventController implements Initializable {
 
     }
     
+    //---------------------EVENTS UPDATE ---------------------------------------
+    
+    @FXML
+    void clickUpdatebtn(ActionEvent event) {
+        
+        updateOrAddEvent("UPDATE");
+    }
+    
+    private void updateOrAddEvent(String command){
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
+
+        String title = titletext.getText().trim();
+        LocalDate date = datepicker.getValue();
+        String venue = venuetext.getText().trim();
+        String stime = starttimetext.getText().trim();
+        String ltime = endTimetext.getText().trim();
+        String status = statusbox.getSelectionModel().getSelectedItem();
+
+        if (titletext.getText().isEmpty()) {
+
+            information.setText("Please enter the title");
+        } else if (venuetext.getText().isEmpty()) {
+            information.setText("Please enter the venue");
+        } else if (date == null) {
+            information.setText("Required date");
+        } else {
+
+            try {
+
+                LocalTime fstime = LocalTime.parse(stime, formatter);
+                LocalTime fltime = LocalTime.parse(ltime, formatter);
+                Date sqldate = Date.valueOf(date);
+
+                boolean isTime = isRightTime(fstime, fltime);
+
+                if (!isTime) {
+                    information.setText("Cannot schedule event, Check the time");
+                    return;
+                }
+
+                Event newevent = new Event(
+                        user.getUser_id(),
+                        title,
+                        sqldate,
+                        venue,
+                        Time.valueOf(fstime),
+                        Time.valueOf(fltime),
+                        status);
+           
+                if(command.equals("ADD")){
+                    boolean isOk = checkEvent(newevent);
+
+                    if (isOk) {
+                        information.setText("Cannot schedule event !(booked)");
+                        return;
+                    }
+
+                    info.setText(venue + " is booked" + stime + "-"
+                            + ltime + "on " + date);
+                    
+                    addEvent(newevent);
+                    
+                }else if(command.equals("UPDATE")&&selectEveId>0){
+                    updateEvent(newevent);
+                }
+                
+                clearForm();
+                loadeventTable();
+
+            } catch (DateTimeParseException e) {
+                information.setText("Invalid time format\nuse HH:MM");
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
+    
+    //---------------------------UPDATE EVENTS----------------------------------
+    
+    private void updateEvent(Event event){
+        try {
+            Connection conn = DBConnection.getInstance().getconnection();
+            String query = "Update events set title= ?, event_date= ?, venue= ?,"
+                    + "start_time=?,end_time=?,status=? "
+                    + "where event_id= ?";
+
+            PreparedStatement stmt = conn.prepareStatement(query);
+
+            stmt.setString(1, event.getTitle());
+            stmt.setDate(2, new java.sql.Date(event.getEvent_date().getTime()));
+            stmt.setString(3, event.getVenue());
+            stmt.setTime(4, event.getStart_time());
+            stmt.setTime(5, event.getEnd_time());
+            stmt.setString(6, event.getStatus());
+            stmt.setInt(7, selectEveId);
+            int result = stmt.executeUpdate();
+
+            if (result > 0) {
+                new Alert(Alert.AlertType.INFORMATION,
+                        "Event Updated ").show();
+            } else {
+                new Alert(Alert.AlertType.ERROR,
+                        "Something went wrong!!").show();
+
+            }
+
+            stmt.close();
+            //conn.close();
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            System.out.println("Something went wrong!");
+
+        }
+    }
  
     //--------------------------EVENT TABLE LOAD--------------------------------
     
@@ -391,20 +446,21 @@ public class EventController implements Initializable {
             if (mem.getClickCount() == 2) {
                 savebtn.setDisable(true);
                 EventTable clickEvent = eventTable.getSelectionModel().getSelectedItem();
-                try{
-                    String date = clickEvent.getEvent_date().toString();
-                    datepicker.setValue(LocalDate.parse(date));
-                    titletext.setText(clickEvent.getTitle());
-                    venuetext.setText(clickEvent.getVenue());
-                    starttimetext.setText(clickEvent.getStime());
-                    endTimetext.setText(clickEvent.getLtime());
-                    statusbox.setValue(clickEvent.getStatus());
-                }catch(Exception e){
-                    e.printStackTrace();
-                }
                 
+                String date = clickEvent.getEvent_date().toString();
+                
+                datepicker.setValue(LocalDate.parse(date));
+                titletext.setText(clickEvent.getTitle());
+                venuetext.setText(clickEvent.getVenue());
+                starttimetext.setText(clickEvent.getStime());
+                endTimetext.setText(clickEvent.getLtime());
+                statusbox.setValue(clickEvent.getStatus());
+                
+                
+                info.setText( clickEvent.getVenue()+ " is booked " 
+                        + clickEvent.getStime() + " - " 
+                        + clickEvent.getLtime() + " on " + date);
                 selectEveId = clickEvent.getEveId();
-                System.out.println(selectEveId);
                 
             }
 

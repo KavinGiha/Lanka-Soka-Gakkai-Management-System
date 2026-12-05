@@ -40,7 +40,7 @@
       </AnchorPane>
       <AnchorPane layoutX="6.0" layoutY="64.0" prefHeight="651.0" prefWidth="339.0" style="-fx-background-color: white;" styleClass="colordcard" stylesheets="@styles.css">
          <children>
-            <VBox layoutX="26.0" layoutY="102.0" prefHeight="62.0" prefWidth="279.0">
+            <VBox layoutX="26.0" layoutY="130.0" prefHeight="62.0" prefWidth="279.0">
                <children>
                   <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Member">
                      <VBox.margin>
@@ -53,7 +53,7 @@
                   <TextField fx:id="memberText" prefHeight="38.0" prefWidth="279.0" />
                </children>
             </VBox>
-            <VBox layoutX="26.0" layoutY="171.0" prefHeight="62.0" prefWidth="279.0">
+            <VBox layoutX="26.0" layoutY="202.0" prefHeight="62.0" prefWidth="279.0">
                <children>
                   <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Amount (Rs.)">
                      <VBox.margin>
@@ -66,14 +66,14 @@
                   <TextField fx:id="amountText" prefHeight="34.0" prefWidth="272.0" />
                </children>
             </VBox>
-            <VBox layoutX="27.0" layoutY="246.0" prefHeight="62.0" prefWidth="252.0">
+            <VBox layoutX="27.0" layoutY="294.0" prefHeight="62.0" prefWidth="279.0">
                <children>
                   <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Payment method">
                      <VBox.margin>
                         <Insets bottom="5.0" />
                      </VBox.margin>
                   </Text>
-                  <ComboBox fx:id="methodbox" prefHeight="32.0" prefWidth="249.0" promptText="Cash/Card" style="-fx-background-color: #E7E9EA; -fx-background-radius: 10 10 10 10; -fx-border-radius: 10 10 10 10; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
+                  <ComboBox fx:id="methodbox" prefHeight="32.0" prefWidth="280.0" promptText="Cash/Card" style="-fx-background-color: #E7E9EA; -fx-background-radius: 10 10 10 10; -fx-border-radius: 10 10 10 10; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
                </children>
             </VBox>
             <Text layoutX="14.0" layoutY="33.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Record Contribution">
@@ -81,17 +81,7 @@
                   <Font name="Yu Gothic UI Semibold" size="15.0" />
                </font>
             </Text>
-            <VBox layoutX="27.0" layoutY="316.0" prefHeight="62.0" prefWidth="252.0">
-               <children>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="User">
-                     <VBox.margin>
-                        <Insets bottom="5.0" />
-                     </VBox.margin>
-                  </Text>
-                  <ComboBox fx:id="useridbox" prefHeight="32.0" prefWidth="249.0" style="-fx-background-color: #E7E9EA; -fx-background-radius: 10 10 10 10; -fx-border-radius: 10 10 10 10; -fx-border-color: black; -fx-border-width: 0 0 1 0;" />
-               </children>
-            </VBox>
-            <Button fx:id="clearbtn" layoutX="262.0" layoutY="70.0" mnemonicParsing="false" onAction="#clickclearbtn" styleClass="reset-button" text="Clear">
+            <Button fx:id="clearbtn" layoutX="260.0" layoutY="83.0" mnemonicParsing="false" onAction="#clickclearbtn" styleClass="reset-button" text="Clear">
                <font>
                   <Font name="Google Sans Regular" size="12.0" />
                </font>
@@ -110,7 +100,7 @@
       </AnchorPane>
       <AnchorPane layoutX="352.0" layoutY="64.0" prefHeight="146.0" prefWidth="659.0" style="-fx-background-color: #E7E9EA; -fx-background-radius: 20 20 0 0;">
          <children>
-            <AnchorPane layoutX="22.0" layoutY="17.0" prefHeight="110.0" prefWidth="618.0" style="-fx-background-color: white; -fx-background-radius: 20 20 20 20;" styleClass="colordcard" stylesheets="@styles.css">
+            <AnchorPane layoutX="22.0" layoutY="17.0" prefHeight="110.0" prefWidth="618.0" style="-fx-background-color: white; -fx-background-radius: 20 20 20 20;" styleClass="dashbord-label" stylesheets="@styles.css">
                <children>
                   <Text layoutX="14.0" layoutY="23.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Total Funds">
                      <font>
