@@ -56,7 +56,7 @@
                               <Insets top="4.0" />
                            </padding>
                            <children>
-                              <Label text="Parameter" textFill="#374151">
+                              <Label text="District" textFill="#374151">
                                  <font>
                                     <Font name="Yu Gothic UI Semibold" size="12.0" />
                                  </font>
@@ -100,7 +100,7 @@
                               <Insets top="4.0" />
                            </padding>
                            <children>
-                              <Label text="Parameter" textFill="#374151">
+                              <Label text="Sales" textFill="#374151">
                                  <font>
                                     <Font name="Yu Gothic UI Semibold" size="12.0" />
                                  </font>
@@ -144,12 +144,16 @@
                               <Insets top="4.0" />
                            </padding>
                            <children>
-                              <Label text="Parameter" textFill="#374151">
+                              <Label text="Stock items" textFill="#374151">
                                  <font>
                                     <Font name="Yu Gothic UI Semibold" size="12.0" />
                                  </font>
                               </Label>
-                              <ComboBox fx:id="cmbStockFilter" maxWidth="Infinity" prefHeight="30.0" promptText="All stock items" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
+                              <AnchorPane prefHeight="30.0" prefWidth="278.0" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;">
+                                 <children>
+                                    <Text fill="#000000b8" layoutX="14.0" layoutY="18.0" strokeType="OUTSIDE" strokeWidth="0.0" text="All stock item report" />
+                                 </children>
+                              </AnchorPane>
                            </children>
                         </VBox>
                         <HBox spacing="10.0">
@@ -239,7 +243,7 @@
                               <Insets top="4.0" />
                            </padding>
                            <children>
-                              <Label text="Parameter" textFill="#374151">
+                              <Label text="Event" textFill="#374151">
                                  <font>
                                     <Font name="Yu Gothic UI Semibold" size="12.0" />
                                  </font>

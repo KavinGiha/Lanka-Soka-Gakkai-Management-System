@@ -8,6 +8,7 @@ import java.sql.Date;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -96,8 +97,6 @@ public class ReportsController implements Initializable{
     @FXML
     private ComboBox<String> cmbSaleSelect;
 
-    @FXML
-    private ComboBox<String> cmbStockFilter;
 
     @FXML
     private ComboBox<String> cmbSupplierFilter;
@@ -120,6 +119,7 @@ public class ReportsController implements Initializable{
     @FXML
     void handleExportEventsPdf(ActionEvent event) {
         if (cmbEventFilter.getSelectionModel().isEmpty()) {
+            new Alert(Alert.AlertType.WARNING, "Select event to export").show();
             return;
         }
         String eventdate = cmbEventFilter.getValue().getDate().toString();
@@ -227,16 +227,173 @@ public class ReportsController implements Initializable{
         }
     }
 
+    //------------MEMBERS IN EVERY DISTRICT (PREVIEW AND EXPORT)----------------
     
+    private void memberbox() {
+        cmbMemberFilter.getItems().addAll(Districts.values());
+        cmbMemberFilter.setValue(Districts.COLOMBO);
+
+    }
+    private void exportMembersPdf(String type) {
+        try {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Save Event Report PDF");
+            fileChooser.setInitialFileName(type == null
+                    ? "member_report.pdf" : "members" + type + ".pdf");
+            fileChooser.getExtensionFilters().
+                    add(new FileChooser.
+                            ExtensionFilter("PDF Files (*.pdf)", "*.pdf"));
+
+            Window owner = (reportsAnchor != null
+                    && reportsAnchor.getScene() != null)
+                    ? reportsAnchor.getScene().getWindow()
+                    : null;
+
+            File file = fileChooser.showSaveDialog(owner);
+            if (file != null) {
+                JasperPrint jp = buildMembersReport();
+                JasperExportManager.exportReportToPdfFile(jp, file.getAbsolutePath());
+                new Alert(Alert.AlertType.INFORMATION,
+                        "PDF exported successfully:\n"
+                        + file.getAbsolutePath()).show();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR,
+                    "Failed to export PDF: " + e.getMessage()).show();
+        }
+    }
+    
+    private JasperPrint buildMembersReport() throws Exception {
+        Map<String, Object> params = null;
+        JasperReport jr = null;
+        if (!cmbMemberFilter.getSelectionModel().isEmpty()) {
+            int districtId = cmbMemberFilter.getValue().getIndex();
+            Connection conn = null;
+
+            try {
+
+                conn = DBConnection.getInstance().getconnection();
+
+                InputStream inputStream = getClass().
+                        getResourceAsStream("/Reports/Members.jrxml");
+
+                jr = JasperCompileManager.compileReport(inputStream);
+
+                params = new HashMap<>();
+                params.put("district", districtId);
+                JasperPrint jp = JasperFillManager.fillReport(jr, params, conn);
+                JasperViewer.viewReport(jp, false);
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+            }
+
+        }
+
+        return JasperFillManager.fillReport(jr, params, conn);
+    }
+
+    @FXML
+    void handlePreviewMembers(ActionEvent event) throws Exception {
+        if (cmbMemberFilter.getSelectionModel().isEmpty()) {
+            new Alert(Alert.AlertType.WARNING, "Select ditrict").show();
+            return;
+        }
+        buildMembersReport();
+
+    }
+    
+    @FXML
+    void handleExportMembersPdf(ActionEvent event) {
+        if (cmbMemberFilter.getSelectionModel().isEmpty()) {
+            return;
+        }
+        String distric = cmbMemberFilter.getValue().name();
+        String date = LocalDate.now().toString();
+        exportMembersPdf(distric +" - "+date);
+    }
+//----------------EXPORT AND PREVIEW STOCK REPORT LEVEL-------------------------
+    
+    @FXML
+    void handlePreviewStock(ActionEvent event) throws Exception {
+        
+       buildStockReport();
+    }
+    private JasperPrint buildStockReport() throws Exception {
+        Map<String, Object> params = null;
+        JasperReport jr = null;       
+        Connection conn = null;
+
+        try {
+
+            conn = DBConnection.getInstance().getconnection();
+
+            InputStream inputStream = getClass().
+                    getResourceAsStream("/Reports/Stock.jrxml");
+            
+            jr = JasperCompileManager.compileReport(inputStream);
+
+            params = new HashMap<>();
+             params.put("user", "Saman Balasuriya");
+            JasperPrint jp = JasperFillManager.fillReport(jr, params, conn);
+            JasperViewer.viewReport(jp, false);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
+
+        return JasperFillManager.fillReport(jr, params, conn);
+    }
+
+    
+    @FXML
+    void handleExportStockPdf(ActionEvent event) {
+        
+        String date = LocalDate.now().toString();
+        exportStockPdf(date);
+    }
+    private void exportStockPdf(String type) {
+        try {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Save Stock Report PDF");
+            fileChooser.setInitialFileName(type == null
+                    ? "stock_report.pdf" : "stock_" + type + ".pdf");
+            fileChooser.getExtensionFilters().
+                    add(new FileChooser.ExtensionFilter("PDF Files (*.pdf)", "*.pdf"));
+
+            Window owner = (reportsAnchor != null
+                    && reportsAnchor.getScene() != null)
+                    ? reportsAnchor.getScene().getWindow()
+                    : null;
+
+            File file = fileChooser.showSaveDialog(owner);
+            if (file != null) {
+                JasperPrint jp = buildStockReport();
+                JasperExportManager.exportReportToPdfFile(jp, file.getAbsolutePath());
+                new Alert(Alert.AlertType.INFORMATION,
+                        "PDF exported successfully:\n"
+                        + file.getAbsolutePath()).show();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR,
+                    "Failed to export PDF: " + e.getMessage()).show();
+        }
+    }
+    
+    @FXML
+    void handlePreviewPurchases(ActionEvent event) {
+
+    }
     @FXML
     void handleExportFundsPdf(ActionEvent event) {
 
     }
 
-    @FXML
-    void handleExportMembersPdf(ActionEvent event) {
-
-    }
+    
 
     @FXML
     void handleExportPurchasesPdf(ActionEvent event) {
@@ -278,7 +435,7 @@ public class ReportsController implements Initializable{
 //    }
     @FXML
     void handleExportSalesPdf(ActionEvent event) {
-        Integer selectedSaleId = getSelectedSaleId(); // returns null or 0 for all sales, or a specific sale_id
+        Integer selectedSaleId = getSelectedSaleId(); 
         exportSalesPdf(selectedSaleId);
     }
 
@@ -359,7 +516,7 @@ public class ReportsController implements Initializable{
         JasperReport jr = JasperCompileManager.compileReport(inputStream);
 
         Map<String, Object> params = new HashMap<>();
-        params.put("SALE_ID", saleId); // matches <parameter name="SALE_ID" .../> in sales.jrxml
+        params.put("SALE_ID", saleId);
 
         return JasperFillManager.fillReport(jr, params, conn);
     }
@@ -396,12 +553,6 @@ public class ReportsController implements Initializable{
             new Alert(Alert.AlertType.ERROR, "Failed to export PDF: " + e.getMessage()).show();
         }
     }
-    
-
-    @FXML
-    void handleExportStockPdf(ActionEvent event) {
-        
-    }
 
     @FXML
     void handleExportSummaryPdf(ActionEvent event) {
@@ -414,64 +565,8 @@ public class ReportsController implements Initializable{
 
     }
     
-    private void memberbox(){
-        cmbMemberFilter.getItems().addAll(Districts.values());
-        cmbMemberFilter.setValue(Districts.COLOMBO);
-        
-    }
-    @FXML
-    void handlePreviewMembers(ActionEvent event) {
-        if(cmbMemberFilter.getSelectionModel().isEmpty()){
-            return;
-        }
-        int districtId = cmbMemberFilter.getValue().getIndex();
-        try {
 
-            Connection conn = DBConnection.getInstance().getconnection();
-
-            InputStream inputStream = getClass().getResourceAsStream("/Reports/Members.jrxml");
-
-            JasperReport jr = JasperCompileManager.compileReport(inputStream);
-
-            Map<String, Object> params = new HashMap<>();
-            params.put("district", districtId);
-            JasperPrint jp = JasperFillManager.fillReport(jr, params, conn);
-
-            JasperViewer.viewReport(jp, false);
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
-        }
-        
-    }
-
-    @FXML
-    void handlePreviewPurchases(ActionEvent event) {
-
-    }
-
-    @FXML
-    void handlePreviewStock(ActionEvent event) {
-        try {
-
-            Connection conn = DBConnection.getInstance().getconnection();
-
-            InputStream inputStream = getClass().getResourceAsStream("/Reports/Stock.jrxml");
-
-            JasperReport jr = JasperCompileManager.compileReport(inputStream);
-            
-            Map<String, Object> params = new HashMap<>();
-            params.put("user", "Saman Balasuriya");
-            JasperPrint jp = JasperFillManager.fillReport(jr,params, conn);
-
-            JasperViewer.viewReport(jp, false);
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
-        }
-    }
+    
 
     @FXML
     void handlePreviewSummary(ActionEvent event) {
