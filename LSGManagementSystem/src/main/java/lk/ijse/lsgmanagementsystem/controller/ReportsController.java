@@ -399,6 +399,63 @@ public class ReportsController implements Initializable{
     void handleExportPurchasesPdf(ActionEvent event) {
 
     }
+    
+    //------------------sale invoice print--------------------------------------
+
+    private JasperPrint buildSaleReport(int id) throws Exception {
+        Map<String, Object> params = null;
+        JasperReport jr = null;
+        Connection conn = null;
+
+        try {
+
+            conn = DBConnection.getInstance().getconnection();
+
+            InputStream inputStream = getClass().
+                    getResourceAsStream("/Reports/SaleBill.jrxml");
+
+            jr = JasperCompileManager.compileReport(inputStream);
+
+            params = new HashMap<>();
+            params.put("SALEID", id);
+            JasperPrint jp = JasperFillManager.fillReport(jr, params, conn);
+            JasperViewer.viewReport(jp, false);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
+
+        return JasperFillManager.fillReport(jr, params, conn);
+    }
+    
+    private JasperPrint buildallSaleReport(int saleId) throws Exception {
+        Map<String, Object> params = null;
+        JasperReport jr = null;
+        Connection conn = null;
+
+        try {
+
+            conn = DBConnection.getInstance().getconnection();
+
+            InputStream inputStream = getClass().
+                    getResourceAsStream("/Reports/sales.jrxml");
+
+            jr = JasperCompileManager.compileReport(inputStream);
+
+            params = new HashMap<>();
+            params.put("SALE_ID", saleId);
+            JasperPrint jp = JasperFillManager.fillReport(jr, params, conn);
+            JasperViewer.viewReport(jp, false);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
+
+        return JasperFillManager.fillReport(jr, params, conn);
+    }
+
 
     
     //--------------------- Print Sales Invoices -------------------------------
@@ -473,7 +530,8 @@ public class ReportsController implements Initializable{
                 String amountStr = rs.getBigDecimal("total_amount") != null ? rs.getBigDecimal("total_amount").toPlainString() : "0.00";
 
                 String display = "#" + id + " - " + memberName + " (" + dateStr + " | LKR " + amountStr + ")";
-                //cmbSaleSelect.add(new String(id, display));
+                oblist.add("All Sales");
+                oblist.add(display);
             }
             oblist.addAll(itemlist);
             cmbSaleSelect.setItems(oblist);
@@ -493,7 +551,6 @@ public class ReportsController implements Initializable{
         if (raw.isEmpty() || raw.equalsIgnoreCase("All Sales")) {
             return null;
         }
-        // Extracts leading digits if your ComboBox items look like "3 - Mevon Sithija" or just "3"
         String digitsOnly = raw.split("\\s+")[0].replace("#", "");
         try {
             return Integer.parseInt(digitsOnly);
@@ -501,10 +558,10 @@ public class ReportsController implements Initializable{
             return null;
         }
     }
-
+    
     private JasperPrint buildSalesReport(Integer saleId) throws Exception {
         Connection conn = DBConnection.getInstance().getconnection();
-
+       
         InputStream inputStream = getClass().getResourceAsStream("/Reports/sales.jrxml");
         if (inputStream == null) {
             inputStream = getClass().getResourceAsStream("/Reports/sales.jrxml");

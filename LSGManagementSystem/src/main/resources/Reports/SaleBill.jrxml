@@ -1,0 +1,174 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="SaleBill" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="bb27a670-ff10-49a4-a31e-e6c6fc87193d">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LSGReports"/>
+	<parameter name="SALEID" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[SELECT
+    s.sale_id,
+    m.full_name AS member_name,
+    si.item_name,
+    sd.quantity,
+    sd.unit_price AS price,
+    (sd.quantity * sd.unit_price) AS subtotal,
+    s.sale_date,
+    s.payment_method,
+    s.total_amount
+FROM sales s
+INNER JOIN member m
+    ON s.member_id = m.member_id
+INNER JOIN sale_details sd
+    ON s.sale_id = sd.sale_id
+INNER JOIN stock_items si
+    ON sd.item_id = si.item_id
+WHERE s.sale_id = $P{SALEID}]]></query>
+	<field name="sale_id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="sale_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="sale_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sales"/>
+	</field>
+	<field name="member_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="full_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="member_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="member"/>
+	</field>
+	<field name="item_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="item_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="item_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="stock_items"/>
+	</field>
+	<field name="quantity" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="quantity"/>
+		<property name="com.jaspersoft.studio.field.label" value="quantity"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sale_details"/>
+	</field>
+	<field name="price" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="unit_price"/>
+		<property name="com.jaspersoft.studio.field.label" value="price"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sale_details"/>
+	</field>
+	<field name="subtotal" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="subtotal"/>
+		<property name="com.jaspersoft.studio.field.label" value="subtotal"/>
+	</field>
+	<field name="sale_date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="sale_date"/>
+		<property name="com.jaspersoft.studio.field.label" value="sale_date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sales"/>
+	</field>
+	<field name="payment_method" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="payment_method"/>
+		<property name="com.jaspersoft.studio.field.label" value="payment_method"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sales"/>
+	</field>
+	<field name="total_amount" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_amount"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_amount"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="sales"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="73" splitType="Stretch">
+		<element kind="staticText" uuid="8fc5c09c-5a67-482f-b2d9-1095cda528e5" x="-20" y="0" width="590" height="30" fontName="Arial Black" fontSize="19.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[LANKA SOKA GAKKAI]]></text>
+		</element>
+		<element kind="staticText" uuid="748de19d-76e2-44e4-9a4e-4e6af323d8da" x="-10" y="30" width="570" height="19" forecolor="#7A7777" hTextAlign="Center">
+			<text><![CDATA[Nuwara Rd , Sri Jayawradanapura Kotte]]></text>
+		</element>
+		<element kind="staticText" uuid="9500a4ae-8ff0-4864-b3c3-0f82f87303d1" x="0" y="50" width="570" height="19" forecolor="#7A7777" fontSize="13.0" hTextAlign="Center">
+			<text><![CDATA[Tel: 038 222 5566]]></text>
+		</element>
+	</title>
+	<pageHeader height="39" splitType="Stretch">
+		<element kind="staticText" uuid="72cb2f26-edaa-4fa3-8338-827be557eece" x="-20" y="0" width="590" height="19" fontName="DejaVu Sans" fontSize="13.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[SALES INVOICE]]></text>
+		</element>
+		<element kind="staticText" uuid="ec070826-5535-4a59-968a-f57f9073d675" x="-20" y="20" width="590" height="19" forecolor="#08BF29" hTextAlign="Center">
+			<text><![CDATA[PAID]]></text>
+		</element>
+	</pageHeader>
+	<columnHeader height="124" splitType="Stretch">
+		<element kind="staticText" uuid="c1b69bdf-91e4-43d6-9df1-58422210c799" x="80" y="1" width="100" height="19" bold="true">
+			<text><![CDATA[Invoice No:]]></text>
+		</element>
+		<element kind="staticText" uuid="e1863faa-0c41-438c-b1fb-b6f76a486d51" x="80" y="19" width="100" height="19" bold="true">
+			<text><![CDATA[Date:]]></text>
+		</element>
+		<element kind="staticText" uuid="c703cf5d-c6aa-4507-b80c-cf9957b0c5dc" x="79" y="37" width="100" height="19" bold="true">
+			<text><![CDATA[Payment method:]]></text>
+		</element>
+		<element kind="textField" uuid="28bfeac3-3f87-4b31-9b79-e5fb8c2c9d27" x="430" y="1" width="59" height="18" bold="true">
+			<expression><![CDATA[$F{sale_id}]]></expression>
+		</element>
+		<element kind="textField" uuid="73430472-4346-49c8-a763-d19a2a7d689a" x="421" y="19" width="44" height="18" bold="true">
+			<expression><![CDATA[$F{sale_date}]]></expression>
+		</element>
+		<element kind="textField" uuid="ce842442-1881-4040-b05d-88d00e9a9fc3" x="421" y="37" width="59" height="18" bold="true">
+			<expression><![CDATA[$F{payment_method}]]></expression>
+		</element>
+		<element kind="staticText" uuid="c89a0a75-cbee-4d1e-9771-14e4b86bb40d" x="80" y="70" width="100" height="19" fontSize="12.0">
+			<text><![CDATA[ITEM DETAILS]]></text>
+		</element>
+		<element kind="staticText" uuid="e8bfa7ad-0005-4c0c-9a8c-7fc755b225a2" x="80" y="100" width="100" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Item]]></text>
+		</element>
+		<element kind="staticText" uuid="5bf1646f-9b30-4bee-a249-1300470bea2e" x="180" y="100" width="100" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Quantity]]></text>
+		</element>
+		<element kind="staticText" uuid="7bd02465-c544-41f0-9c96-50367298a777" x="280" y="100" width="100" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Price]]></text>
+		</element>
+		<element kind="staticText" uuid="00c7fddb-f7de-4c49-a6ef-bca7b97e54a0" x="380" y="100" width="100" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Sub total]]></text>
+		</element>
+		<element kind="staticText" uuid="746ca247-fa35-4fa3-b2d7-0db821c19fdc" x="421" y="1" width="8" height="14" vTextAlign="Top">
+			<text><![CDATA[#]]></text>
+		</element>
+		<element kind="line" uuid="c1cf2605-1834-4994-afbe-ac609d26d914" x="76" y="63" width="403" height="1" forecolor="#E5E7EB"/>
+	</columnHeader>
+	<detail>
+		<band height="21" splitType="Stretch">
+			<element kind="textField" uuid="a22d48ae-a760-4b2e-80a6-30dccdc76782" x="90" y="0" width="90" height="19" hTextAlign="Left">
+				<expression><![CDATA[$F{item_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="1a40bf6d-3ff8-481c-9529-13b494744040" x="180" y="0" width="100" height="19" hTextAlign="Center">
+				<expression><![CDATA[$F{quantity}]]></expression>
+			</element>
+			<element kind="textField" uuid="d8fba14d-dafc-4618-ae82-5e3a02aec534" x="280" y="0" width="100" height="19" hTextAlign="Center">
+				<expression><![CDATA[$F{price}]]></expression>
+			</element>
+			<element kind="textField" uuid="ced8a26f-965e-42dc-9bdb-12c85e69a758" x="380" y="0" width="100" height="19" hTextAlign="Center">
+				<expression><![CDATA[$F{subtotal}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="45" splitType="Stretch"/>
+	<pageFooter height="17" splitType="Stretch"/>
+	<summary height="214" splitType="Stretch">
+		<element kind="staticText" uuid="7d1c5cdc-fe00-419a-8de8-9e2ef1eb1d7e" x="80" y="41" width="100" height="19" fontName="Bahnschrift" fontSize="12.0" bold="true">
+			<text><![CDATA[Total Amount]]></text>
+		</element>
+		<element kind="staticText" uuid="6ab13e5d-de30-4ae1-91f3-992de3626051" x="385" y="41" width="30" height="19" forecolor="#0D4219" fontSize="12.0" bold="true">
+			<text><![CDATA[LKR.]]></text>
+		</element>
+		<element kind="textField" uuid="d39cecd4-1188-43cd-a35d-d0b87ffcf38a" x="415" y="41" width="100" height="18" forecolor="#0D4219" fontSize="12.0" bold="true">
+			<expression><![CDATA[$F{total_amount}]]></expression>
+		</element>
+		<element kind="staticText" uuid="71c46b12-7015-4547-91fb-70c5a941093c" x="80" y="80" width="100" height="19" fontSize="12.0">
+			<text><![CDATA[Member Details]]></text>
+		</element>
+		<element kind="staticText" uuid="fedd967d-45cb-434d-bff4-ca0ac9db3847" x="80" y="110" width="51" height="19" fontName="SansSerif" fontSize="10.0" bold="true">
+			<text><![CDATA[Member:]]></text>
+		</element>
+		<element kind="textField" uuid="07173d2e-e620-4774-9975-e23661d30995" x="131" y="110" width="100" height="18" fontName="SansSerif" bold="true">
+			<expression><![CDATA[$F{member_name}]]></expression>
+		</element>
+		<element kind="line" uuid="6c442443-e9b8-42a3-a884-342f181a5c3c" x="77" y="20" width="403" height="1" forecolor="#E5E7EB"/>
+		<element kind="line" uuid="ed252684-33b7-4bb1-a7bf-422f512d1428" x="76" y="74" width="403" height="1" forecolor="#E5E7EB"/>
+		<element kind="staticText" uuid="6583c217-18bc-4cfa-8f2e-051a22931607" x="-20" y="160" width="590" height="19" fontName="DejaVu Sans" fontSize="13.0" bold="true" hTextAlign="Center">
+			<text><![CDATA[Thank you!]]></text>
+		</element>
+		<element kind="staticText" uuid="968cedd8-ba9c-41c6-9751-a42ebbb460b3" x="-8" y="180" width="570" height="26" forecolor="#7A7777" hTextAlign="Center">
+			<text><![CDATA[Thank you for shopping with us.
+Please visit us again!]]></text>
+		</element>
+	</summary>
+</jasperReport>
