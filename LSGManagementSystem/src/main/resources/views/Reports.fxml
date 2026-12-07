@@ -85,12 +85,12 @@
                   </VBox>
                   <VBox prefWidth="325.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 16;">
                      <children>
-                        <Label text="Sales &amp; Invoices">
+                        <Label text="Sales Summary">
                            <font>
                               <Font name="Yu Gothic UI Semibold" size="16.0" />
                            </font>
                         </Label>
-                        <Label text="Sales transactions and item breakdown" textFill="#7b818c">
+                        <Label text="Sales transactions and summary" textFill="#7b818c">
                            <font>
                               <Font name="Yu Gothic UI" size="12.0" />
                            </font>
@@ -105,7 +105,7 @@
                                     <Font name="Yu Gothic UI Semibold" size="12.0" />
                                  </font>
                               </Label>
-                              <ComboBox fx:id="cmbSaleSelect" maxWidth="Infinity" prefHeight="30.0" promptText="Select sale / period" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
+                              <ComboBox fx:id="cmbSaleSelect" maxWidth="Infinity" prefHeight="30.0" promptText="All sales" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
                            </children>
                         </VBox>
                         <HBox spacing="10.0">
@@ -323,12 +323,12 @@
                <children>
                   <VBox prefWidth="310.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 16;">
                      <children>
-                        <Label text="Staff &amp; District Summary">
+                        <Label text="Sales Invoices">
                            <font>
                               <Font name="Yu Gothic UI Semibold" size="16.0" />
                            </font>
                         </Label>
-                        <Label text="Staff roles and district overview" textFill="#7b818c">
+                        <Label text="Sales overview and Invoices" textFill="#7b818c">
                            <font>
                               <Font name="Yu Gothic UI" size="12.0" />
                            </font>
@@ -338,12 +338,12 @@
                               <Insets top="4.0" />
                            </padding>
                            <children>
-                              <Label text="Parameter" textFill="#374151">
+                              <Label text="Invoice" textFill="#374151">
                                  <font>
                                     <Font name="Yu Gothic UI Semibold" size="12.0" />
                                  </font>
                               </Label>
-                              <ComboBox fx:id="cmbDistrictFilter" maxWidth="Infinity" prefHeight="30.0" promptText="All districts" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
+                              <ComboBox fx:id="cmbDistrictFilter" maxWidth="Infinity" prefHeight="30.0" promptText="Select invoice" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
                            </children>
                         </VBox>
                         <HBox spacing="10.0">
