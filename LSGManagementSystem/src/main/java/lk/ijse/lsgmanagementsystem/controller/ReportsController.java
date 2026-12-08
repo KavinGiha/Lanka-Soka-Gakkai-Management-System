@@ -59,7 +59,8 @@ public class ReportsController implements Initializable{
     private Button btnExportStock;
 
     @FXML
-    private Button btnExportSummary;
+    private Button btnPreviewInvoice;
+
 
     @FXML
     private Button btnPreviewEvents;
@@ -80,7 +81,7 @@ public class ReportsController implements Initializable{
     private Button btnPreviewStock;
 
     @FXML
-    private Button btnPreviewSummary;
+    private Button btnExportInvoices;
 
     @FXML
     private ComboBox<String> cmbDistrictFilter;
@@ -97,7 +98,9 @@ public class ReportsController implements Initializable{
     @FXML
     private ComboBox<String> cmbSaleSelect;
 
-
+    @FXML
+    private ComboBox<String> cmbInvoiceFilter;
+    
     @FXML
     private ComboBox<String> cmbSupplierFilter;
 
@@ -112,6 +115,7 @@ public class ReportsController implements Initializable{
     public void initialize(URL url, ResourceBundle rb) {
         memberbox();
         setEvents();
+        getSalesItems();
     }
     
     //---------------PREVIEW AND EXPORT EVENTS----------------------------------
@@ -396,17 +400,19 @@ public class ReportsController implements Initializable{
     
 
     @FXML
-    void handleExportPurchasesPdf(ActionEvent event) {
-
+    void handleExportPurchasesPdf(ActionEvent event) throws Exception {
+        
+        
     }
     
     //------------------sale invoice print--------------------------------------
 
-    private JasperPrint buildSaleReport(int id) throws Exception {
+    private JasperPrint buildSaleInvoicesReport() throws Exception {
         Map<String, Object> params = null;
         JasperReport jr = null;
         Connection conn = null;
-
+        String strId = cmbInvoiceFilter.getValue();
+        int sId = Integer.parseInt(strId.substring(1, 4));
         try {
 
             conn = DBConnection.getInstance().getconnection();
@@ -417,7 +423,7 @@ public class ReportsController implements Initializable{
             jr = JasperCompileManager.compileReport(inputStream);
 
             params = new HashMap<>();
-            params.put("SALEID", id);
+            params.put("SALEID", sId);
             JasperPrint jp = JasperFillManager.fillReport(jr, params, conn);
             JasperViewer.viewReport(jp, false);
 
@@ -427,6 +433,81 @@ public class ReportsController implements Initializable{
         }
 
         return JasperFillManager.fillReport(jr, params, conn);
+    }
+    @FXML
+    void handlePreviewInvoice(ActionEvent event) throws Exception {
+        buildSaleInvoicesReport();
+    }
+    @FXML
+    void handleExportInvoicePdf(ActionEvent event) {
+        
+        if(!cmbInvoiceFilter.getSelectionModel().isEmpty()){
+            
+            String strId = cmbInvoiceFilter.getValue();
+            String saleID = strId.substring(0,4);
+            String date = LocalDate.now().toString();
+            exportInvoicePdf(date+" - "+saleID);
+        }
+        
+    }
+    private void exportInvoicePdf(String type) {
+        try {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Save Invoice PDF");
+            fileChooser.setInitialFileName("Invoice" + type + ".pdf");
+            fileChooser.getExtensionFilters().
+                    add(new FileChooser.ExtensionFilter("PDF Files (*.pdf)", "*.pdf"));
+
+            Window owner = (reportsAnchor != null
+                    && reportsAnchor.getScene() != null)
+                    ? reportsAnchor.getScene().getWindow()
+                    : null;
+
+            File file = fileChooser.showSaveDialog(owner);
+            if (file != null) {
+                JasperPrint jp = buildSaleInvoicesReport();
+                JasperExportManager.exportReportToPdfFile(jp, file.getAbsolutePath());
+                new Alert(Alert.AlertType.INFORMATION,
+                        "PDF exported successfully:\n"
+                        + file.getAbsolutePath()).show();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR,
+                    "Failed to export PDF: " + e.getMessage()).show();
+        }
+    }
+    private void getSalesItems() {
+        ObservableList<String> oblist = FXCollections.observableArrayList();
+        try {
+
+            Connection conn = DBConnection.getInstance().getconnection();
+            String sql = """
+            SELECT
+                CONCAT('S', LPAD(s.sale_id, 3, '0')) AS sale_id,
+                s.sale_date,
+                m.full_name
+            FROM sales s
+            INNER JOIN member m ON s.member_id = m.member_id;
+            """;
+
+            Statement stmt = conn.createStatement();
+            ResultSet rs = stmt.executeQuery(sql);
+
+            while (rs.next()) {
+                String id = rs.getString("sale_id");
+                String memberName = rs.getString("full_name");
+                Date date = rs.getDate("sale_date");
+
+                oblist.add(id + " - " + date);
+            }
+            cmbInvoiceFilter.setItems(oblist);
+
+            stmt.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            System.out.println("Something went wrong!");
+        }
     }
     
     private JasperPrint buildallSaleReport(int saleId) throws Exception {
@@ -501,48 +582,7 @@ public class ReportsController implements Initializable{
         Integer selectedSaleId = getSelectedSaleId();
         printInvoice(selectedSaleId);
     }
-    private void select(){
-        List<String> itemlist = new ArrayList<String>();
-        ObservableList<String> oblist = FXCollections.observableArrayList();
-        try {
-
-            Connection conn = DBConnection.getInstance().getconnection();
-
-            String sql = """
-            SELECT
-                s.sale_id,
-                COALESCE(m.full_name, CONCAT('Member #', s.member_id)) AS member_name,
-                s.sale_date,
-                s.total_amount
-            FROM sales s
-            LEFT JOIN member m ON s.member_id = m.member_id
-            ORDER BY s.sale_id DESC
-            """;
-
-            Statement stmt = conn.createStatement();
-
-            ResultSet rs = stmt.executeQuery(sql);
-
-            while (rs.next()) {
-                int id = rs.getInt("sale_id");
-                String memberName = rs.getString("member_name");
-                String dateStr = rs.getDate("sale_date") != null ? rs.getDate("sale_date").toString() : "";
-                String amountStr = rs.getBigDecimal("total_amount") != null ? rs.getBigDecimal("total_amount").toPlainString() : "0.00";
-
-                String display = "#" + id + " - " + memberName + " (" + dateStr + " | LKR " + amountStr + ")";
-                oblist.add("All Sales");
-                oblist.add(display);
-            }
-            oblist.addAll(itemlist);
-            cmbSaleSelect.setItems(oblist);
-
-            stmt.close();
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-            System.out.println("Something went wrong!");
-        }
-    }
+    
     private Integer getSelectedSaleId() {
         if (cmbSaleSelect == null || cmbSaleSelect.getValue() == null) {
             return null; // null or 0 returns all sales per your WHERE clause
@@ -611,11 +651,7 @@ public class ReportsController implements Initializable{
         }
     }
 
-    @FXML
-    void handleExportSummaryPdf(ActionEvent event) {
-
-    }
-
+    
     
     @FXML
     void handlePreviewFunds(ActionEvent event) {
@@ -625,9 +661,5 @@ public class ReportsController implements Initializable{
 
     
 
-    @FXML
-    void handlePreviewSummary(ActionEvent event) {
-
-    }
     
 }

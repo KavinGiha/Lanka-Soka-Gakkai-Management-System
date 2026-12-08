@@ -1,6 +1,7 @@
 package lk.ijse.lsgmanagementsystem.controller;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -9,7 +10,10 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -21,6 +25,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -39,6 +44,11 @@ import lk.ijse.lsgmanagementsystem.model.SalesDetails;
 import lk.ijse.lsgmanagementsystem.model.table.SaleItemTable;
 import org.controlsfx.control.textfield.TextFields;
 import lk.ijse.lsgmanagementsystem.model.User;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.view.JasperViewer;
 
 
 
@@ -470,6 +480,17 @@ public class SaleController implements Initializable {
                 new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
             }
             conn.commit();
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setContentText("Do you want to preview Invoice ");
+            Optional<ButtonType> res = alert.showAndWait();
+
+            if (res.isEmpty()) {
+               
+            } else if (res.get() == ButtonType.OK) {
+                int id =sale.getSaleid();
+                buildSaleInvoicesReport(id);
+            }
+            
             stmt.close();
             //conn.close();
 
@@ -496,6 +517,32 @@ public class SaleController implements Initializable {
         }
 
     }
+    private JasperPrint buildSaleInvoicesReport(int id) throws Exception {
+        Map<String, Object> params = null;
+        JasperReport jr = null;
+        Connection conn = null;
+        try {
+
+            conn = DBConnection.getInstance().getconnection();
+
+            InputStream inputStream = getClass().
+                    getResourceAsStream("/Reports/SaleBill.jrxml");
+
+            jr = JasperCompileManager.compileReport(inputStream);
+
+            params = new HashMap<>();
+            params.put("SALEID", id);
+            JasperPrint jp = JasperFillManager.fillReport(jr, params, conn);
+            JasperViewer.viewReport(jp, false);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
+
+        return JasperFillManager.fillReport(jr, params, conn);
+    }
+
     
     public void addOrderDetails(Connection conn, Sales sale) throws Exception {
 
@@ -541,7 +588,6 @@ public class SaleController implements Initializable {
         }
 
     }
-
     
     
 }

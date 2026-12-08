@@ -390,8 +390,9 @@ public class StaffController implements Initializable{
 
         try {
             Connection conn = DBConnection.getInstance().getconnection();
-            String query = "Update users set full_name= ?, user_name= ?, status= ?, email= ? where user_id= ?";
-           // String query1 = "Update customer set name=?, phone= ?, address=?, email=? where id=?";
+            String query = "Update users set full_name= ?, user_name= ?, "
+                    + "status= ?, email= ? where user_id= ?";
+           
 
             PreparedStatement stmt = conn.prepareStatement(query);
 

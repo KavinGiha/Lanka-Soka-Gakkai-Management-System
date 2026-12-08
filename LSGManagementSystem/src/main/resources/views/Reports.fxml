@@ -343,7 +343,7 @@
                                     <Font name="Yu Gothic UI Semibold" size="12.0" />
                                  </font>
                               </Label>
-                              <ComboBox fx:id="cmbDistrictFilter" maxWidth="Infinity" prefHeight="30.0" promptText="Select invoice" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
+                              <ComboBox fx:id="cmbInvoiceFilter" maxWidth="Infinity" prefHeight="30.0" promptText="Select invoice" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
                            </children>
                         </VBox>
                         <HBox spacing="10.0">
@@ -351,12 +351,12 @@
                               <Insets top="6.0" />
                            </padding>
                            <children>
-                              <Button fx:id="btnPreviewSummary" maxWidth="Infinity" mnemonicParsing="false" onAction="#handlePreviewSummary" prefHeight="30.0" styleClass="preview-button" text="Preview" HBox.hgrow="ALWAYS">
+                              <Button fx:id="btnPreviewInvoice" maxWidth="Infinity" mnemonicParsing="false" onAction="#handlePreviewInvoice" prefHeight="30.0" styleClass="preview-button" text="Preview" HBox.hgrow="ALWAYS">
                                  <font>
                                     <Font name="Yu Gothic UI Semibold" size="12.0" />
                                  </font>
                               </Button>
-                              <Button fx:id="btnExportSummary" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleExportSummaryPdf" prefHeight="30.0" styleClass="report-button" text="Export PDF" HBox.hgrow="ALWAYS">
+                              <Button fx:id="btnExportInvoices" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleExportInvoicePdf" prefHeight="30.0" styleClass="report-button" text="Export PDF" HBox.hgrow="ALWAYS">
                                  <font>
                                     <Font name="Yu Gothic UI Semibold" size="12.0" />
                                  </font>
