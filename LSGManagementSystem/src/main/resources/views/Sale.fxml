@@ -58,7 +58,7 @@
                   <Font name="Yu Gothic UI Semibold" size="16.0" />
                </font>
             </Text>
-            <Spinner fx:id="qty" layoutX="460.0" layoutY="121.0" prefHeight="26.0" prefWidth="74.0" />
+            <Spinner fx:id="qty" layoutX="460.0" layoutY="121.0" prefHeight="26.0" prefWidth="74.0" styleClass="date-picker" />
             <Text fill="#b7b3b3c4" layoutX="461.0" layoutY="110.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Quantity" />
             <Text fill="#b7b3b3c4" layoutX="291.0" layoutY="109.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Categories" />
             <Button layoutX="434.0" layoutY="27.0" mnemonicParsing="false" onAction="#clickDetailbtn" prefHeight="26.0" prefWidth="98.0" styleClass="dashbord-button" text="Details" textFill="WHITE">

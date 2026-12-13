@@ -1,5 +1,6 @@
 package lk.ijse.lsgmanagementsystem.controller;
 
+import java.io.IOException;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.Date;
@@ -13,13 +14,19 @@ import java.util.ResourceBundle;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.AnchorPane;
+import lk.ijse.lsgmanagementsystem.LSGManagementSystem;
 import lk.ijse.lsgmanagementsystem.db.DBConnection;
 import lk.ijse.lsgmanagementsystem.model.Event;
 import lk.ijse.lsgmanagementsystem.model.table.EventTable;
@@ -55,6 +62,14 @@ public class EventDetailsController implements Initializable{
     @FXML
     private TableColumn<?, ?> venueT;
     
+    @FXML
+    private AnchorPane eveDetailsAnchor;
+    
+    @FXML
+    private Button backbtn;
+    
+    private Integer completecount = 0;
+    
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         idT.setCellValueFactory(new PropertyValueFactory<>("event_id"));
@@ -67,7 +82,8 @@ public class EventDetailsController implements Initializable{
         {
             statusT.setStyle("-fx-text-fill:#2B49B3;");
         }
-        loadeventTable();
+        loadSupplierTable();
+        //loadeventTable();
     }
     
     public List<Event> getAllEvents() {
@@ -103,10 +119,11 @@ public class EventDetailsController implements Initializable{
 
                 event.setEvent_id(eid);
                 eveList.add(event);
-              
+                
+            completecount++;  
 
             }
-
+            completeEV.setText(completecount.toString());
             stmt.close();
             //conn.close();
 
@@ -118,7 +135,59 @@ public class EventDetailsController implements Initializable{
         return eveList;
 
     }
-    
+    private void loadSupplierTable() {
+        List<Event> evelist = getAllEvents();
+        List<EventTable> eventoblis = new ArrayList<EventTable>();
+       
+        for (Event mem : evelist) {
+
+            String stime = mem.getStart_time().toString();
+            String ltime = mem.getEnd_time().toString();
+            String starttime = stime.substring(0, 5);
+            String endtime = ltime.substring(0, 5);
+
+            EventTable custbl = new EventTable(
+                    mem.getUser_id(),
+                    mem.getTitle(),
+                    mem.getEvent_date(),
+                    mem.getVenue(),
+                    starttime + "-" + endtime,
+                    mem.getStatus());
+            custbl.setEvent_id(String.format("E%03d", mem.getEvent_id()));
+            custbl.setStime(starttime);
+            custbl.setLtime(endtime);
+            eventoblis.add(custbl);
+        }
+        ObservableList<EventTable> oblist = FXCollections.
+                observableArrayList(eventoblis);
+        FilteredList<EventTable> filterdData = new FilteredList<>(oblist, b -> true);
+
+        searchbar.textProperty().addListener((Observable, oldValue, newValue) -> {
+            filterdData.setPredicate(eve -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+                String lowerCasefilter = newValue.toLowerCase();
+                if (eve.getVenue().toLowerCase().indexOf(lowerCasefilter) != -1) {
+                    return true;
+                } else if (eve.getEvent_date().toString().indexOf(lowerCasefilter) != -1) {
+                    return true;
+                } else if (eve.getEvent_id().toLowerCase().toString().indexOf(lowerCasefilter) != -1) {
+                    return true;
+                } else if (eve.getTitle().toLowerCase().indexOf(lowerCasefilter)!= -1){
+                    return true;
+                }else {
+                    return false;
+                }
+
+            });
+        });
+
+        SortedList<EventTable> sortdata = new SortedList<>(filterdData);
+        sortdata.comparatorProperty().bind(eventTable.comparatorProperty());
+        eventTable.setItems(sortdata);
+
+    }
     private void loadeventTable() {
         List<Event> evelist = getAllEvents();
         List<EventTable> eventoblis = new ArrayList<EventTable>();
@@ -147,9 +216,16 @@ public class EventDetailsController implements Initializable{
                 observableArrayList(eventoblis);
         FilteredList<EventTable> filterdData
                 = new FilteredList<>(oblist, b -> true);
-
+        
         eventTable.setItems(oblist);
 
     }
+    @FXML
+    void clickBackbtn(ActionEvent event) throws IOException {
+        
+        Parent fxml = LSGManagementSystem.LoadFxml("Event");
+        eveDetailsAnchor.getChildren().setAll(fxml);
+    }
+
     
 }

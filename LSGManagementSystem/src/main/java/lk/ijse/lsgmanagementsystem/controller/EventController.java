@@ -24,6 +24,7 @@ import javafx.beans.value.ObservableValue;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -52,11 +53,7 @@ public class EventController implements Initializable {
     //----------------------------COMBOBOX--------------------------------------
     
     @FXML
-    private ChoiceBox<?> dateSelectBox;
-
-    @FXML
     private ChoiceBox<String> statusbox;
-
 
     @FXML
     private DatePicker datepicker;
@@ -105,6 +102,9 @@ public class EventController implements Initializable {
     
     @FXML
     private TextField venuetext;
+    
+    @FXML
+    private TextField searchbar;
     
     //-----------------------------BUTTONS--------------------------------------
     
@@ -408,35 +408,55 @@ public class EventController implements Initializable {
     private void loadeventTable() {
         List<Event> evelist = getAllEvents();
         List<EventTable> eventoblis = new ArrayList<EventTable>();
-        
+
         for (Event mem : evelist) {
-            
+
             String stime = mem.getStart_time().toString();
             String ltime = mem.getEnd_time().toString();
-            String starttime = stime.substring(0,5);
-            String endtime = ltime.substring(0,5);
-            
+            String starttime = stime.substring(0, 5);
+            String endtime = ltime.substring(0, 5);
+
             EventTable custbl = new EventTable(
                     mem.getUser_id(),
                     mem.getTitle(),
                     mem.getEvent_date(),
                     mem.getVenue(),
-                    starttime+"-"+endtime, 
+                    starttime + "-" + endtime,
                     mem.getStatus());
             custbl.setEvent_id(String.format("E%03d", mem.getEvent_id()));
-            custbl.setEveId(mem.getEvent_id());
-            custbl.setLtime(endtime);
             custbl.setStime(starttime);
-            
+            custbl.setLtime(endtime);
             eventoblis.add(custbl);
         }
-        
         ObservableList<EventTable> oblist = FXCollections.
                 observableArrayList(eventoblis);
-        FilteredList<EventTable> filterdData =
-                new FilteredList<>(oblist, b -> true);
+        FilteredList<EventTable> filterdData = new FilteredList<>(oblist, b -> true);
 
-        eventTable.setItems(oblist);
+        searchbar.textProperty().addListener((Observable, oldValue, newValue) -> {
+            filterdData.setPredicate(eve -> {
+                if (newValue == null || newValue.isEmpty()) {
+                    return true;
+                }
+                String lowerCasefilter = newValue.toLowerCase();
+                if (eve.getVenue().toLowerCase().indexOf(lowerCasefilter) != -1) {
+                    return true;
+                } else if (eve.getEvent_date().toString().indexOf(lowerCasefilter) != -1) {
+                    return true;
+                } else if (eve.getEvent_id().toLowerCase().toString().indexOf(lowerCasefilter) != -1) {
+                    return true;
+                } else if (eve.getTitle().toLowerCase().indexOf(lowerCasefilter) != -1) {
+                    return true;
+                } else {
+                    return false;
+                }
+
+            });
+        });
+
+        SortedList<EventTable> sortdata = new SortedList<>(filterdData);
+        sortdata.comparatorProperty().bind(eventTable.comparatorProperty());
+        eventTable.setItems(sortdata);
+
 
 
     }

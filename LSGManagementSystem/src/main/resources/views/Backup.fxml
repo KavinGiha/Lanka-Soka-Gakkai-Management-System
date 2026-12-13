@@ -48,7 +48,7 @@
                         <Font name="Yu Gothic UI Semibold" size="12.0" />
                      </font>
                   </Text>
-                  <TextField layoutX="34.0" layoutY="94.0" prefHeight="36.0" prefWidth="390.0" promptText="Choose a folder" style="-fx-background-color: #E0E0E0; -fx-background-radius: 6;" />
+                  <TextField fx:id="backupLoccation" layoutX="34.0" layoutY="94.0" onMouseClicked="#chooseBackupLocation" prefHeight="36.0" prefWidth="390.0" promptText="Choose a folder" style="-fx-background-color: #E0E0E0; -fx-background-radius: 6;" />
                   <Button fx:id="backupbtn" layoutX="34.0" layoutY="147.0" mnemonicParsing="false" onAction="#clickBackupbtn" prefHeight="26.0" prefWidth="119.0" styleClass="login-button" text="Backup">
                      <font>
                         <Font name="Yu Gothic UI Semibold" size="12.0" />
@@ -70,7 +70,7 @@
                         <Font name="Yu Gothic UI Semibold" size="12.0" />
                      </font>
                   </Text>
-                  <TextField layoutX="39.0" layoutY="93.0" prefHeight="36.0" prefWidth="390.0" promptText="Choose .sql file" style="-fx-background-color: #E0E0E0; -fx-background-radius: 6;" />
+                  <TextField fx:id="restoreLocation" layoutX="39.0" layoutY="93.0" onMouseClicked="#chooseRestoreFile" prefHeight="36.0" prefWidth="390.0" promptText="Choose .sql file" style="-fx-background-color: #E0E0E0; -fx-background-radius: 6;" />
                   <Button fx:id="restorebtn" layoutX="39.0" layoutY="144.0" mnemonicParsing="false" onAction="#clickRestorebtn" prefHeight="26.0" prefWidth="119.0" style="-fx-border-radius: 12; -fx-border-width: 2;" styleClass="restore-button" text="Restore" textFill="#e64a19">
                      <font>
                         <Font name="Yu Gothic UI Semibold" size="12.0" />
@@ -85,13 +85,13 @@
       </AnchorPane>
       <AnchorPane layoutX="7.0" layoutY="283.0" prefHeight="435.0" prefWidth="1006.0" style="-fx-background-color: white;">
          <children>
-            <TableView layoutX="29.0" layoutY="61.0" prefHeight="306.0" prefWidth="950.0" styleClass="custom-table">
+            <TableView fx:id="backupTable" layoutX="29.0" layoutY="61.0" prefHeight="306.0" prefWidth="950.0" styleClass="custom-table">
               <columns>
-                <TableColumn prefWidth="156.79998397827148" text="Backup_id" />
-                <TableColumn prefWidth="234.40000915527344" text="File Name" />
-                  <TableColumn prefWidth="164.0" text="Date&amp;time" />
-                  <TableColumn prefWidth="236.7999267578125" text="Done by" />
-                  <TableColumn prefWidth="156.00006103515625" text="Status" />
+                <TableColumn fx:id="idT" prefWidth="156.79998397827148" text="Backup_id" />
+                <TableColumn fx:id="fileT" prefWidth="234.40000915527344" text="File Name" />
+                  <TableColumn fx:id="dateT" prefWidth="164.0" text="Date&amp;time" />
+                  <TableColumn fx:id="doneT" prefWidth="236.7999267578125" text="Done by" />
+                  <TableColumn fx:id="statusT" prefWidth="156.00006103515625" text="Status" />
               </columns>
             </TableView>
             <Text fill="#383838" layoutX="29.0" layoutY="41.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Backup history">

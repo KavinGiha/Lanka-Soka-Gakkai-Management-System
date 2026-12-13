@@ -290,8 +290,21 @@
     -fx-bar-fill: #5B5B5F;
     
 }
+.date-picker {
+    -fx-background-color: #E7E9EA;
+}
 
+.date-picker .text-field {
+    -fx-background-color: #E7E9EA;
+    -fx-text-fill: #000000;
+}
 
+.date-picker .arrow-button {
+    -fx-background-color: #E7E9EA;
+}
 
+.date-picker .arrow-button .arrow {
+    -fx-background-color: #333333;
+}
 /*  #2B3856  4E4B51*/
 /* meka subtext  #F2F0EB */

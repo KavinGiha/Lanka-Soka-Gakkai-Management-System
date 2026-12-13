@@ -22,6 +22,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.stage.FileChooser;
@@ -90,9 +91,6 @@ public class ReportsController implements Initializable{
     private ComboBox<EventPaTable> cmbEventFilter;
 
     @FXML
-    private ComboBox<String> cmbFundFilter;
-
-    @FXML
     private ComboBox<Districts> cmbMemberFilter;
 
     @FXML
@@ -103,6 +101,12 @@ public class ReportsController implements Initializable{
     
     @FXML
     private ComboBox<String> cmbSupplierFilter;
+    
+    @FXML
+    private DatePicker endDate;
+
+    @FXML
+    private DatePicker startDate;
 
     @FXML
     private AnchorPane reportsAnchor;
@@ -392,6 +396,52 @@ public class ReportsController implements Initializable{
     void handlePreviewPurchases(ActionEvent event) {
 
     }
+    private JasperPrint buildFundReport() throws Exception {
+        LocalDate sdate = startDate.getValue();
+        LocalDate edate = endDate.getValue();
+        
+        Date sDate = Date.valueOf(sdate);
+        Date eDate = Date.valueOf(edate);
+        
+        Map<String, Object> params = null;
+        JasperReport jr = null;
+        Connection conn = null;
+
+        try {
+
+            conn = DBConnection.getInstance().getconnection();
+
+            InputStream inputStream = getClass().
+                    getResourceAsStream("/Reports/FundReport.jrxml");
+
+            jr = JasperCompileManager.compileReport(inputStream);
+
+            params = new HashMap<>();
+            params.put("date1", sDate);
+            params.put("date2", eDate);
+            JasperPrint jp = JasperFillManager.fillReport(jr, params, conn);
+            JasperViewer.viewReport(jp, false);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
+        }
+
+        return JasperFillManager.fillReport(jr, params, conn);
+    }
+    @FXML
+    void handlePreviewFunds(ActionEvent event) throws Exception {
+        if(startDate.getValue()== null & endDate.getValue()==null){
+            return;
+        }
+        if(startDate.getValue().isAfter(endDate.getValue())){
+            new Alert(Alert.AlertType.ERROR, "Invalid date range").show();
+            return;
+        }
+        buildFundReport();
+    }
+
+    
     @FXML
     void handleExportFundsPdf(ActionEvent event) {
 
@@ -436,6 +486,9 @@ public class ReportsController implements Initializable{
     }
     @FXML
     void handlePreviewInvoice(ActionEvent event) throws Exception {
+        if(cmbInvoiceFilter==null){
+            return;
+        }
         buildSaleInvoicesReport();
     }
     @FXML
@@ -652,11 +705,6 @@ public class ReportsController implements Initializable{
     }
 
     
-    
-    @FXML
-    void handlePreviewFunds(ActionEvent event) {
-
-    }
     
 
     

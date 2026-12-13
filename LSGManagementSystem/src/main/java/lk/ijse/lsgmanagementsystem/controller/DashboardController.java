@@ -24,6 +24,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.AnchorPane;
 import lk.ijse.lsgmanagementsystem.LSGManagementSystem;
 import lk.ijse.lsgmanagementsystem.db.DBConnection;
 import lk.ijse.lsgmanagementsystem.model.table.EventTable;
@@ -99,6 +100,9 @@ public class DashboardController implements Initializable{
     @FXML
     private BarChart<String, Integer> barchart;
     
+    @FXML
+    private AnchorPane dashboardAnchor;
+    
     
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -124,12 +128,36 @@ public class DashboardController implements Initializable{
         date.setText(LocalDate.now().toString());
     }
     
-//    void selectFxmlfile(String file) throws IOException {
-//
-//        Parent salesfxml = LSGManagementSystem.LoadFxml(file);
-//        dashboardPane.getChildren().setAll(salesfxml);
-//    }
-//    
+    //------------------SET QUICK ACTION BUTTON---------------------------------
+    
+    
+    void selectFxmlfile(String file) throws IOException {
+
+        Parent salesfxml = LSGManagementSystem.LoadFxml(file);
+        dashboardAnchor.getChildren().setAll(salesfxml);
+    }
+    
+    //-----------------------------QUICK ACTIONS--------------------------------
+    @FXML
+    void clickContributionbtn(ActionEvent event) throws IOException {
+        selectFxmlfile("Fund");
+    }
+
+    @FXML
+    void clickRegisterbtn(ActionEvent event) throws IOException {
+        selectFxmlfile("Member");
+    }
+
+    @FXML
+    void clickshedulebtn(ActionEvent event) throws IOException {
+        selectFxmlfile("Event");
+    }
+
+    @FXML
+    void newSalebtn(ActionEvent event) throws IOException {
+        selectFxmlfile("Sale");
+    }
+
     //-----------------------------BAR CHART------------------------------------
     
     private void setbarchart(){
@@ -237,29 +265,6 @@ public class DashboardController implements Initializable{
         } catch (SQLException e) {
             e.printStackTrace();
         }
-    }
-    
-    
-    //-----------------------------QUICK ACTIONS--------------------------------
-    
-    @FXML
-    void clickContributionbtn(ActionEvent event) {
-
-    }
-
-    @FXML
-    void clickRegisterbtn(ActionEvent event) {
-
-    }
-
-    @FXML
-    void clickshedulebtn(ActionEvent event) {
-
-    }
-
-    @FXML
-    void newSalebtn(ActionEvent event) {
-
     }
     
     //--------------------------------TABLE-------------------------------------

@@ -137,7 +137,7 @@
             </Button>
          </children>
       </AnchorPane>
-      <AnchorPane layoutX="419.0" layoutY="60.0" prefHeight="636.0" prefWidth="588.0" style="-fx-background-radius: 20 20 20 20; -fx-background-color: white;">
+      <AnchorPane layoutX="419.0" layoutY="60.0" prefHeight="636.0" prefWidth="588.0" style="-fx-background-radius: 20 20 20 20; -fx-background-color: white;" AnchorPane.topAnchor="60.0">
          <children>
             <TableView fx:id="eventTable" layoutX="8.0" layoutY="148.0" prefHeight="451.0" prefWidth="570.0" styleClass="custom-table">
               <columns>
@@ -149,34 +149,23 @@
                   <TableColumn fx:id="statusT" maxWidth="342.39996337890625" prefWidth="72.800048828125" text="Status" />
               </columns>
             </TableView>
-            <Text layoutX="14.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Scheduled evnets" wrappingWidth="157.33669662475586">
+            <Text layoutX="14.0" layoutY="31.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Scheduled evnets" wrappingWidth="157.33669662475586" AnchorPane.topAnchor="13.734375">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="16.0" />
                </font>
             </Text>
-            <VBox layoutX="14.0" layoutY="65.0" prefHeight="50.0" prefWidth="172.0">
-               <children>
-                  <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Date range">
-                     <font>
-                        <Font name="Google Sans Regular" size="12.0" />
-                     </font>
-                     <VBox.margin>
-                        <Insets bottom="5.0" />
-                     </VBox.margin>
-                  </Text>
-                  <ChoiceBox fx:id="dateSelectBox" prefHeight="26.0" prefWidth="184.0" />
-               </children>
-            </VBox>
-            <Text fill="#898080" layoutX="226.0" layoutY="95.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Select date and find the upcomming events">
+            <Text fill="#898080" layoutX="230.0" layoutY="116.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Search date and find the upcomming events">
                <font>
                   <Font name="Google Sans Regular" size="12.0" />
                </font>
             </Text>
-            <Button layoutX="490.0" layoutY="102.0" mnemonicParsing="false" onAction="#clickDetailsBtn" prefHeight="26.0" prefWidth="88.0" styleClass="dashbord-button" text="Details" textFill="WHITE">
+            <Button layoutX="486.0" layoutY="12.0" mnemonicParsing="false" onAction="#clickDetailsBtn" prefHeight="26.0" prefWidth="88.0" styleClass="dashbord-button" text="Details" textFill="WHITE" AnchorPane.topAnchor="13.734375">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="12.0" />
                </font>
             </Button>
+            <TextField fx:id="searchbar" layoutX="37.0" layoutY="98.0" prefHeight="26.0" prefWidth="182.0" style="-fx-background-color: none; -fx-border-color: black; -fx-border-width: 0  0 1 0;" />
+            <Text layoutX="18.0" layoutY="116.0" strokeType="OUTSIDE" strokeWidth="0.0" text="🔍" />
          </children>
       </AnchorPane>
    </children>

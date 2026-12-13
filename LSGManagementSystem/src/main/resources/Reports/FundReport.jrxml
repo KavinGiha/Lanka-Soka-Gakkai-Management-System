@@ -1,0 +1,175 @@
+<!-- Created with Jaspersoft Studio version 7.0.8.final using JasperReports Library version 7.0.8-6f896111  -->
+<jasperReport name="FundReport" language="java" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="17fe0ae2-440d-4d95-ae62-70cadff054f7">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LSGReports"/>
+	<parameter name="date1" class="java.sql.Date"/>
+	<parameter name="date2" class="java.sql.Date"/>
+	<query language="SQL"><![CDATA[SELECT
+    CONCAT('F', LPAD(fc.contribution_id, 3, '0')) AS contribution_id,
+    fc.member_id,
+    m.full_name,
+    u.full_name AS user,
+    fc.amount,
+    fc.date,
+    fc.payment_method
+FROM fund_contribution AS fc
+INNER JOIN member AS m
+ON fc.member_id = m.member_id
+INNER JOIN users AS u
+ON u.user_id = fc.user_id
+WHERE fc.date > $P{date1}
+ AND fc.date < $P{date2}]]></query>
+	<field name="contribution_id" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="contribution_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="contribution_id"/>
+	</field>
+	<field name="member_id" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="member_id"/>
+		<property name="com.jaspersoft.studio.field.label" value="member_id"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fund_contribution"/>
+	</field>
+	<field name="full_name" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="full_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="full_name"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="member"/>
+	</field>
+	<field name="user" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="full_name"/>
+		<property name="com.jaspersoft.studio.field.label" value="user"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="users"/>
+	</field>
+	<field name="amount" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="amount"/>
+		<property name="com.jaspersoft.studio.field.label" value="amount"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fund_contribution"/>
+	</field>
+	<field name="date" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="date"/>
+		<property name="com.jaspersoft.studio.field.label" value="date"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fund_contribution"/>
+	</field>
+	<field name="payment_method" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="payment_method"/>
+		<property name="com.jaspersoft.studio.field.label" value="payment_method"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fund_contribution"/>
+	</field>
+	<variable name="total" calculation="Sum" class="java.lang.Long">
+		<expression><![CDATA[$F{amount}]]></expression>
+	</variable>
+	<variable name="funds" calculation="Count" class="java.lang.Integer">
+		<expression><![CDATA[$F{contribution_id}]]></expression>
+	</variable>
+	<background splitType="Stretch"/>
+	<title height="79" splitType="Stretch">
+		<element kind="staticText" uuid="12c82d07-54a4-4716-af14-bd9f9fd4ebd3" x="0" y="20" width="260" height="30" fontSize="19.0" bold="true">
+			<text><![CDATA[Fund Contribution Details]]></text>
+		</element>
+		<element kind="staticText" uuid="f0d2cc97-ca84-4132-aabd-1f1086cec8cb" x="0" y="50" width="190" height="19" forecolor="#7A7777">
+			<text><![CDATA[Results show about the given dates]]></text>
+		</element>
+		<element kind="textField" uuid="93485f73-4183-4830-bca6-2974ac413450" x="390" y="26" width="100" height="18" pattern="MMMMM dd, yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="textField" uuid="09af2c7e-bdd7-4a09-840f-2927580743a8" x="490" y="26" width="70" height="18" pattern="HH:mm">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="line" uuid="d3386669-c21e-4ff0-96fc-d9c37bca1997" x="0" y="69" width="549" height="1" forecolor="#E5E7EB"/>
+	</title>
+	<pageHeader height="31" splitType="Stretch">
+		<element kind="staticText" uuid="22d883ea-3f07-4cc1-a870-5f2ba5a620ac" x="0" y="0" width="39" height="19" fontName="Century Gothic" fontSize="12.0" bold="true" italic="false">
+			<text><![CDATA[From:]]></text>
+		</element>
+		<element kind="staticText" uuid="6f6f52dc-9ac2-4b22-899c-180c8ade1d46" x="130" y="0" width="30" height="19" fontName="Century Gothic" fontSize="12.0" bold="true" italic="false">
+			<text><![CDATA[To:]]></text>
+		</element>
+		<element kind="textField" uuid="6d4fecac-4707-4cf5-8d9f-2c280ed0a5f6" x="40" y="1" width="50" height="18" vTextAlign="Top">
+			<expression><![CDATA[$P{date1}]]></expression>
+		</element>
+		<element kind="textField" uuid="2edb55b3-999d-4c89-a1ff-b4a77a56ac1e" x="160" y="1" width="50" height="18" vTextAlign="Top">
+			<expression><![CDATA[$P{date2}]]></expression>
+		</element>
+	</pageHeader>
+	<columnHeader height="25" splitType="Stretch">
+		<element kind="staticText" uuid="6ae5821b-d856-4307-ae79-eb740a9a5780" x="80" y="0" width="99" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Member]]></text>
+		</element>
+		<element kind="staticText" uuid="3100e16b-593a-4418-9b62-8db0e20c5da3" x="269" y="0" width="100" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Amount (LKR)]]></text>
+		</element>
+		<element kind="staticText" uuid="284d92d6-7a97-43a3-b0e4-ec0907a88114" x="369" y="0" width="100" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Collect by]]></text>
+		</element>
+		<element kind="staticText" uuid="c264ebb8-b807-4690-9b2b-b5f4b797fbbf" x="179" y="0" width="90" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Collect date]]></text>
+		</element>
+		<element kind="staticText" uuid="fd2a2c32-01bf-4610-b328-f9aa9b1b57c6" x="469" y="0" width="80" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Payment]]></text>
+		</element>
+		<element kind="staticText" uuid="a8890056-1131-409c-8a0b-be6b3b57b2f2" x="0" y="0" width="80" height="19" forecolor="#FFFFFF" backcolor="#101630" mode="Opaque" bold="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[Contribution_id]]></text>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="24" splitType="Stretch">
+			<element kind="textField" uuid="b6d244f9-180f-4ecb-b7c5-df772aa88939" x="10" y="0" width="70" height="19" hTextAlign="Left">
+				<expression><![CDATA[$F{contribution_id}]]></expression>
+			</element>
+			<element kind="textField" uuid="9e7bd2a8-816a-4e81-9be0-0573bb131518" x="80" y="0" width="99" height="19" hTextAlign="Center">
+				<expression><![CDATA[$F{full_name}]]></expression>
+			</element>
+			<element kind="textField" uuid="fff92e0a-d71b-43bd-82eb-6650e4e8fab1" x="180" y="0" width="88" height="19" hTextAlign="Center">
+				<expression><![CDATA[$F{date}]]></expression>
+			</element>
+			<element kind="textField" uuid="060d6f05-12e9-4ca4-aedb-d20883b8e563" x="268" y="0" width="100" height="19" hTextAlign="Center">
+				<expression><![CDATA[$F{amount}]]></expression>
+			</element>
+			<element kind="textField" uuid="6d7143fc-6b71-4b2d-8a10-ff513fa75241" x="369" y="0" width="99" height="19" hTextAlign="Center">
+				<expression><![CDATA[$F{user}]]></expression>
+			</element>
+			<element kind="textField" uuid="80debbbe-5994-48d8-b8fe-2aa23320aa6a" x="468" y="0" width="80" height="19" hTextAlign="Center">
+				<expression><![CDATA[$F{payment_method}]]></expression>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="62" splitType="Stretch">
+		<element kind="staticText" uuid="4bda25ef-49e4-468c-ad1d-9b692fa8afe5" x="0" y="30" width="190" height="19" forecolor="#7A7777">
+			<text><![CDATA[Generated by : Saman Balasuriya]]></text>
+		</element>
+	</columnFooter>
+	<pageFooter height="19" splitType="Stretch"/>
+	<summary height="209" splitType="Stretch">
+		<element kind="staticText" uuid="63f9a723-4e5a-4f79-9369-b1711247892b" x="0" y="10" width="100" height="19" fontName="Century Gothic" fontSize="12.0" bold="true" italic="false">
+			<text><![CDATA[Summary
+]]></text>
+		</element>
+		<element kind="staticText" uuid="9aea28bf-b635-4bbb-9c97-14c1b420a407" x="20" y="40" width="130" height="19" forecolor="#000000" fontName="Lucida Bright" vTextAlign="Top">
+			<text><![CDATA[Total contribution : (LKR) ]]></text>
+		</element>
+		<element kind="textField" uuid="89d9bcf7-527a-40ae-8958-9394c495d2ad" x="173" y="34" width="71" height="30" forecolor="#101630" fontSize="16.0" bold="true">
+			<expression><![CDATA[$V{total}]]></expression>
+		</element>
+		<element kind="staticText" uuid="ff4c5dc1-6137-4543-a846-7f796d17152e" x="20" y="66" width="110" height="18" forecolor="#000000" backcolor="#E3E3E3" mode="Opaque" fontName="Lucida Bright" vTextAlign="Top">
+			<text><![CDATA[Contribution period]]></text>
+		</element>
+		<element kind="textField" uuid="d52b152e-d099-430b-aaf3-6aa0ca35ac6c" x="129" y="66" width="40" height="18" backcolor="#E3E3E3" mode="Opaque" vTextAlign="Top">
+			<expression><![CDATA[$P{date1}]]></expression>
+		</element>
+		<element kind="staticText" uuid="f0c3250b-3b09-4abe-8235-ccc899d3b3eb" x="169" y="66" width="16" height="18" backcolor="#E3E3E3" mode="Opaque">
+			<text><![CDATA[-]]></text>
+		</element>
+		<element kind="textField" uuid="fc409582-ab96-4c92-b6ac-be9eba3cf5b1" x="185" y="66" width="35" height="18" backcolor="#E3E3E3" mode="Opaque" vTextAlign="Top">
+			<expression><![CDATA[$P{date2}]]></expression>
+		</element>
+		<element kind="line" uuid="a0b2d8e0-5920-411e-8347-85f810055872" x="10" y="38" width="1" height="70"/>
+		<element kind="staticText" uuid="41c2f12d-58b0-4391-a055-5770a91358b0" x="20" y="92" width="39" height="19" forecolor="#000000" fontName="Lucida Bright" vTextAlign="Top">
+			<text><![CDATA[Collect ]]></text>
+		</element>
+		<element kind="textField" uuid="f5d113f2-98ce-4982-97ac-7b1b370ea0be" x="60" y="90" width="10" height="19" fontSize="12.0" bold="true">
+			<expression><![CDATA[$V{funds}]]></expression>
+		</element>
+		<element kind="staticText" uuid="5c02d642-2ea1-4157-8f8e-3cff007769ae" x="72" y="92" width="139" height="19" forecolor="#000000" fontName="Lucida Bright" vTextAlign="Top">
+			<text><![CDATA[funds in the given peroid.]]></text>
+		</element>
+		<element kind="line" uuid="c6b815de-ae71-4f27-b656-dc13880bbacf" x="0" y="3" width="549" height="1" forecolor="#E5E7EB"/>
+	</summary>
+</jasperReport>

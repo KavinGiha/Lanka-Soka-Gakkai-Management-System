@@ -24,6 +24,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.AnchorPane;
 import lk.ijse.lsgmanagementsystem.LSGManagementSystem;
 import lk.ijse.lsgmanagementsystem.db.DBConnection;
 import lk.ijse.lsgmanagementsystem.model.table.ViewSalesTable;
@@ -61,6 +62,9 @@ public class SalesInfoController implements Initializable{
 
     @FXML
     private TableColumn<?, ?> userT;
+    
+    @FXML
+    private AnchorPane saleInfoPane;
     
     
     @Override
@@ -202,7 +206,7 @@ public class SalesInfoController implements Initializable{
     @FXML
     void clickbackbtn(ActionEvent event) throws IOException {
         Parent salesfxml = LSGManagementSystem.LoadFxml("Sale");
-        //dashboardPane.getChildren().setAll(salesfxml);
+        saleInfoPane.getChildren().setAll(salesfxml);
     }
     
 }
