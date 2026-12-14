@@ -219,12 +219,12 @@
                               </HBox>
                               <HBox prefHeight="28.0" prefWidth="278.0">
                                  <children>
-                                    <DatePicker fx:id="startDate" prefHeight="26.0" prefWidth="130.0">
+                                    <DatePicker fx:id="startDate" prefHeight="26.0" prefWidth="130.0" style="-fx-background-color: #E7E9EA;">
                                        <HBox.margin>
                                           <Insets right="20.0" />
                                        </HBox.margin>
                                     </DatePicker>
-                                    <DatePicker fx:id="endDate" layoutX="10.0" layoutY="10.0" prefHeight="26.0" prefWidth="130.0" />
+                                    <DatePicker fx:id="endDate" layoutX="10.0" layoutY="10.0" prefHeight="26.0" prefWidth="130.0" style="-fx-background-color: #E7E9EA;" />
                                  </children>
                               </HBox>
                            </children>
@@ -294,57 +294,6 @@
                   </VBox>
                   <VBox prefWidth="325.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 16;">
                      <children>
-                        <Label text="Purchases &amp; Suppliers">
-                           <font>
-                              <Font name="Yu Gothic UI Semibold" size="16.0" />
-                           </font>
-                        </Label>
-                        <Label text="Purchase orders by supplier and date" textFill="#7b818c">
-                           <font>
-                              <Font name="Yu Gothic UI" size="12.0" />
-                           </font>
-                        </Label>
-                        <VBox spacing="4.0">
-                           <padding>
-                              <Insets top="4.0" />
-                           </padding>
-                           <children>
-                              <Label text="Parameter" textFill="#374151">
-                                 <font>
-                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
-                                 </font>
-                              </Label>
-                              <ComboBox fx:id="cmbSupplierFilter" maxWidth="Infinity" prefHeight="30.0" promptText="All suppliers" style="-fx-background-color: #E7E9EA; -fx-background-radius: 6;" />
-                           </children>
-                        </VBox>
-                        <HBox spacing="10.0">
-                           <padding>
-                              <Insets top="6.0" />
-                           </padding>
-                           <children>
-                              <Button fx:id="btnPreviewPurchases" maxWidth="Infinity" mnemonicParsing="false" onAction="#handlePreviewPurchases" prefHeight="30.0" styleClass="preview-button" text="Preview" HBox.hgrow="ALWAYS">
-                                 <font>
-                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
-                                 </font>
-                              </Button>
-                              <Button fx:id="btnExportPurchases" maxWidth="Infinity" mnemonicParsing="false" onAction="#handleExportPurchasesPdf" prefHeight="30.0" styleClass="report-button" text="Export PDF" HBox.hgrow="ALWAYS">
-                                 <font>
-                                    <Font name="Yu Gothic UI Semibold" size="12.0" />
-                                 </font>
-                              </Button>
-                           </children>
-                        </HBox>
-                     </children>
-                  </VBox>
-               </children>
-               <VBox.margin>
-                  <Insets bottom="20.0" top="20.0" />
-               </VBox.margin>
-            </HBox>
-            <HBox prefHeight="100.0" prefWidth="200.0" spacing="30.0">
-               <children>
-                  <VBox prefWidth="310.0" spacing="8.0" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 16;">
-                     <children>
                         <Label text="Sales Invoices">
                            <font>
                               <Font name="Yu Gothic UI Semibold" size="16.0" />
@@ -388,7 +337,11 @@
                      </children>
                   </VBox>
                </children>
+               <VBox.margin>
+                  <Insets bottom="20.0" top="20.0" />
+               </VBox.margin>
             </HBox>
+            <HBox prefHeight="100.0" prefWidth="200.0" spacing="30.0" />
          </children>
       </VBox>
    </children>

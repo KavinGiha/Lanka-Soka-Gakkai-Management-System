@@ -88,6 +88,7 @@ public class LoginController implements Initializable{
                 String username = result.getString("user_name");
                 String password = result.getString("password");
                 String name = result.getString("full_name");
+                int roleId = result.getInt("role_id");
                 
                 if(username.equals(uname) && password.equals(pass)){
                     loginuser = new User();
@@ -95,6 +96,7 @@ public class LoginController implements Initializable{
                     loginuser.setUser_name(username);
                     loginuser.setPassword(password);
                     loginuser.setFull_name(name);
+                    loginuser.setRole_id(roleId);
                     return true;
                 }
             }

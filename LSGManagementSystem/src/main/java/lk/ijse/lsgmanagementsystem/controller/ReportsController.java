@@ -51,9 +51,6 @@ public class ReportsController implements Initializable{
     private Button btnExportMembers;
 
     @FXML
-    private Button btnExportPurchases;
-
-    @FXML
     private Button btnExportSales;
 
     @FXML
@@ -61,7 +58,6 @@ public class ReportsController implements Initializable{
 
     @FXML
     private Button btnPreviewInvoice;
-
 
     @FXML
     private Button btnPreviewEvents;
@@ -73,9 +69,6 @@ public class ReportsController implements Initializable{
     private Button btnPreviewMembers;
 
     @FXML
-    private Button btnPreviewPurchases;
-
-    @FXML
     private Button btnPreviewSales;
 
     @FXML
@@ -84,8 +77,6 @@ public class ReportsController implements Initializable{
     @FXML
     private Button btnExportInvoices;
 
-    @FXML
-    private ComboBox<String> cmbDistrictFilter;
 
     @FXML
     private ComboBox<EventPaTable> cmbEventFilter;
@@ -99,8 +90,6 @@ public class ReportsController implements Initializable{
     @FXML
     private ComboBox<String> cmbInvoiceFilter;
     
-    @FXML
-    private ComboBox<String> cmbSupplierFilter;
     
     @FXML
     private DatePicker endDate;
@@ -392,10 +381,7 @@ public class ReportsController implements Initializable{
         }
     }
     
-    @FXML
-    void handlePreviewPurchases(ActionEvent event) {
 
-    }
     private JasperPrint buildFundReport() throws Exception {
         LocalDate sdate = startDate.getValue();
         LocalDate edate = endDate.getValue();
@@ -440,20 +426,49 @@ public class ReportsController implements Initializable{
         }
         buildFundReport();
     }
+    private void exportFundPdf(String type) {
+        try {
+            FileChooser fileChooser = new FileChooser();
+            fileChooser.setTitle("Fund Contribution PDF");
+            fileChooser.setInitialFileName("Fund_" + type + ".pdf");
+            fileChooser.getExtensionFilters().
+                    add(new FileChooser.ExtensionFilter("PDF Files (*.pdf)", "*.pdf"));
 
+            Window owner = (reportsAnchor != null
+                    && reportsAnchor.getScene() != null)
+                    ? reportsAnchor.getScene().getWindow()
+                    : null;
+
+            File file = fileChooser.showSaveDialog(owner);
+            if (file != null) {
+                JasperPrint jp = buildFundReport() ;
+                JasperExportManager.exportReportToPdfFile(jp, file.getAbsolutePath());
+                new Alert(Alert.AlertType.INFORMATION,
+                        "PDF exported successfully:\n"
+                        + file.getAbsolutePath()).show();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            new Alert(Alert.AlertType.ERROR,
+                    "Failed to export PDF: " + e.getMessage()).show();
+        }
+    }
     
     @FXML
     void handleExportFundsPdf(ActionEvent event) {
-
+        if (startDate.getValue() == null & endDate.getValue() == null) {
+            return;
+        }
+        if (startDate.getValue().isAfter(endDate.getValue())) {
+            new Alert(Alert.AlertType.ERROR, "Invalid date range").show();
+            return;
+        }
+        
+        String date = LocalDate.now().toString();
+        exportFundPdf(date);
+        
     }
 
-    
-
-    @FXML
-    void handleExportPurchasesPdf(ActionEvent event) throws Exception {
-        
-        
-    }
     
     //------------------sale invoice print--------------------------------------
 
@@ -486,7 +501,7 @@ public class ReportsController implements Initializable{
     }
     @FXML
     void handlePreviewInvoice(ActionEvent event) throws Exception {
-        if(cmbInvoiceFilter==null){
+        if(cmbInvoiceFilter.getSelectionModel().isEmpty()){
             return;
         }
         buildSaleInvoicesReport();
@@ -591,39 +606,7 @@ public class ReportsController implements Initializable{
     }
 
 
-    
-    //--------------------- Print Sales Invoices -------------------------------
-//    @FXML
-//    void handleExportSalesPdf(ActionEvent event) {
-//
-//    }
-//    
-//    @FXML
-//    void handlePreviewSales(ActionEvent event) {
-//        printInvoice(3);
-//
-//    }
-//    private void printInvoice(int sales_id) {
-//        try {
-//
-//            Connection conn = DBConnection.getInstance().getconnection();
-//
-//            InputStream inputStream = getClass().getResourceAsStream("/Reports/sales.jrxml");
-//
-//            JasperReport jr = JasperCompileManager.compileReport(inputStream);
-//
-//            Map<String, Object> params = new HashMap<>();
-//            params.put("SALE_ID", sales_id);
-//
-//            JasperPrint jp = JasperFillManager.fillReport(jr, params, conn);
-//
-//            JasperViewer.viewReport(jp, false);
-//
-//        } catch (Exception e) {
-//            new Alert(Alert.AlertType.ERROR, "Something went wrong!").show();
-//        }
-//
-//    }
+   
     @FXML
     void handleExportSalesPdf(ActionEvent event) {
         Integer selectedSaleId = getSelectedSaleId(); 

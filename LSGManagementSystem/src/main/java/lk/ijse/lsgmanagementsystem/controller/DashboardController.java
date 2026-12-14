@@ -27,6 +27,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.AnchorPane;
 import lk.ijse.lsgmanagementsystem.LSGManagementSystem;
 import lk.ijse.lsgmanagementsystem.db.DBConnection;
+import lk.ijse.lsgmanagementsystem.model.User;
 import lk.ijse.lsgmanagementsystem.model.table.EventTable;
 import lk.ijse.lsgmanagementsystem.model.table.LowstockTable;
 
@@ -62,6 +63,9 @@ public class DashboardController implements Initializable{
 
     @FXML
     private Label totalmem;
+    
+    @FXML
+    private Label userLabel;
     
     //--------------------------------Table-------------------------------------
     
@@ -119,15 +123,26 @@ public class DashboardController implements Initializable{
         loadupCommingEvents();
         setbarchart();
         setTable();
+        setUserLabel();
         
         setMemberCount();
         setTotalsales();
         setStockitems();
-        setEvents();
+        
         
         date.setText(LocalDate.now().toString());
     }
     
+    //----------------Create a help a method to set user Label------------------
+    
+    private void setUserLabel(){
+        User user = LoginController.getLoginuser();
+        if(user.getRole_id()==1){
+            userLabel.setText("Admin");
+        }else{
+            userLabel.setText("Staff");
+        }
+    }
     //------------------SET QUICK ACTION BUTTON---------------------------------
     
     
@@ -249,23 +264,6 @@ public class DashboardController implements Initializable{
         }
     }
     
-    private void setEvents(){
-        try {
-            Connection conn = DBConnection.getInstance().getconnection();
-            String query = "SELECT COUNT(event_id) AS EVENTS "
-                    + "FROM events ";
-            Statement stmt = conn.createStatement();
-
-            ResultSet result = stmt.executeQuery(query);
-            if (result.next()) {
-                int count = result.getInt("EVENTS");
-                events.setText(Integer.toString(count));
-            }
-            stmt.close();
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
     
     //--------------------------------TABLE-------------------------------------
     private void setTable(){
@@ -326,7 +324,7 @@ public class DashboardController implements Initializable{
 
     private List<EventTable> getEvents() {
         List<EventTable> eventlist = new ArrayList<>();
-        EventTable events = null;
+        EventTable event = null;
         try {
             Connection conn = DBConnection.getInstance().getconnection();
             String query = """
@@ -347,10 +345,14 @@ public class DashboardController implements Initializable{
 
                 String st = stime.substring(0, 5);
                 String lt = ltime.substring(0, 5);
-                events = new EventTable(title, date, venue, st + "-" + lt);
-                eventlist.add(events);
+                event = new EventTable(title, date, venue, st + "-" + lt);
+                eventlist.add(event);
+                
             }
+            
             stmt.close();
+            events.setText(Integer.toString(eventlist.size()));
+            
         } catch (SQLException e) {
             e.printStackTrace();
         }

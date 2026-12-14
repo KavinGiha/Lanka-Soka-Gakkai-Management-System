@@ -272,7 +272,7 @@ public class BackupRestoreController  implements Initializable{
             stmt.setInt(1,user.getUser_id());
             stmt.setString(2, path);
             stmt.setTimestamp(3, java.sql.Timestamp.valueOf(dateTime));
-            stmt.setString(4, "Sucess");
+            stmt.setString(4, "Success");
             int result = stmt.executeUpdate();
 
             if (result > 0) {

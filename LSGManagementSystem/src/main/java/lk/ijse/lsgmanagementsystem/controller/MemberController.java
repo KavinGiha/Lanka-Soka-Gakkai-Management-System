@@ -243,10 +243,13 @@ public class MemberController implements Initializable{
     
     //--------------------------GET AND SHOW MEMBER TABLE-----------------------
     
-    private void sorted() {
+       private void sorted() {
+
         List<Member> memberlist = getAllMembers();
-        List<MemberTable> memberoblis = new ArrayList<MemberTable>();
+        List<MemberTable> memberoblis = new ArrayList<>();
+
         for (Member mem : memberlist) {
+
             MemberTable custbl = new MemberTable(
                     mem.getMember_id(),
                     mem.getCategory(),
@@ -256,64 +259,77 @@ public class MemberController implements Initializable{
                     mem.getJoined_date(),
                     mem.getStatus()
             );
+
             custbl.setMemberId(String.format("M%03d", mem.getMember_id()));
             custbl.setAddress(mem.getAddress());
             custbl.setEmail(mem.getEmail());
+
             memberoblis.add(custbl);
         }
 
-        ObservableList<MemberTable> oblist = FXCollections.
-                observableArrayList(memberoblis);
-        
-        FilteredList<MemberTable> filterdData =
-                new FilteredList<>(oblist, b -> true);
+        ObservableList<MemberTable> oblist
+                = FXCollections.observableArrayList(memberoblis);
 
-        searchbar.textProperty().addListener((Observable, oldValue, newValue) -> {
-            filterdData.setPredicate(userss -> {
-                if (newValue == null || newValue.isEmpty()) {
-                    return true;
-                }
-                String lowerCasefilter = newValue.toLowerCase();
-                if (userss.getFull_name().toLowerCase().
-                        indexOf(lowerCasefilter) != -1) {
-                    return true;
-                } else if (userss.getPhone().toLowerCase().
-                        indexOf(lowerCasefilter) != -1) {
-                    return true;
-                } else if (userss.getJoined_date().toString().toLowerCase().
-                        indexOf(lowerCasefilter) != -1) {
-                    return true;
-                } else {
-                    return false;
-                }
+        FilteredList<MemberTable> filterdData
+                = new FilteredList<>(oblist, b -> true);
 
+        // Combined filtering method
+        Runnable updateFilter = () -> {
+
+            String searchText = searchbar.getText() == null
+                    ? ""
+                    : searchbar.getText().toLowerCase().trim();
+
+            Districts selectedDistrict
+                    = alldistrictCombo.getSelectionModel().getSelectedItem();
+
+            MemberCategory selectedCategory
+                    = membersCombo.getSelectionModel().getSelectedItem();
+
+            filterdData.setPredicate(member -> {
+
+                boolean matchesSearch = searchText.isEmpty()
+                        || member.getFull_name().toLowerCase().contains(searchText)
+                        || member.getPhone().toLowerCase().contains(searchText)
+                        || member.getJoined_date().toString().toLowerCase().contains(searchText);
+
+                boolean matchesDistrict
+                        = selectedDistrict == null
+                        || selectedDistrict == Districts.ALL
+                        || member.getDistrict() == selectedDistrict;
+
+                boolean matchesCategory
+                        = selectedCategory == null
+                        || selectedCategory == MemberCategory.ALL
+                        || member.getCategory() == selectedCategory;
+
+                return matchesSearch && matchesDistrict && matchesCategory;
             });
-        });
-        memberTable.setItems(filterdData);
+        };
+
+        searchbar.textProperty().addListener(
+                (observable, oldValue, newValue) -> updateFilter.run()
+        );
+
         alldistrictCombo.getSelectionModel().selectedItemProperty().addListener(
-                (observable, oldValue, newValue) -> {
-            filterdData.setPredicate(userr -> {
-                if (newValue == null || newValue == Districts.ALL) {
-                    return true;
-                }
-                return userr.getDistrict().name().equalsIgnoreCase(newValue.name());
-            });
-        });
+                (observable, oldValue, newValue) -> updateFilter.run()
+        );
+
         membersCombo.getSelectionModel().selectedItemProperty().addListener(
-                (observable, oldValue, newValue) -> {
-            filterdData.setPredicate(use -> {
-                if (newValue == null || newValue == MemberCategory.ALL) {
-                    return true;
-                }
-                return use.getCategory().name().equalsIgnoreCase(newValue.name());
-            });
-        });
+                (observable, oldValue, newValue) -> updateFilter.run()
+        );
 
         SortedList<MemberTable> sortdata = new SortedList<>(filterdData);
-        sortdata.comparatorProperty().bind(memberTable.comparatorProperty());
+
+        sortdata.comparatorProperty().bind(
+                memberTable.comparatorProperty()
+        );
+
         memberTable.setItems(sortdata);
 
+        updateFilter.run();
     }
+
     private void clickOnAction(){
         
         memberTable.setOnMouseClicked(mem ->{

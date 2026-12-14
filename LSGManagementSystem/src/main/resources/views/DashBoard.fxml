@@ -26,7 +26,7 @@
             </Text>
             <Text layoutX="225.0" layoutY="30.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Welcome back !" />
             <Separator layoutX="41.0" layoutY="40.0" prefHeight="9.0" prefWidth="339.0" />
-            <Label layoutX="915.0" layoutY="11.0" opacity="0.41" prefHeight="28.0" prefWidth="74.0" style="-fx-border-color: black; -fx-border-radius: 20 20 20 20;" text="Admin">
+            <Label fx:id="userLabel" layoutX="915.0" layoutY="11.0" opacity="0.41" prefHeight="28.0" prefWidth="74.0" style="-fx-border-color: black; -fx-border-radius: 20 20 20 20;" text="Admin">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="17.0" />
                </font>

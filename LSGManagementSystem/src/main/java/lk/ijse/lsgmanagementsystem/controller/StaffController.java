@@ -1,6 +1,7 @@
 package lk.ijse.lsgmanagementsystem.controller;
 
 
+import java.io.IOException;
 import java.net.URL;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -19,6 +20,7 @@ import javafx.collections.transformation.SortedList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
@@ -29,6 +31,8 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.layout.AnchorPane;
+import lk.ijse.lsgmanagementsystem.LSGManagementSystem;
 import lk.ijse.lsgmanagementsystem.db.DBConnection;
 import lk.ijse.lsgmanagementsystem.model.User;
 import lk.ijse.lsgmanagementsystem.model.enums.Roles;
@@ -110,7 +114,9 @@ public class StaffController implements Initializable{
     
     @FXML
     private Label info;
-
+    
+    @FXML
+    private AnchorPane staffAnchor;
    
     private int deactivec =0;
     
@@ -143,6 +149,7 @@ public class StaffController implements Initializable{
         
  
     }
+    
     void setChoiceBoxses(){
       
         rolebox.getItems().setAll(Roles.values());

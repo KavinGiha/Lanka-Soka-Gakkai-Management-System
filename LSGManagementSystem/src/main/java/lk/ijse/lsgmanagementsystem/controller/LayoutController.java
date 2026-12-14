@@ -11,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import lk.ijse.lsgmanagementsystem.LSGManagementSystem;
+import lk.ijse.lsgmanagementsystem.model.User;
 
 public class LayoutController implements Initializable{
     
@@ -46,8 +47,22 @@ public class LayoutController implements Initializable{
     private Button fundbtn;
     
     @FXML
+    private Button backupbtn;
+    
+    @FXML
     private Button reportsBtn;
     
+    private User user = null;
+    
+    private void customizeMenu(){
+        
+        user = LoginController.getLoginuser();
+        if(user.getRole_id() == 2){
+            reportsBtn.setVisible(false);
+            staffbtn.setVisible(false);
+            backupbtn.setVisible(false);
+        }
+    }
     @FXML
     void clickLogOutbtn(ActionEvent event) throws IOException {
          Parent salesfxml = LSGManagementSystem.LoadFxml("Login");
@@ -125,13 +140,13 @@ public class LayoutController implements Initializable{
     
     @Override
     public void initialize(URL url, ResourceBundle rb){
-        
+        customizeMenu();
         try{
           selectFxmlfile("DashBoard");  
         }catch(IOException e){
             e.getMessage();
         }
-  
+       
     }
     
 }

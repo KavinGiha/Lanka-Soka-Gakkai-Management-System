@@ -139,17 +139,6 @@
                   <Insets left="40.0" />
                </padding>
             </Button>
-            <Button fx:id="reportsBtn" alignment="BASELINE_LEFT" layoutX="10.0" layoutY="298.0" mnemonicParsing="false" onAction="#clickReportBtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Reports" textFill="WHITE">
-               <font>
-                  <Font name="Yu Gothic UI Semibold" size="14.0" />
-               </font>
-               <cursor>
-                  <Cursor fx:constant="HAND" />
-               </cursor>
-               <padding>
-                  <Insets left="40.0" />
-               </padding>
-            </Button>
             <Button alignment="BASELINE_LEFT" layoutX="10.0" layoutY="324.0" mnemonicParsing="false" onAction="#clickDistrictbtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Districts" textFill="WHITE">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="14.0" />
@@ -161,7 +150,18 @@
                   <Insets left="40.0" />
                </padding>
             </Button>
-            <Button alignment="BASELINE_LEFT" layoutX="10.0" layoutY="487.0" mnemonicParsing="false" onAction="#clickBackupbtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Backup &amp; Restore" textFill="WHITE">
+            <Button fx:id="reportsBtn" alignment="BASELINE_LEFT" layoutX="10.0" layoutY="298.0" mnemonicParsing="false" onAction="#clickReportBtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Reports" textFill="WHITE">
+               <font>
+                  <Font name="Yu Gothic UI Semibold" size="14.0" />
+               </font>
+               <cursor>
+                  <Cursor fx:constant="HAND" />
+               </cursor>
+               <padding>
+                  <Insets left="40.0" />
+               </padding>
+            </Button>
+            <Button fx:id="backupbtn" alignment="BASELINE_LEFT" layoutX="10.0" layoutY="487.0" mnemonicParsing="false" onAction="#clickBackupbtn" prefHeight="40.0" prefWidth="250.0" styleClass="nav-button" text="Backup &amp; Restore" textFill="WHITE">
                <font>
                   <Font name="Yu Gothic UI Semibold" size="14.0" />
                </font>
